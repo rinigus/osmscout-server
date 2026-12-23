@@ -453,6 +453,7 @@
       "type": "fill",
       "source": "osmscout",
       "source-layer": "building",
+      "maxzoom": 15,
       "paint": {
         "fill-color": "#EFE8E0",
         "fill-opacity": {
@@ -464,6 +465,10 @@
             [
               14.5,
               1
+            ],
+            [
+              15,
+              0
             ]
           ]
         },
@@ -3059,6 +3064,106 @@
             ]
           ]
         }
+      }
+    },
+    {
+      "id": "building-3d",
+      "type": "fill-extrusion",
+      "source": "osmscout",
+      "source-layer": "building",
+      "minzoom": 14.5,
+      "filter": [
+        "!",
+        [
+          "to-boolean",
+          [
+            "get",
+            "hide_3d"
+          ]
+        ]
+      ],
+      "layout": {
+        "fill-extrusion-roof-shape": [
+          "match",
+          [
+            "get",
+            "roof_shape"
+          ],
+          "half-hipped",
+          "half_hipped",
+          [
+            "coalesce",
+            [
+              "get",
+              "roof_shape"
+            ],
+            "flat"
+          ]
+        ],
+        "fill-extrusion-roof-direction": [
+          "get",
+          "roof_direction"
+        ]
+      },
+      "paint": {
+        "fill-extrusion-height": [
+          "coalesce",
+          [
+            "get",
+            "render_height"
+          ],
+          [
+            "get",
+            "height"
+          ],
+          5
+        ],
+        "fill-extrusion-base": [
+          "coalesce",
+          [
+            "get",
+            "render_min_height"
+          ],
+          [
+            "get",
+            "min_height"
+          ],
+          0
+        ],
+        "fill-extrusion-color": [
+          "coalesce",
+          [
+            "get",
+            "colour"
+          ],
+          [
+            "get",
+            "building_colour"
+          ],
+          "#EFE8E0"
+        ],
+        "fill-extrusion-roof-height": [
+          "get",
+          "roof_height"
+        ],
+        "fill-extrusion-roof-color": [
+          "coalesce",
+          [
+            "get",
+            "roof_colour"
+          ],
+          [
+            "get",
+            "colour"
+          ],
+          [
+            "get",
+            "building_colour"
+          ],
+          "#EFE8E0"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
       }
     },
     {
