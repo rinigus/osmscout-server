@@ -389,6 +389,14 @@ DialogPL {
                                  "when the required session log file was produced." )
         }
 
+        ElementEntry {
+            id: eProvidedUrl
+            key: settingsMapManagerPrefix + "provided_url"
+            inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhPreferLatin | Qt.ImhUrlCharactersOnly
+            mainLabel: qsTr("Map distribution URL")
+            secondaryLabel: qsTr("URL of url.json that lists the servers used to download maps.")
+        }
+
         Connections {
             target: settings
             onProfilesUsedChanged: checkState()
@@ -408,6 +416,8 @@ DialogPL {
         settings.setValue(settingsGeneralPrefix + "language", preferredLanguageSelection.currentIndex)
 
         eMapsRoot.apply()
+        if (eProvidedUrl.value.trim() !== "")
+            eProvidedUrl.apply()
         if (cbMapnik.visible)
             settings.setValue(settingsMapnikPrefix + "use_mapnik", cbMapnik.currentIndex ? 0 : 1)
         if (cbGeocoder.visible)
