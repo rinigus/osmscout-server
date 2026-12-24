@@ -133,6 +133,14 @@ environment is the Podman development container; see
 [`.devcontainer/README.md`](.devcontainer/README.md) for VS Code and direct
 Podman workflows. The `debug-kirigami-qt5` preset configures the desktop build.
 
+## Use of generative AI
+
+Contributions produced with generative AI, such as large language models (LLMs), are accepted under the following guidelines:
+
+- A human contributor must take responsibility for the submission. AI tools must not be listed as authors or co-authors.
+- The contributor must read and understand all AI-generated content, agree with it, and be able to explain it.
+- All messages related to the submission, such as commit messages and PR descriptions, are expected to be written by a human. Assistance with spelling, grammar, text clarity, and translation is permitted and does not have to be disclosed.
+- For non-trivial AI-assisted changes, commit messages are expected to include an acknowledgment such as "Coded with the help of an LLM: model and version." Omit version if it is not known. This will help us trace the corresponding commits if needed.
 
 ## Libpostal
 
