@@ -18,7 +18,9 @@
 #include <QtQuick>
 
 #include "config-common.h"
+#ifdef IS_SAILFISH_OS
 #include "filemodel.h"
+#endif
 #include "servercontroller.h"
 #include "trackdbusservice.h"
 
@@ -58,7 +60,7 @@ int main(int argc, char *argv[]) {
 #ifdef IS_QTCONTROLS_QT
   QScopedPointer<QApplication> app(new QApplication(argc, argv));
 #endif
-#if defined(IS_SAILFISH_OS) || defined(IS_QTCONTROLS_QT)
+#ifdef IS_SAILFISH_OS
   qmlRegisterType<FileModel>("harbour.osmscout.server.FileManager", 1, 0, "FileModel");
 #endif
 

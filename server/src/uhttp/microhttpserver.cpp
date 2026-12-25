@@ -74,7 +74,7 @@ static ssize_t content_reader_callback(void *cls, uint64_t pos, char *buf, size_
     return MHD_CONTENT_READER_END_OF_STREAM;
 
   size_t p = (size_t)pos;
-  size_t tosend = std::min(max, data.size() - p);
+  size_t tosend = std::min(max, static_cast<size_t>(data.size()) - p);
 
   memcpy(buf, data.constData() + pos, tosend);
 

@@ -1,4 +1,4 @@
-find_package(Qt5 5.6 REQUIRED COMPONENTS Core Network DBus Sql Xml Positioning)
+find_package(Qt${QT_VERSION_MAJOR} ${QT_MIN_VERSION} REQUIRED COMPONENTS Core Network DBus Sql Xml Positioning)
 find_package(Boost REQUIRED)
 find_package(PkgConfig REQUIRED)
 
@@ -38,7 +38,7 @@ if(FLAVOR STREQUAL "silica")
     TRANSLATION_FOLDER=\"${CMAKE_INSTALL_FULL_DATAROOTDIR}/${APP_NAME}/translations\")
   set_target_properties(${APP_NAME} PROPERTIES
     INSTALL_RPATH "${CMAKE_INSTALL_FULL_DATAROOTDIR}/${APP_NAME}/lib")
-elseif(FLAVOR STREQUAL "kirigami" OR FLAVOR STREQUAL "qtcontrols")
+elseif(FLAVOR STREQUAL "kirigami" OR FLAVOR STREQUAL "qtcontrols" OR FLAVOR STREQUAL "qtcontrols6")
   target_compile_definitions(${APP_NAME} PRIVATE
     IS_QTCONTROLS_QT
     TRANSLATION_FOLDER=\":/i18n\")
@@ -55,12 +55,12 @@ else()
 endif()
 
 target_link_libraries(${APP_NAME} PRIVATE
-  Qt5::Core
-  Qt5::Network
-  Qt5::DBus
-  Qt5::Sql
-  Qt5::Xml
-  Qt5::Positioning
+  Qt${QT_VERSION_MAJOR}::Core
+  Qt${QT_VERSION_MAJOR}::Network
+  Qt${QT_VERSION_MAJOR}::DBus
+  Qt${QT_VERSION_MAJOR}::Sql
+  Qt${QT_VERSION_MAJOR}::Xml
+  Qt${QT_VERSION_MAJOR}::Positioning
   PkgConfig::MICROHTTPD
   PkgConfig::POSTAL
   PkgConfig::MARISA
@@ -90,13 +90,13 @@ if(WITH_OSMSCOUT)
     target_link_libraries(${APP_NAME} PRIVATE
       ${OSMSCOUT_MAP_CAIRO_LIBRARY} PkgConfig::PANGO PkgConfig::CAIRO)
   else()
-    find_package(Qt5 5.6 REQUIRED COMPONENTS Gui)
+    find_package(Qt${QT_VERSION_MAJOR} ${QT_MIN_VERSION} REQUIRED COMPONENTS Gui)
     find_library(OSMSCOUT_MAP_QT_LIBRARY NAMES osmscout_map_qt)
     if(NOT OSMSCOUT_MAP_QT_LIBRARY)
       message(FATAL_ERROR "WITH_OSMSCOUT requires libosmscout_map_qt")
     endif()
     target_compile_definitions(${APP_NAME} PRIVATE USE_OSMSCOUT_MAP_QT)
-    target_link_libraries(${APP_NAME} PRIVATE Qt5::Gui ${OSMSCOUT_MAP_QT_LIBRARY})
+    target_link_libraries(${APP_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Gui ${OSMSCOUT_MAP_QT_LIBRARY})
   endif()
 
   if(NOT FLAVOR STREQUAL "silica")

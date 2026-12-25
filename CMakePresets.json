@@ -16,6 +16,22 @@
         "WITH_CURL": "OFF",
         "WITH_DBUS_ACTIVATION": "OFF"
       }
+    },
+    {
+      "name": "debug-qtcontrols-qt6",
+      "displayName": "Debug Qt Controls Qt 6",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+        "FLAVOR": "qtcontrols6",
+        "WITH_MAPNIK": "OFF",
+        "WITH_OSMSCOUT": "OFF",
+        "WITH_CURL": "OFF",
+        "WITH_DBUS_ACTIVATION": "OFF"
+      }
     }
   ]
 }

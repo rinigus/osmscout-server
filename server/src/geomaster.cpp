@@ -117,7 +117,11 @@ void GeoMaster::onSettingsChanged() {
   QStringList lang_list;
 
   if (lang.length() > 0) {
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+    lang_list = lang.split(',', Qt::SkipEmptyParts);
+#else
     lang_list = lang.split(',', QString::SkipEmptyParts);
+#endif
     for (int i = 0; i < lang_list.size(); ++i)
       lang_list[i] = lang_list[i].simplified();
 
@@ -239,7 +243,11 @@ void GeoMaster::loadTagAlias(const QStringList &lang_list) {
     }
   }
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+  m_aliases = QStringList(aliases.begin(), aliases.end());
+#else
   m_aliases = QStringList::fromSet(aliases);
+#endif
   m_aliases.sort();
 
   // add "any" as an alias to an empty type

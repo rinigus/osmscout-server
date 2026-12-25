@@ -27,7 +27,7 @@
 #include <QObject>
 #include <QProcess>
 #include <QString>
-#include <QTime>
+#include <QElapsedTimer>
 #include <QUrl>
 
 /// \brief Downloads a file specified by URL
@@ -106,12 +106,12 @@ protected:
   uint64_t m_downloaded_gui{ 0 };
 
   uint64_t m_download_throttle_bytes{ 0 };
-  QTime    m_download_throttle_time_start;
+  QElapsedTimer m_download_throttle_time_start;
   double   m_download_throttle_max_speed{ 0 };
 
   uint64_t m_downloaded_last_error{ 0 };
   size_t   m_download_retries{ 0 };
-  QTime    m_download_last_read_time;
+  QElapsedTimer m_download_last_read_time;
 
   const size_t const_max_download_retries{
     5

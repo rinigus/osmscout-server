@@ -9,15 +9,15 @@ if(DEFINED VERSION)
   set(APP_VERSION "${VERSION}")
 endif()
 set(VERSION "${PROJECT_VERSION}" CACHE STRING "Application version")
-set(FLAVOR "kirigami" CACHE STRING "Platform flavor: silica, kirigami, qtcontrols, uuitk, or lomiri")
+set(FLAVOR "kirigami" CACHE STRING "Platform flavor: silica, kirigami, qtcontrols, qtcontrols6, uuitk, or lomiri")
 set(APP_NAME "" CACHE STRING "Application name")
 set(DBUS_SERVICE_PATH "/usr/share/dbus-1/services" CACHE PATH
   "D-Bus activation service directory")
 
-set(VALID_FLAVORS silica kirigami qtcontrols uuitk lomiri)
+set(VALID_FLAVORS silica kirigami qtcontrols qtcontrols6 uuitk lomiri)
 if(NOT FLAVOR IN_LIST VALID_FLAVORS)
   message(FATAL_ERROR
-    "FLAVOR must be one of: silica, kirigami, qtcontrols, uuitk, lomiri")
+    "FLAVOR must be one of: silica, kirigami, qtcontrols, qtcontrols6, uuitk, lomiri")
 endif()
 
 if(NOT APP_NAME)
@@ -77,10 +77,17 @@ file(GLOB GUI_QML gui/qml/*.qml)
 file(GLOB GUI_SILICA_QML gui/qml/platform.silica/*.qml)
 file(GLOB GUI_PLATFORM_QML gui/qml/platform.*/*.qml)
 file(GLOB VALHALLA_TEMPLATES data/valhalla.json-*)
-find_package(Qt5 5.6 REQUIRED COMPONENTS Core LinguistTools)
+if(FLAVOR STREQUAL "qtcontrols6")
+  set(QT_VERSION_MAJOR 6)
+  set(QT_MIN_VERSION 6.8.0)
+else()
+  set(QT_VERSION_MAJOR 5)
+  set(QT_MIN_VERSION 5.6)
+endif()
+find_package(Qt${QT_VERSION_MAJOR} ${QT_MIN_VERSION} REQUIRED COMPONENTS Core LinguistTools)
 
 add_custom_target(osmscout-update-translations
-  COMMAND $<TARGET_FILE:Qt5::lupdate>
+  COMMAND $<TARGET_FILE:Qt${QT_VERSION_MAJOR}::lupdate>
     ${SERVER_SOURCES}
     ${SERVER_HEADERS}
     ${UHTTP_SOURCES}
@@ -119,7 +126,7 @@ function(add_osmscout_translations target)
       add_custom_command(
         OUTPUT "${translation_output}"
         COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/translations"
-        COMMAND $<TARGET_FILE:Qt5::lrelease> -removeidentical "${translation_source}" -qm "${translation_output}"
+        COMMAND $<TARGET_FILE:Qt${QT_VERSION_MAJOR}::lrelease> -removeidentical "${translation_source}" -qm "${translation_output}"
         DEPENDS "${translation_source}"
         VERBATIM)
       list(APPEND translation_outputs "${translation_output}")
@@ -129,7 +136,7 @@ function(add_osmscout_translations target)
   endif()
   add_dependencies(${target} osmscout-translations)
 
-  if(FLAVOR STREQUAL "kirigami" OR FLAVOR STREQUAL "qtcontrols")
+  if(FLAVOR STREQUAL "kirigami" OR FLAVOR STREQUAL "qtcontrols" OR FLAVOR STREQUAL "qtcontrols6")
     set(translation_qrc "${CMAKE_CURRENT_BINARY_DIR}/${target}-translations.qrc")
     file(WRITE "${translation_qrc}" "<RCC>\n  <qresource prefix=\"/i18n\">\n")
     foreach(translation_output ${translation_outputs})
@@ -138,7 +145,11 @@ function(add_osmscout_translations target)
         "    <file alias=\"${translation_resource_name}\">${translation_output}</file>\n")
     endforeach()
     file(APPEND "${translation_qrc}" "  </qresource>\n</RCC>\n")
-    qt5_add_resources(translation_resources "${translation_qrc}")
+    if(QT_VERSION_MAJOR EQUAL 6)
+      qt6_add_resources(translation_resources "${translation_qrc}")
+    else()
+      qt5_add_resources(translation_resources "${translation_qrc}")
+    endif()
     target_sources(${target} PRIVATE ${translation_resources})
   elseif(FLAVOR STREQUAL "silica" AND "${target}" STREQUAL "${APP_NAME}")
     install(FILES ${translation_outputs}

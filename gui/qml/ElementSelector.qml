@@ -19,7 +19,6 @@
  */
 
 import QtQuick 2.0
-import harbour.osmscout.server.FileManager 1.0
 import "platform"
 
 Column {
