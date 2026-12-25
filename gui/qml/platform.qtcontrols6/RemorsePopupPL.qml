@@ -17,6 +17,7 @@
  */
 
 import QtQuick
+
 Item {
     function execute(title, callback, timeout) {
         console.log("TODO: RemorsePopup not implemented. Called with " + title + " and timeout " + timeout);

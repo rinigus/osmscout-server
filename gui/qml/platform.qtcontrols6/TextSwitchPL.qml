@@ -18,6 +18,7 @@
 
 import QtQuick
 import QtQuick.Controls
+
 Item {
     id: item
     height: sw.height + desc.height + desc.anchors.topMargin

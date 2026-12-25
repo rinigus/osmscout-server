@@ -18,6 +18,7 @@
 
 import QtQuick
 import QtQuick.Controls
+
 Button {
     font.pixelSize: styler.themeFontSizeMedium
     width: Math.max(implicitWidth, preferredWidth)

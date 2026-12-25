@@ -17,6 +17,20 @@ QtObject {
     property string homePath
     property string title
 
+    property FileDialog fileDialog: FileDialog {
+        parentWindow: app
+        title: selector.title
+        currentFolder: "file://" + selector.homePath
+        onAccepted: selector.selected(selectedFile)
+    }
+
+    property FolderDialog folderDialog: FolderDialog {
+        parentWindow: app
+        title: selector.title
+        currentFolder: "file://" + selector.homePath
+        onAccepted: selector.selected(selectedFolder)
+    }
+
     function open() {
         if (directory)
             folderDialog.open()
@@ -30,19 +44,5 @@ QtObject {
             path = decodeURIComponent(path.substring(7))
         if (callback)
             callback(path)
-    }
-
-    property FileDialog fileDialog: FileDialog {
-        parentWindow: app
-        title: selector.title
-        currentFolder: "file://" + selector.homePath
-        onAccepted: selector.selected(selectedFile)
-    }
-
-    property FolderDialog folderDialog: FolderDialog {
-        parentWindow: app
-        title: selector.title
-        currentFolder: "file://" + selector.homePath
-        onAccepted: selector.selected(selectedFolder)
     }
 }

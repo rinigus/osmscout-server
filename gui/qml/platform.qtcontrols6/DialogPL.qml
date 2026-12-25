@@ -17,7 +17,6 @@
  */
 
 import QtQuick
-import QtQuick.Controls
 import "."
 
 PagePL {
@@ -30,7 +29,6 @@ PagePL {
 
     property var    acceptDestination
     property bool   acceptDestinationPop: false
-    property string acceptText: qsTr("Accept")
     property alias  canAccept: page.canNavigateForward
     property bool   isDialog: true
 

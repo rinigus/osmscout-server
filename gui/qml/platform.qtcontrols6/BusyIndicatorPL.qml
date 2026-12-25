@@ -18,6 +18,7 @@
 
 import QtQuick
 import QtQuick.Controls
+
 BusyIndicator {
     anchors.centerIn: parent
 }

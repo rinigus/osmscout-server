@@ -18,6 +18,7 @@
 
 import QtQuick
 import QtQuick.Controls
+
 Label {
     elide: {
         if (truncMode === truncModes.elide) return Text.ElideRight;

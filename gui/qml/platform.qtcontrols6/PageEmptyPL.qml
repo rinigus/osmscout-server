@@ -18,6 +18,7 @@
 
 import QtQuick
 import QtQuick.Controls
+
 Item {
     id: page
     height: parent ? parent.height : undefined
