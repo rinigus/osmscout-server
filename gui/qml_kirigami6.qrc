@@ -1,0 +1,26 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="qml/platform/ApplicationWindowPL.qml">qml/platform.kirigami6/ApplicationWindowPL.qml</file>
+        <file alias="qml/platform/BusyIndicatorPL.qml">qml/platform.qtcontrols6/BusyIndicatorPL.qml</file>
+        <file alias="qml/platform/ButtonPL.qml">qml/platform.qtcontrols6/ButtonPL.qml</file>
+        <file alias="qml/platform/ComboBoxPL.qml">qml/platform.kirigami6/ComboBoxPL.qml</file>
+        <file alias="qml/platform/DialogPL.qml">qml/platform.kirigami6/DialogPL.qml</file>
+        <file alias="qml/platform/FileSelectorPL.qml">qml/platform.qtcontrols6/FileSelectorPL.qml</file>
+        <file alias="qml/platform/FormLayoutPL.qml">qml/platform.kirigami6/FormLayoutPL.qml</file>
+        <file alias="qml/platform/IconButtonPL.qml">qml/platform.kirigami6/IconButtonPL.qml</file>
+        <file alias="qml/platform/IconPL.qml">qml/platform.qtcontrols6/IconPL.qml</file>
+        <file alias="qml/platform/LabelPL.qml">qml/platform.qtcontrols6/LabelPL.qml</file>
+        <file alias="qml/platform/ListItemPL.qml">qml/platform.kirigami6/ListItemPL.qml</file>
+        <file alias="qml/platform/MenuDrawerItemPL.qml">qml/platform.kirigami6/MenuDrawerItemPL.qml</file>
+        <file alias="qml/platform/MenuDrawerPL.qml">qml/platform.kirigami6/MenuDrawerPL.qml</file>
+        <file alias="qml/platform/PageEmptyPL.qml">qml/platform.kirigami6/PageEmptyPL.qml</file>
+        <file alias="qml/platform/PageListPL.qml">qml/platform.kirigami6/PageListPL.qml</file>
+        <file alias="qml/platform/PagePL.qml">qml/platform.kirigami6/PagePL.qml</file>
+        <file alias="qml/platform/RemorsePopupPL.qml">qml/platform.qtcontrols6/RemorsePopupPL.qml</file>
+        <file alias="qml/platform/SectionHeaderPL.qml">qml/platform.kirigami6/SectionHeaderPL.qml</file>
+        <file alias="qml/platform/StackPL.qml">qml/platform.kirigami6/StackPL.qml</file>
+        <file alias="qml/platform/StylerPL.qml">qml/platform.kirigami6/StylerPL.qml</file>
+        <file alias="qml/platform/TextFieldPL.qml">qml/platform.kirigami6/TextFieldPL.qml</file>
+        <file alias="qml/platform/TextSwitchPL.qml">qml/platform.kirigami6/TextSwitchPL.qml</file>
+    </qresource>
+</RCC>

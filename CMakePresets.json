@@ -18,6 +18,14 @@
       }
     },
     {
+      "name": "debug-kirigami-qt6",
+      "displayName": "Debug Kirigami Qt 6",
+      "inherits": "debug-qtcontrols-qt6",
+      "cacheVariables": {
+        "FLAVOR": "kirigami6"
+      }
+    },
+    {
       "name": "debug-qtcontrols-qt6",
       "displayName": "Debug Qt Controls Qt 6",
       "generator": "Ninja",

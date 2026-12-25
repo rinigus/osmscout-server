@@ -38,7 +38,7 @@ if(FLAVOR STREQUAL "silica")
     TRANSLATION_FOLDER=\"${CMAKE_INSTALL_FULL_DATAROOTDIR}/${APP_NAME}/translations\")
   set_target_properties(${APP_NAME} PROPERTIES
     INSTALL_RPATH "${CMAKE_INSTALL_FULL_DATAROOTDIR}/${APP_NAME}/lib")
-elseif(FLAVOR STREQUAL "kirigami" OR FLAVOR STREQUAL "qtcontrols" OR FLAVOR STREQUAL "qtcontrols6")
+elseif(FLAVOR STREQUAL "kirigami" OR FLAVOR STREQUAL "kirigami6" OR FLAVOR STREQUAL "qtcontrols" OR FLAVOR STREQUAL "qtcontrols6")
   target_compile_definitions(${APP_NAME} PRIVATE
     IS_QTCONTROLS_QT
     TRANSLATION_FOLDER=\":/i18n\")
