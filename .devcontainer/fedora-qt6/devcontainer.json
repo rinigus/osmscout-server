@@ -1,6 +1,6 @@
 {
-  "name": "Qt6 Local (Fedora 44)",
-  "image": "localhost/osmscout-server-qt6:local",
+  "name": "Qt6 Latest (Fedora 44)",
+  "image": "ghcr.io/rinigus/osmscout-server-devcontainer-qt6:latest",
   "workspaceFolder": "/workspace",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
   "initializeCommand": "mkdir -p ${localWorkspaceFolder}/.devcontainer/state/config ${localWorkspaceFolder}/.devcontainer/state/fedora-qt6/local ${localWorkspaceFolder}/.devcontainer/state/fedora-qt6/cache",
