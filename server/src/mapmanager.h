@@ -30,12 +30,14 @@
 #include <QString>
 #include <QStringList>
 #include <QJsonObject>
+#include <QJsonArray>
 #include <QList>
 #include <QSet>
 #include <QHash>
 #include <QPointer>
 #include <QDateTime>
-#include <QtSql>
+#include <QSqlDatabase>
+#include <QSqlQuery>
 
 #include <cstdint>
 

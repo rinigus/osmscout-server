@@ -18,6 +18,8 @@
  */
 
 #include "mapmanager.h"
+#include <QSqlError>
+#include <QStandardPaths>
 
 #include "appsettings.h"
 #include "config.h"

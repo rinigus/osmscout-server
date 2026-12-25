@@ -11,7 +11,7 @@
 #include "config.h"
 
 #include <QtCore/QObject>
-#include <QtDBus/QtDBus>
+#include <QtDBus/QDBusAbstractAdaptor>
 QT_BEGIN_NAMESPACE
 class QByteArray;
 template<class T> class QList;
