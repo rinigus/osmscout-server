@@ -153,7 +153,8 @@ void Manager::loadSettings()
   }
 
   m_map_selected = settings.valueString(MAPMANAGER_SETTINGS "map_selected");
-  m_provided_url = settings.valueString(MAPMANAGER_SETTINGS "provided_url");
+  const QString old_provided_url = m_provided_url;
+  m_provided_url = settings.valueString(MAPMANAGER_SETTINGS "provided_url").trimmed();
   m_development_disable_url_update = settings.valueBool(MAPMANAGER_SETTINGS "development_disable_url_update");
 
   for (Feature *p: m_features) p->loadSettings();
@@ -225,6 +226,9 @@ void Manager::loadSettings()
   checkUpdates();
   if (old_selection != m_map_selected)
     emit selectedMapChanged(m_map_selected);
+
+  if (!old_provided_url.isEmpty() && old_provided_url != m_provided_url)
+    updateProvided();
 }
 
 bool Manager::ready()
