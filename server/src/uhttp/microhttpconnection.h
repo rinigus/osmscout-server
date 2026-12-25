@@ -27,38 +27,37 @@
 
 namespace MicroHTTP {
 
-  class Server;
+class Server;
 
-  class Connection
-  {
-  public:
-    enum State { Wait, Done, Error, NoInstance };
+class Connection {
+public:
+  enum State { Wait, Done, Error, NoInstance };
 
-  public:
-    typedef char* keytype;
-    static const keytype empty;
+public:
+  typedef char        *keytype;
+  static const keytype empty;
 
-  public:
-    Connection(Server *server, MHD_Connection *connection);
+public:
+  Connection(Server *server, MHD_Connection *connection);
 
-    Server* server() { return m_server; }
-    QByteArray& data() { return m_data; }
-    MHD_Connection* connection() { return m_connection; }
-    State state() { return m_state; }
-    QByteArray& postData() { return m_post_data; }
+  Server         *server() { return m_server; }
+  QByteArray     &data() { return m_data; }
+  MHD_Connection *connection() { return m_connection; }
+  State           state() { return m_state; }
+  QByteArray     &postData() { return m_post_data; }
 
-    void setState(State s) { m_state = s; }
-    void setData(QByteArray &data) { m_data = data; }
-    bool appendPostData(const char *upload_data, size_t upload_data_size);
+  void setState(State s) { m_state = s; }
+  void setData(QByteArray &data) { m_data = data; }
+  bool appendPostData(const char *upload_data, size_t upload_data_size);
 
-  protected:
-    Server *m_server = NULL;
-    QByteArray m_data;
-    QByteArray m_post_data;
-    MHD_Connection *m_connection = NULL;
-    State m_state = Wait;
-  };
+protected:
+  Server         *m_server = NULL;
+  QByteArray      m_data;
+  QByteArray      m_post_data;
+  MHD_Connection *m_connection = NULL;
+  State           m_state = Wait;
+};
 
-}
+} // namespace MicroHTTP
 
 #endif // CONNECTION_H

@@ -41,6 +41,8 @@
         "twxs.cmake"
       ],
       "settings": {
+        "C_Cpp.clang_format_path": "/usr/local/bin/clang-format",
+        "C_Cpp.clang_format_style": "file",
         "cmake.configureOnOpen": false,
         "cmake.useCMakePresets": "always",
         "qt-core.additionalQtPaths": [

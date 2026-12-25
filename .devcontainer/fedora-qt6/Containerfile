@@ -31,13 +31,17 @@ RUN dnf install -y \
         boost-devel cmake curl dbus-x11 gcc gcc-c++ git kf6-kirigami \
         kyotocabinet-devel libcurl-devel libmicrohttpd-devel libtiff-devel \
         lz4-devel make marisa-devel mesa-dri-drivers ninja-build \
-        pkgconf-pkg-config protobuf-devel pulseaudio-libs qt6-qt5compat \
+        pipx pkgconf-pkg-config protobuf-devel pulseaudio-libs qt6-qt5compat \
         qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtpositioning-devel \
         qt6-qttools-devel qt6-qtwayland sqlite-devel sudo systemd-devel \
         which zlib-devel \
     && printf '%s\n' /usr/local/lib /usr/local/lib64 > /etc/ld.so.conf.d/osmscout-local.conf \
     && ldconfig \
     && dnf clean all
+
+COPY .devcontainer/common/install-clang-format.sh /tmp/install-clang-format.sh
+RUN PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin bash /tmp/install-clang-format.sh \
+    && rm /tmp/install-clang-format.sh
 
 RUN groupadd --gid "${USER_GID}" "${USERNAME}" \
     && useradd --uid "${USER_UID}" --gid "${USER_GID}" -m -s /bin/bash "${USERNAME}" \

@@ -11,13 +11,10 @@
  * Implementation of interface class GeoMaster
  */
 
-GeoMaster::GeoMaster(const QString &service, const QString &path, const QDBusConnection &connection, QObject *parent)
-    : QDBusAbstractInterface(service, path, staticInterfaceName(), connection, parent)
-{
+GeoMaster::GeoMaster(const QString &service, const QString &path, const QDBusConnection &connection,
+                     QObject *parent)
+  : QDBusAbstractInterface(service, path, staticInterfaceName(), connection, parent) {
   connect(this, &GeoMaster::reloadData, &GeoMaster::warnLargeRamLangNotSpecifiedChanged);
 }
 
-GeoMaster::~GeoMaster()
-{
-}
-
+GeoMaster::~GeoMaster() {}

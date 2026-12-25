@@ -78,6 +78,7 @@ RUN apt-get update \
         libtiff-dev \
         locales \
         ninja-build \
+        pipx \
         pkg-config \
         qtbase5-dev \
         qtdeclarative5-dev \
@@ -95,6 +96,10 @@ RUN apt-get update \
         zlib1g-dev \
     && ldconfig \
     && rm -rf /var/lib/apt/lists/*
+
+COPY .devcontainer/common/install-clang-format.sh /tmp/install-clang-format.sh
+RUN PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin bash /tmp/install-clang-format.sh \
+    && rm /tmp/install-clang-format.sh
 
 RUN groupadd --gid "${USER_GID}" "${USERNAME}" \
     && useradd --uid "${USER_UID}" --gid "${USER_GID}" -m -s /bin/bash "${USERNAME}" \
