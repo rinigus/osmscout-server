@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$root"
+
+container_engine=${CONTAINER_ENGINE:-podman}
+container_image=${TRANSLATIONS_CONTAINER_IMAGE:-ghcr.io/rinigus/osmscout-server-devcontainer-qt5:latest}
+case "$container_image" in
+  *qt6*) flavor=kirigami6 ;;
+  *) flavor=kirigami ;;
+esac
+build_dir="build-translations"
+
+run_cmake() {
+  "$container_engine" run --rm --userns=keep-id \
+    -v "$root:/workspace:Z" -w /workspace "$container_image" \
+    cmake "$@"
+}
+
+run_cmake -S . -B "$build_dir" -G Ninja -DFLAVOR="$flavor" \
+  -DCMAKE_BUILD_TYPE=Release -DWITH_MAPNIK=OFF -DWITH_VALHALLA=OFF -DWITH_SYSTEMD=OFF
+run_cmake --build "$build_dir" --target osmscout-update-translations
+catalogs_before=$(printf '%s\n' translations/harbour-osmscout-server-*.ts)
+
+# push and pull translations from transifex
+tx push -s
+tx pull -a --minimum-perc=75
+
+# CMake's catalog glob must be refreshed if languages were added or removed.
+catalogs_after=$(printf '%s\n' translations/harbour-osmscout-server-*.ts)
+if [ "$catalogs_before" != "$catalogs_after" ]; then
+  run_cmake -S . -B "$build_dir"
+fi
+run_cmake --build "$build_dir" --target osmscout-translations
