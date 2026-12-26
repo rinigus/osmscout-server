@@ -2,18 +2,10 @@
 %if !0%{?fedora}
 %define sailfishos 1
 %endif
-%bcond_with jollaharbour
-
-
 %if 0%{?sailfishos}
 Name:       harbour-osmscout-server
 %else
 Name:       osmscout-server
-%endif
-
-%if %{with jollaharbour}
-%define __provides_exclude_from ^%{_datadir}/.*$
-%define __requires_exclude ^libboost_filesystem|libboost_regex|libboost_system|libboost_iostreams|libboost_chrono|libboost_thread|libboost_date_time|libpostal|libprotobuf|liblz4|libfreetype|libharfbuzz|libjpeg|libtiff.*$
 %endif
 
 Summary:    Offline maps, routing, and search
@@ -108,7 +100,6 @@ cd build-rpm
 cmake \
     -DCMAKE_INSTALL_PREFIX:PATH=/usr \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_RPATH=%{_datadir}/%{name}/lib: \
     -DVERSION='%{version}-%{release}' \
     -DFLAVOR=silica \
     -DWITH_DBUS_ACTIVATION=ON \
@@ -132,40 +123,6 @@ make DESTDIR=%{buildroot} install
 desktop-file-install --delete-original       \
   --dir %{buildroot}%{_datadir}/applications             \
    %{buildroot}%{_datadir}/applications/*.desktop
-
-%if 0%{?sailfishos}
-
-%if %{with jollaharbour}
-# ship all shared libraries not allowed in Harbour with the app
-mkdir -p %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libtiff.so.5 %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libharfbuzz.so.0 %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libjpeg.so.62 %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libfreetype.so.6 %{buildroot}%{_datadir}/%{name}/lib
-
-cp %{_libdir}/libboost_filesystem-mt.so.* %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libboost_filesystem.so.* %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libboost_regex-mt.so.* %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libboost_regex.so.* %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libboost_system-mt.so.* %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libboost_system.so.* %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libboost_iostreams-mt.so.* %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libboost_date_time-mt.so.* %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libboost_chrono-mt.so.* %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libboost_thread-mt.so.* %{buildroot}%{_datadir}/%{name}/lib
-
-cp %{_libdir}/libpostal.so*  %{buildroot}%{_datadir}/%{name}/lib
-
-cp %{_libdir}/libprotobuf.so*  %{buildroot}%{_datadir}/%{name}/lib
-
-cp %{_libdir}/liblz4.so.1* %{buildroot}%{_datadir}/%{name}/lib
-
-# strip executable bit from all libraries
-chmod -x %{buildroot}%{_datadir}/%{name}/lib/*.so*
-%endif
-
-%endif # sailfishos
-
 
 %files
 %defattr(-,root,root,-)
