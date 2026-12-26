@@ -20,6 +20,9 @@ permissions:
 jobs:
   build-test-publish:
     runs-on: ubuntu-24.04
+    concurrency:
+      group: devcontainer-${{ github.repository }}-${{ matrix.image_suffix }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       matrix:
@@ -112,11 +115,19 @@ jobs:
           cache-from: type=gha,scope=devcontainer-${{ matrix.image_suffix }}
           cache-to: type=gha,mode=max,scope=devcontainer-${{ matrix.image_suffix }}
 
-      - name: Keep the three newest ${{ matrix.name }} devcontainer versions
+      # The official deletion action can remove child manifests still referenced
+      # by tagged image indexes: https://github.com/actions/delete-package-versions/issues/90
+      - name: Clean up old ${{ matrix.name }} devcontainer images
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        uses: actions/delete-package-versions@v5
+        uses: dataaxiom/ghcr-cleanup-action@v1
         with:
-          package-name: ${{ env.PACKAGE_NAME }}
-          package-type: container
-          min-versions-to-keep: 3
+          package: ${{ env.PACKAGE_NAME }}
           token: ${{ secrets.GITHUB_TOKEN }}
+          keep-n-tagged: 3
+          exclude-tags: latest
+          delete-untagged: true
+          validate: true
+
+      - name: Verify published ${{ matrix.name }} image can be pulled
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: docker pull "${{ env.IMAGE_NAME }}:latest"
