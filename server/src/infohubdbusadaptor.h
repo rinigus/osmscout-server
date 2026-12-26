@@ -1,13 +1,12 @@
 #ifndef INFOHUBDBUSADAPTOR_H
 #define INFOHUBDBUSADAPTOR_H
 
-#include "infohub.h"
 #include "config.h"
+#include "infohub.h"
 
 #include <QDBusAbstractAdaptor>
 
-class InfoHubDBusAdaptor : public QDBusAbstractAdaptor
-{
+class InfoHubDBusAdaptor : public QDBusAbstractAdaptor {
   Q_OBJECT
   Q_CLASSINFO("D-Bus Interface", DBUS_INTERFACE_INFOHUB)
 
@@ -18,7 +17,7 @@ public:
   InfoHubDBusAdaptor(InfoHub *parent);
 
   bool error() { return m->error(); }
-  int queue() { return m->queue(); }
+  int  queue() { return m->queue(); }
 
 signals:
   void errorChanged(bool error);

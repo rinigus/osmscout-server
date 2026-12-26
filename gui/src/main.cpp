@@ -5,7 +5,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-
 #ifdef IS_QTCONTROLS_QT
 #include <QApplication>
 #endif
@@ -14,26 +13,28 @@
 #include <sailfishapp.h>
 #endif // of IS_SAILFISH_OS
 
-#include <QtQuick>
-#include <QtQml>
 #include <QQmlApplicationEngine>
+#include <QtQml>
+#include <QtQuick>
 
 #include "config-common.h"
+#ifdef IS_SAILFISH_OS
 #include "filemodel.h"
+#endif
 #include "servercontroller.h"
 #include "trackdbusservice.h"
 
 #include "appsettings.h"
 #include "geomaster.h"
-#include "mapmanager.h"
 #include "infohub.h"
 #include "logger.h"
+#include "mapmanager.h"
 #include "modulechecker.h"
 #include "serverdbusroot.h"
 #include "systemdservice.h"
 
-#include <QDBusConnection>
 #include <QCommandLineParser>
+#include <QDBusConnection>
 #include <QTranslator>
 #ifdef IS_QTCONTROLS_QT
 #include <QQuickStyle>
@@ -45,8 +46,7 @@
 
 ////////////////////////////////////////////////
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
 #ifdef IS_QTCONTROLS_QT
 #ifdef DEFAULT_FALLBACK_STYLE
   if (QQuickStyle::name().isEmpty())
@@ -58,9 +58,9 @@ int main(int argc, char *argv[])
   QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
 #endif
 #ifdef IS_QTCONTROLS_QT
-  QScopedPointer<QApplication> app(new QApplication(argc,argv));
+  QScopedPointer<QApplication> app(new QApplication(argc, argv));
 #endif
-#if defined(IS_SAILFISH_OS) || defined(IS_QTCONTROLS_QT)
+#ifdef IS_SAILFISH_OS
   qmlRegisterType<FileModel>("harbour.osmscout.server.FileManager", 1, 0, "FileModel");
 #endif
 
@@ -76,24 +76,22 @@ int main(int argc, char *argv[])
   {
     QString tr_path(TRANSLATION_FOLDER);
 
-    if ( !tr_path.isEmpty() )
-      {
-        QString locale = QLocale::system().name();
-        QTranslator *translator = new QTranslator();
+    if (!tr_path.isEmpty()) {
+      QString      locale = QLocale::system().name();
+      QTranslator *translator = new QTranslator();
 
-        if ( !translator->load(QLocale(),
-                       #ifdef IS_QTCONTROLS_QT
-                               "osmscout-server",
-                       #else
-                               APP_NAME,
-                       #endif
-                               "-",
-                               tr_path) )
-          qWarning() << "Failed to load translation for " << locale
-                     << " " << tr_path;
+      if (!translator->load(QLocale(),
+#ifdef IS_QTCONTROLS_QT
+                            "osmscout-server",
+#else
+                            APP_NAME,
+#endif
+                            "-",
+                            tr_path))
+        qWarning() << "Failed to load translation for " << locale << " " << tr_path;
 
-        app->installTranslator(translator);
-      }
+      app->installTranslator(translator);
+    }
   }
 
   // set fallback icons for platforms that need it
@@ -116,37 +114,36 @@ int main(int argc, char *argv[])
   QDBusConnection dbusconnection = QDBusConnection::sessionBus();
 
   // setup proxies
-  AppSettings settings(DBUS_SERVICE, DBUS_PATH_SETTINGS, dbusconnection);
-  GeoMaster geoMaster(DBUS_SERVICE, DBUS_PATH_GEOMASTER, dbusconnection);
-  InfoHub infoHub(DBUS_SERVICE, DBUS_PATH_INFOHUB, dbusconnection);
-  Logger logger(DBUS_SERVICE, DBUS_PATH_LOGGER, dbusconnection);
+  AppSettings    settings(DBUS_SERVICE, DBUS_PATH_SETTINGS, dbusconnection);
+  GeoMaster      geoMaster(DBUS_SERVICE, DBUS_PATH_GEOMASTER, dbusconnection);
+  InfoHub        infoHub(DBUS_SERVICE, DBUS_PATH_INFOHUB, dbusconnection);
+  Logger         logger(DBUS_SERVICE, DBUS_PATH_LOGGER, dbusconnection);
   SystemDService systemd_service(DBUS_SERVICE, DBUS_PATH_SYSTEMD, dbusconnection);
-  MapManager manager(DBUS_SERVICE, DBUS_PATH_MANAGER, dbusconnection);
-  ModuleChecker modules(DBUS_SERVICE, DBUS_PATH_MODULES, dbusconnection);
+  MapManager     manager(DBUS_SERVICE, DBUS_PATH_MANAGER, dbusconnection);
+  ModuleChecker  modules(DBUS_SERVICE, DBUS_PATH_MODULES, dbusconnection);
   ServerDBusRoot serverDBusRoot(DBUS_SERVICE, DBUS_PATH_ROOT, dbusconnection);
 
   ServerController serverController;
   TrackDBusService service;
 
   // reconnect to server if it appears and reload all properties
-  QObject::connect(&service, &TrackDBusService::serviceAppeared,
-                   &serverController, &ServerController::onServiceAppeared);
-  QObject::connect(&service, &TrackDBusService::serviceAppeared,
-                   &serverDBusRoot, &ServerDBusRoot::reloadData);
-  QObject::connect(&service, &TrackDBusService::serviceAppeared,
-                   &settings, &AppSettings::reloadData);
-  QObject::connect(&service, &TrackDBusService::serviceAppeared,
-                   &geoMaster, &GeoMaster::reloadData);
-  QObject::connect(&service, &TrackDBusService::serviceAppeared,
-                   &infoHub, &InfoHub::reloadData);
-  QObject::connect(&service, &TrackDBusService::serviceAppeared,
-                   &logger, &Logger::reloadData);
-  QObject::connect(&service, &TrackDBusService::serviceAppeared,
-                   &systemd_service, &SystemDService::reloadData);
-  QObject::connect(&service, &TrackDBusService::serviceAppeared,
-                   &manager, &MapManager::reloadData);
-  QObject::connect(&service, &TrackDBusService::serviceAppeared,
-                   &modules, &ModuleChecker::reloadData);
+  QObject::connect(&service,
+                   &TrackDBusService::serviceAppeared,
+                   &serverController,
+                   &ServerController::onServiceAppeared);
+  QObject::connect(
+      &service, &TrackDBusService::serviceAppeared, &serverDBusRoot, &ServerDBusRoot::reloadData);
+  QObject::connect(
+      &service, &TrackDBusService::serviceAppeared, &settings, &AppSettings::reloadData);
+  QObject::connect(
+      &service, &TrackDBusService::serviceAppeared, &geoMaster, &GeoMaster::reloadData);
+  QObject::connect(&service, &TrackDBusService::serviceAppeared, &infoHub, &InfoHub::reloadData);
+  QObject::connect(&service, &TrackDBusService::serviceAppeared, &logger, &Logger::reloadData);
+  QObject::connect(
+      &service, &TrackDBusService::serviceAppeared, &systemd_service, &SystemDService::reloadData);
+  QObject::connect(&service, &TrackDBusService::serviceAppeared, &manager, &MapManager::reloadData);
+  QObject::connect(
+      &service, &TrackDBusService::serviceAppeared, &modules, &ModuleChecker::reloadData);
 
   // ////////////////////////////
   // QML setup
@@ -162,49 +159,47 @@ int main(int argc, char *argv[])
 #endif
 #ifdef IS_QTCONTROLS_QT
   QQmlApplicationEngine engine;
-  QQmlContext *rootContext = engine.rootContext();
+  QQmlContext          *rootContext = engine.rootContext();
 #endif
 
-  if (rootContext)
-    {
-      rootContext->setContextProperty("programName", "OSM Scout Server");
-      rootContext->setContextProperty("programVersion", APP_VERSION);
-      rootContext->setContextProperty("settingsMapManagerPrefix", MAPMANAGER_SETTINGS);
-      rootContext->setContextProperty("settingsGeneralPrefix", GENERAL_SETTINGS);
-      rootContext->setContextProperty("settingsOsmPrefix", OSM_SETTINGS);
-      rootContext->setContextProperty("settingsSpeedPrefix", ROUTING_SPEED_SETTINGS);
-      rootContext->setContextProperty("settingsGeomasterPrefix", GEOMASTER_SETTINGS);
-      rootContext->setContextProperty("settingsMapnikPrefix", MAPNIKMASTER_SETTINGS);
-      rootContext->setContextProperty("settingsValhallaPrefix", VALHALLA_MASTER_SETTINGS);
-      rootContext->setContextProperty("settingsRequestMapperPrefix", REQUEST_MAPPER_SETTINGS);
+  if (rootContext) {
+    rootContext->setContextProperty("programName", "OSM Scout Server");
+    rootContext->setContextProperty("programVersion", APP_VERSION);
+    rootContext->setContextProperty("settingsMapManagerPrefix", MAPMANAGER_SETTINGS);
+    rootContext->setContextProperty("settingsGeneralPrefix", GENERAL_SETTINGS);
+    rootContext->setContextProperty("settingsOsmPrefix", OSM_SETTINGS);
+    rootContext->setContextProperty("settingsSpeedPrefix", ROUTING_SPEED_SETTINGS);
+    rootContext->setContextProperty("settingsGeomasterPrefix", GEOMASTER_SETTINGS);
+    rootContext->setContextProperty("settingsMapnikPrefix", MAPNIKMASTER_SETTINGS);
+    rootContext->setContextProperty("settingsValhallaPrefix", VALHALLA_MASTER_SETTINGS);
+    rootContext->setContextProperty("settingsRequestMapperPrefix", REQUEST_MAPPER_SETTINGS);
 
-      rootContext->setContextProperty("serverController", &serverController);
-      rootContext->setContextProperty("service", &service);
+    rootContext->setContextProperty("serverController", &serverController);
+    rootContext->setContextProperty("service", &service);
 
-      rootContext->setContextProperty("serverDBusRoot", &serverDBusRoot);
-      rootContext->setContextProperty("settings", &settings);
-      rootContext->setContextProperty("infohub", &infoHub);
-      rootContext->setContextProperty("logger", &logger);
-      rootContext->setContextProperty("manager", &manager);
-      rootContext->setContextProperty("modules", &modules);
-      rootContext->setContextProperty("systemd_service", &systemd_service);
-      rootContext->setContextProperty("geocoder", &geoMaster);
+    rootContext->setContextProperty("serverDBusRoot", &serverDBusRoot);
+    rootContext->setContextProperty("settings", &settings);
+    rootContext->setContextProperty("infohub", &infoHub);
+    rootContext->setContextProperty("logger", &logger);
+    rootContext->setContextProperty("manager", &manager);
+    rootContext->setContextProperty("modules", &modules);
+    rootContext->setContextProperty("systemd_service", &systemd_service);
+    rootContext->setContextProperty("geocoder", &geoMaster);
 
 #if defined(IS_SAILFISH_OS)
-      // hack to make main menu consistent with expectations
-      // at Sailfish OS.
-      rootContext->setContextProperty("reverseMainMenu", true);
+    // hack to make main menu consistent with expectations
+    // at Sailfish OS.
+    rootContext->setContextProperty("reverseMainMenu", true);
 #else
-      rootContext->setContextProperty("reverseMainMenu", false);
+    rootContext->setContextProperty("reverseMainMenu", false);
 #endif
-    }
+  }
 
 #ifdef IS_SAILFISH_OS
-  if (v)
-    {
-      v->setSource(SailfishApp::pathTo("qml/osmscout-server.qml"));
-      v->show();
-    }
+  if (v) {
+    v->setSource(SailfishApp::pathTo("qml/osmscout-server.qml"));
+    v->show();
+  }
 #endif
 #ifdef IS_QTCONTROLS_QT
   engine.load(QUrl(QStringLiteral("qrc:/qml/osmscout-server.qml")));

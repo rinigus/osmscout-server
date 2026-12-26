@@ -10,23 +10,22 @@
 
 #include "config-common.h"
 
-#include <QtCore/QObject>
 #include <QtCore/QList>
+#include <QtCore/QObject>
 #include <QtCore/QString>
 #include <QtCore/QStringList>
 #include <QtCore/QVariant>
 #include <QtDBus/QtDBus>
 
-class ServerDBusRoot : public QDBusAbstractInterface
-{
+class ServerDBusRoot : public QDBusAbstractInterface {
   Q_OBJECT
 
 public:
-  static inline const char *staticInterfaceName()
-  { return DBUS_INTERFACE_ROOT; }
+  static inline const char *staticInterfaceName() { return DBUS_INTERFACE_ROOT; }
 
 public:
-  ServerDBusRoot(const QString &service, const QString &path, const QDBusConnection &connection, QObject *parent = nullptr);
+  ServerDBusRoot(const QString &service, const QString &path, const QDBusConnection &connection,
+                 QObject *parent = nullptr);
 
   ~ServerDBusRoot();
 
@@ -34,15 +33,12 @@ public:
 
   Q_PROPERTY(QString VersionLibs READ versionLibs NOTIFY reloadData)
 
-  inline QString version() const
-  { return qvariant_cast< QString >(property("Version")); }
+  inline QString version() const { return qvariant_cast<QString>(property("Version")); }
 
-  inline QString versionLibs() const
-  { return qvariant_cast< QString >(property("VersionLibs")); }
+  inline QString versionLibs() const { return qvariant_cast<QString>(property("VersionLibs")); }
 
 public Q_SLOTS:
-  inline void quit()
-  {
+  inline void quit() {
     QList<QVariant> argumentList;
     asyncCallWithArgumentList(QStringLiteral("Quit"), argumentList);
   }

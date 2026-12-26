@@ -30,34 +30,13 @@ RUN apt-get update \
         zlib1g-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Compile libpostal from source.
-RUN git clone --branch "${LIBPOSTAL_VERSION}" --depth 1 https://github.com/openvenues/libpostal.git /tmp/libpostal \
-    && cd /tmp/libpostal \
-    && ./bootstrap.sh \
-    && ./configure --datadir=/usr/local/share/libpostal --disable-data-download \
-    && make -C src -j"$(nproc)" libpostal.la \
-    && make -C src install-libLTLIBRARIES install-pkgincludeHEADERS \
-    && make install-pkgconfigDATA \
-    && rm -f /usr/local/lib/libpostal.a /usr/local/lib/libpostal.la \
-    && rm -rf /tmp/libpostal
+COPY .devcontainer/common/build-libpostal.sh /tmp/build-libpostal.sh
+RUN sh /tmp/build-libpostal.sh "${LIBPOSTAL_VERSION}" \
+    && rm /tmp/build-libpostal.sh
 
-# Compile Valhalla from upstream source without its data tools or services.
-RUN git clone --branch "${VALHALLA_VERSION}" --depth 1 --recurse-submodules --shallow-submodules https://github.com/valhalla/valhalla.git /tmp/valhalla \
-    && cd /tmp/valhalla \
-    && cmake -S . -B build -G "Unix Makefiles" \
-        -DBUILD_SHARED_LIBS=ON \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_INSTALL_PREFIX=/usr/local \
-        -DENABLE_DATA_TOOLS=OFF \
-        -DENABLE_PYTHON_BINDINGS=OFF \
-        -DENABLE_SERVICES=OFF \
-        -DENABLE_TESTS=OFF \
-        -DENABLE_TOOLS=OFF \
-        -DENABLE_WERROR=OFF \
-        -DENABLE_SINGLE_FILES_WERROR=OFF \
-    && cmake --build build --parallel "$(nproc)" \
-    && cmake --install build \
-    && rm -rf /tmp/valhalla
+COPY .devcontainer/common/build-valhalla.sh /tmp/build-valhalla.sh
+RUN sh /tmp/build-valhalla.sh "${VALHALLA_VERSION}" \
+    && rm /tmp/build-valhalla.sh
 
 FROM debian:13 AS devcontainer
 
@@ -99,6 +78,7 @@ RUN apt-get update \
         libtiff-dev \
         locales \
         ninja-build \
+        pipx \
         pkg-config \
         qtbase5-dev \
         qtdeclarative5-dev \
@@ -116,6 +96,10 @@ RUN apt-get update \
         zlib1g-dev \
     && ldconfig \
     && rm -rf /var/lib/apt/lists/*
+
+COPY .devcontainer/common/install-clang-format.sh /tmp/install-clang-format.sh
+RUN PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin bash /tmp/install-clang-format.sh \
+    && rm /tmp/install-clang-format.sh
 
 RUN groupadd --gid "${USER_GID}" "${USERNAME}" \
     && useradd --uid "${USER_UID}" --gid "${USER_GID}" -m -s /bin/bash "${USERNAME}" \

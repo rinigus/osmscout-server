@@ -9,8 +9,7 @@
 #include <QNetworkReply>
 #include <QProcess>
 
-class ServerController: public QObject
-{
+class ServerController : public QObject {
   Q_OBJECT
 
   Q_PROPERTY(QString status READ status NOTIFY statusChanged)
@@ -44,9 +43,9 @@ private:
 
 private:
   QNetworkAccessManager m_nam;
-  QDBusInterface m_dbus;
-  QString m_status;
-  QProcess *m_process{nullptr};
+  QDBusInterface        m_dbus;
+  QString               m_status;
+  QProcess             *m_process{ nullptr };
 };
 
 #endif // SERVERCONTROLLER_H

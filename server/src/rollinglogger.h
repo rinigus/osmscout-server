@@ -23,11 +23,10 @@
 #include "config.h"
 
 #include <QObject>
-#include <QString>
 #include <QQueue>
+#include <QString>
 
-class RollingLogger : public QObject
-{
+class RollingLogger : public QObject {
   Q_OBJECT
   Q_CLASSINFO("D-Bus Interface", DBUS_INTERFACE_LOGGER)
 
@@ -38,7 +37,7 @@ class RollingLogger : public QObject
 public:
   explicit RollingLogger(QObject *parent = 0);
 
-  const QString& log() const { return m_log_txt; }
+  const QString &log() const { return m_log_txt; }
 
 signals:
   void logChanged(QString);
@@ -53,7 +52,7 @@ protected:
   int m_size_max = 20;
 
   QQueue<QString> m_log;
-  QString m_log_txt;
+  QString         m_log_txt;
 };
 
 #endif // ROLLINGLOGGER_H

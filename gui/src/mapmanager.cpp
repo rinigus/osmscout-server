@@ -11,9 +11,9 @@
  * Implementation of interface class MapManager
  */
 
-MapManager::MapManager(const QString &service, const QString &path, const QDBusConnection &connection, QObject *parent)
-    : QDBusAbstractInterface(service, path, staticInterfaceName(), connection, parent)
-{
+MapManager::MapManager(const QString &service, const QString &path,
+                       const QDBusConnection &connection, QObject *parent)
+  : QDBusAbstractInterface(service, path, staticInterfaceName(), connection, parent) {
   connect(this, &MapManager::reloadData, &MapManager::availabilityChanged);
   connect(this, &MapManager::reloadData, &MapManager::deletingChanged);
   connect(this, &MapManager::reloadData, &MapManager::downloadingChanged);
@@ -24,7 +24,4 @@ MapManager::MapManager(const QString &service, const QString &path, const QDBusC
   connect(this, &MapManager::reloadData, &MapManager::subscriptionChanged);
 }
 
-MapManager::~MapManager()
-{
-}
-
+MapManager::~MapManager() {}

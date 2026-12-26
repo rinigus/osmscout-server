@@ -28,6 +28,10 @@ jobs:
             containerfile: .devcontainer/debian-qt5/Containerfile
             preset: debug-kirigami-qt5
             image_suffix: qt5
+          - name: Qt6
+            containerfile: .devcontainer/fedora-qt6/Containerfile
+            preset: debug-kirigami-qt6
+            image_suffix: qt6
     env:
       IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/osmscout-server-devcontainer-${{ matrix.image_suffix }}
       PACKAGE_NAME: osmscout-server-devcontainer-${{ matrix.image_suffix }}

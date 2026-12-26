@@ -1,16 +1,18 @@
 set(GUI_TARGET "${APP_NAME}-gui")
 
-find_package(Qt5 5.6 REQUIRED COMPONENTS Core DBus Gui Qml Quick)
+find_package(Qt${QT_VERSION_MAJOR} ${QT_MIN_VERSION} REQUIRED COMPONENTS Core DBus Gui Qml Quick)
 
 if(NOT FLAVOR STREQUAL "silica")
-  find_package(Qt5 5.6 REQUIRED COMPONENTS Widgets QuickControls2)
+  find_package(Qt${QT_VERSION_MAJOR} ${QT_MIN_VERSION} REQUIRED COMPONENTS Widgets QuickControls2)
 endif()
 
 add_executable(${GUI_TARGET}
   ${GUI_SOURCES}
-  ${GUI_HEADERS}
-  ${FILESELECTOR_SOURCES}
-  ${FILESELECTOR_HEADERS})
+  ${GUI_HEADERS})
+
+if(FLAVOR STREQUAL "silica")
+  target_sources(${GUI_TARGET} PRIVATE ${FILESELECTOR_SOURCES} ${FILESELECTOR_HEADERS})
+endif()
 
 target_include_directories(${GUI_TARGET} PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/src
@@ -23,11 +25,11 @@ target_compile_definitions(${GUI_TARGET} PRIVATE
   ${SCOUT_COMMON_COMPILE_DEFINITIONS})
 
 target_link_libraries(${GUI_TARGET} PRIVATE
-  Qt5::Core
-  Qt5::DBus
-  Qt5::Gui
-  Qt5::Qml
-  Qt5::Quick)
+  Qt${QT_VERSION_MAJOR}::Core
+  Qt${QT_VERSION_MAJOR}::DBus
+  Qt${QT_VERSION_MAJOR}::Gui
+  Qt${QT_VERSION_MAJOR}::Qml
+  Qt${QT_VERSION_MAJOR}::Quick)
 
 if(FLAVOR STREQUAL "silica")
   # SailfishApp supplies the platform application and QML-view entry points.
@@ -41,8 +43,8 @@ if(FLAVOR STREQUAL "silica")
 else()
   target_compile_definitions(${GUI_TARGET} PRIVATE IS_QTCONTROLS_QT)
   target_link_libraries(${GUI_TARGET} PRIVATE
-    Qt5::Widgets
-    Qt5::QuickControls2)
+    Qt${QT_VERSION_MAJOR}::Widgets
+    Qt${QT_VERSION_MAJOR}::QuickControls2)
 
   target_sources(${GUI_TARGET} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/qml_main.qrc
@@ -51,8 +53,14 @@ else()
   if(FLAVOR STREQUAL "kirigami")
     target_sources(${GUI_TARGET} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/qml_kirigami.qrc)
     target_compile_definitions(${GUI_TARGET} PRIVATE TRANSLATION_FOLDER=\":/i18n\")
+  elseif(FLAVOR STREQUAL "kirigami6")
+    target_sources(${GUI_TARGET} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/qml_kirigami6.qrc)
+    target_compile_definitions(${GUI_TARGET} PRIVATE TRANSLATION_FOLDER=\":/i18n\")
   elseif(FLAVOR STREQUAL "qtcontrols")
     target_sources(${GUI_TARGET} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/qml_qtcontrols.qrc)
+    target_compile_definitions(${GUI_TARGET} PRIVATE TRANSLATION_FOLDER=\":/i18n\")
+  elseif(FLAVOR STREQUAL "qtcontrols6")
+    target_sources(${GUI_TARGET} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/qml_qtcontrols6.qrc)
     target_compile_definitions(${GUI_TARGET} PRIVATE TRANSLATION_FOLDER=\":/i18n\")
   elseif(FLAVOR STREQUAL "uuitk")
     target_sources(${GUI_TARGET} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/qml_uuitk.qrc)

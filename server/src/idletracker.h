@@ -13,8 +13,7 @@
 
 #include <time.h>
 
-class IdleTracker : public QObject
-{
+class IdleTracker : public QObject {
   Q_OBJECT
 
 public:
@@ -34,9 +33,9 @@ protected:
   void checkIdle();
 
 private:
-  QTimer m_timer;
+  QTimer          m_timer;
   struct timespec m_last_call;
-  double m_idle_timeout;
+  double          m_idle_timeout;
 };
 
 #endif // IDLETRACKER_H

@@ -4,8 +4,7 @@
 #include <QDBusServiceWatcher>
 #include <QObject>
 
-class TrackDBusService : public QObject
-{
+class TrackDBusService : public QObject {
   Q_OBJECT
 
   Q_PROPERTY(bool available READ available NOTIFY availableChanged)
@@ -23,7 +22,7 @@ private:
 
 private:
   QDBusServiceWatcher m_watcher;
-  bool m_available{false};
+  bool                m_available{ false };
 };
 
 #endif // TRACKDBUSSERVICE_H

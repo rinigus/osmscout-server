@@ -1,0 +1,60 @@
+FROM fedora:44 AS dependencies
+
+ARG LIBPOSTAL_VERSION
+ARG VALHALLA_VERSION
+
+RUN dnf install -y \
+        autoconf automake boost-devel cmake gcc gcc-c++ git libcurl-devel \
+        libtool lz4-devel make pkgconf-pkg-config protobuf-compiler \
+        protobuf-devel zlib-devel \
+    && dnf clean all
+
+COPY .devcontainer/common/build-libpostal.sh /tmp/build-libpostal.sh
+RUN sh /tmp/build-libpostal.sh "${LIBPOSTAL_VERSION}" \
+    && rm /tmp/build-libpostal.sh
+
+COPY .devcontainer/common/build-valhalla.sh /tmp/build-valhalla.sh
+RUN sh /tmp/build-valhalla.sh "${VALHALLA_VERSION}" \
+    && rm /tmp/build-valhalla.sh
+
+FROM fedora:44 AS devcontainer
+
+ARG USERNAME=dev
+ARG USER_UID=1000
+ARG USER_GID=${USER_UID}
+
+COPY --from=dependencies /usr/local/lib /usr/local/lib
+COPY --from=dependencies /usr/local/lib64 /usr/local/lib64
+COPY --from=dependencies /usr/local/include /usr/local/include
+
+RUN dnf install -y \
+        boost-devel cmake curl dbus-x11 gcc gcc-c++ git kf6-kirigami \
+        kyotocabinet-devel libcurl-devel libmicrohttpd-devel libtiff-devel \
+        lz4-devel make marisa-devel mesa-dri-drivers ninja-build \
+        pipx pkgconf-pkg-config protobuf-devel pulseaudio-libs qt6-qt5compat \
+        qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtpositioning-devel \
+        qt6-qttools-devel qt6-qtwayland sqlite-devel sudo systemd-devel \
+        which zlib-devel \
+    && printf '%s\n' /usr/local/lib /usr/local/lib64 > /etc/ld.so.conf.d/osmscout-local.conf \
+    && ldconfig \
+    && dnf clean all
+
+COPY .devcontainer/common/install-clang-format.sh /tmp/install-clang-format.sh
+RUN PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin bash /tmp/install-clang-format.sh \
+    && rm /tmp/install-clang-format.sh
+
+RUN groupadd --gid "${USER_GID}" "${USERNAME}" \
+    && useradd --uid "${USER_UID}" --gid "${USER_GID}" -m -s /bin/bash "${USERNAME}" \
+    && echo "${USERNAME} ALL=(root) NOPASSWD:ALL" > "/etc/sudoers.d/${USERNAME}" \
+    && chmod 0440 "/etc/sudoers.d/${USERNAME}" \
+    && mkdir -p "/tmp/runtime-${USERNAME}" \
+    && chown "${USERNAME}:${USERNAME}" "/tmp/runtime-${USERNAME}" \
+    && chmod 0700 "/tmp/runtime-${USERNAME}"
+
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/local/lib64/pkgconfig \
+    QT_X11_NO_MITSHM=1
+
+USER ${USERNAME}
+WORKDIR /workspace

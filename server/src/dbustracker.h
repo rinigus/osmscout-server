@@ -14,17 +14,16 @@
 #include <QString>
 
 /// Registers client services and tracks them
-class DBusTracker : public QObject
-{
+class DBusTracker : public QObject {
   Q_OBJECT
 
 protected:
   explicit DBusTracker(QObject *parent = nullptr);
 
 public:
-  static DBusTracker* instance();
+  static DBusTracker *instance();
 
-  int numberOfServices();
+  int  numberOfServices();
   void track(const QString &service);
 
 signals:
@@ -36,9 +35,9 @@ public slots:
 
 private:
   QSet<QString> m_tracked;
-  QMutex m_mutex;
+  QMutex        m_mutex;
 
-  static DBusTracker* s_instance;
+  static DBusTracker *s_instance;
 };
 
 #endif // DBUSTRACKER_H

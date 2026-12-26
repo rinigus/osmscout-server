@@ -58,5 +58,4 @@
 #define DBUS_PATH_SYSTEMD DBUS_PATH_ROOT "/systemd_service"
 #define DBUS_INTERFACE_SYSTEMD DBUS_INTERFACE_ROOT ".systemd_service"
 
-
 #endif // CONFIGCOMMON_H
