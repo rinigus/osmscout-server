@@ -273,15 +273,6 @@ PagePL {
                                      "These datasets are required for using Valhalla as a routing engine.")
             }
 
-            ElementSwitch {
-                id: eManagerOSMScout
-                activeState: page.backendSelectionPossible
-                key: settingsMapManagerPrefix + "osmscout"
-                autoApply: true
-                mainLabel: qsTr("Store datasets for libosmscout")
-                secondaryLabel: qsTr("When selected, libosmscout datasets will be stored on device after downloading them. " +
-                                     "These datasets are required for rendering, search, or routing by libosmscout backend.")
-            }
         }
 
         Connections {

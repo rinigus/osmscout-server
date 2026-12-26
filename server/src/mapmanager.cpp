@@ -55,9 +55,6 @@ Manager *Manager::s_instance = nullptr;
 
 Manager::Manager(QObject *parent)
   : QObject(parent) {
-#ifdef USE_OSMSCOUT
-  m_features.append(new FeatureOsmScout(this));
-#endif
   m_features.append(new FeatureGeocoderNLP(this));
   m_features.append(new FeaturePostalGlobal(this));
   m_features.append(new FeaturePostalCountry(this));
@@ -257,7 +254,6 @@ void Manager::nothingAvailable() {
   m_map_selected.clear();
   m_missing = false;
 
-  updateOsmScout();
   updateGeocoderNLP();
   updatePostal();
   updateMapnik();
@@ -405,7 +401,6 @@ void Manager::scanDirectories(bool force_update) {
       for (const auto &c : countries)
         InfoHub::logInfo(tr("Available country or territory: ") + c);
 
-    updateOsmScout();
     updateGeocoderNLP();
     updatePostal();
     updateMapnik();
@@ -1297,23 +1292,6 @@ void Manager::getUpdates() {
   missingData();
 
   getCountries();
-}
-
-////////////////////////////////////////////////////////////
-/// libosmscout support
-void Manager::updateOsmScout() {
-  AppSettings settings;
-
-  QString     path;
-  QJsonObject obj = m_maps_available.value(m_map_selected).toObject();
-  for (const Feature *f : m_features)
-    if (f->enabled() && f->name() == "osmscout")
-      path = fullPath(f->getPath(obj));
-
-  if (settings.valueString(OSM_SETTINGS "map") != path) {
-    settings.setValue(OSM_SETTINGS "map", path);
-    emit databaseOsmScoutChanged(path);
-  }
 }
 
 ////////////////////////////////////////////////////////////

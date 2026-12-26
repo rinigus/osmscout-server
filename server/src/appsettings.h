@@ -48,9 +48,6 @@ class AppSettings : public QSettings {
   /// \brief build configuration: whether mapnik backend is available
   Q_PROPERTY(bool hasBackendMapnik READ hasBackendMapnik NOTIFY hasBackendMapnikChanged)
 
-  /// \brief build configuration: whether libosmscout backend is available
-  Q_PROPERTY(bool hasBackendOsmScout READ hasBackendOsmScout NOTIFY hasBackendOsmScoutChanged)
-
   /// \brief build configuration: whether systemd support is available
   Q_PROPERTY(bool hasBackendSystemD READ hasBackendSystemD NOTIFY hasBackendSystemDChanged)
 
@@ -119,14 +116,6 @@ public:
 #endif
   }
 
-  bool hasBackendOsmScout() const {
-#ifdef USE_OSMSCOUT
-    return true;
-#else
-    return false;
-#endif
-  }
-
   bool hasBackendSystemD() const {
 #ifdef USE_SYSTEMD
     return true;
@@ -150,7 +139,6 @@ signals:
 
   // never used, but makes QML happy
   void hasBackendMapnikChanged(bool);
-  void hasBackendOsmScoutChanged(bool);
   void hasBackendSystemDChanged(bool);
   void hasBackendValhallaChanged(bool);
 

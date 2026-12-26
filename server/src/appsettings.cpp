@@ -73,7 +73,6 @@ void AppSettings::initDefaults() {
   /// defaults for map manager
 
   CHECK(MAPMANAGER_SETTINGS "map_selected", "");
-  CHECK(MAPMANAGER_SETTINGS "osmscout", 0);
   CHECK(MAPMANAGER_SETTINGS "geocoder_nlp", 1);
   CHECK(MAPMANAGER_SETTINGS "postal_country", 1);
   CHECK(MAPMANAGER_SETTINGS "mapnik", 1);
@@ -87,56 +86,6 @@ void AppSettings::initDefaults() {
   QSettings::setValue(MAPMANAGER_SETTINGS "provided_url",
                       "https://raw.githubusercontent.com/rinigus/osmscout-server/master/scripts/"
                       "import/provided/url.json");
-
-  /////////////////////////////////////////
-  /// defaults for libosmscout
-
-  /// used internally by MapManager to set the path - will be modified when support
-  /// for multi-map handling will be ready
-  CHECK(OSM_SETTINGS "map", "");
-
-  CHECK(OSM_SETTINGS "style", DATA_PREFIX "styles/osmscout/stylesheets/standard.oss");
-  CHECK(OSM_SETTINGS "icons", DATA_PREFIX "styles/osmscout/icons/28x28/standard");
-  CHECK(OSM_SETTINGS "fontSize", 5.0);
-  CHECK(OSM_SETTINGS "renderSea", 1);
-  CHECK(OSM_SETTINGS "drawBackground", 1);
-  CHECK(OSM_SETTINGS "dataLookupArea", 1.25);
-  CHECK(OSM_SETTINGS "tileBordersZoomCutoff", 16);
-
-  CHECK(OSM_SETTINGS "routingCostLimitDistance", 50.0);
-  CHECK(OSM_SETTINGS "routingCostLimitFactor", 5.0);
-
-  CHECK(ROUTING_SPEED_SETTINGS "highway_living_street", 10);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_motorway", 110);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_motorway_junction", 60);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_motorway_link", 60);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_motorway_primary", 70);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_motorway_trunk", 100);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_primary", 70);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_primary_link", 60);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_residential", 40);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_road", 50);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_roundabout", 40);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_secondary", 60);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_secondary_link", 50);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_service", 30);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_tertiary", 55);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_tertiary_link", 55);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_trunk", 100);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_trunk_link", 60);
-  CHECK(ROUTING_SPEED_SETTINGS "highway_unclassified", 50);
-  CHECK(ROUTING_SPEED_SETTINGS "Bicycle", 20);
-  CHECK(ROUTING_SPEED_SETTINGS "Foot", 5);
-  CHECK(ROUTING_SPEED_SETTINGS "Car", 160);
-
-  // Fix icons dir setting if coming from earlier versions.
-  QString icons = valueString(OSM_SETTINGS "icons");
-  if (icons.size() > 1 && icons.at(icons.size() - 1) == '/') {
-    qDebug() << "Looks like icons path has trailing /: " << icons;
-    icons.chop(1);
-    qDebug() << "New icons path: " << icons;
-    setValue(OSM_SETTINGS "icons", icons);
-  }
 
   /////////////////////////////////////////
   /// geocoder-nlp settings
@@ -206,8 +155,6 @@ void AppSettings::initDefaults() {
 
   /// location of styles changed in version 3
   if (m_last_run_version < 3) {
-    setValue(OSM_SETTINGS "style", DATA_PREFIX "styles/osmscout/stylesheets/standard.oss");
-    setValue(OSM_SETTINGS "icons", DATA_PREFIX "styles/osmscout/icons/28x28/standard");
     setValue(MAPNIKMASTER_SETTINGS "styles_dir", DATA_PREFIX "styles/mapnik");
   }
 
@@ -229,22 +176,9 @@ void AppSettings::initDefaults() {
   if (!m_available_profile_index.contains(valueInt(GENERAL_SETTINGS "profile")))
     setValue(GENERAL_SETTINGS "profile", defaultProfile());
 
-  if (!hasBackendOsmScout()) {
-    setValue(MAPMANAGER_SETTINGS "osmscout", 0);
-    setValue(GEOMASTER_SETTINGS "use_geocoder_nlp", 1);
-    setValue(MAPNIKMASTER_SETTINGS "use_mapnik", 1);
-    setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 1);
-  }
-
-  if (!hasBackendMapnik() && hasBackendOsmScout()) {
-    setValue(MAPMANAGER_SETTINGS "mapnik", 0);
-    setValue(MAPNIKMASTER_SETTINGS "use_mapnik", 0);
-  }
-
-  if (!hasBackendValhalla() && hasBackendOsmScout()) {
-    setValue(MAPMANAGER_SETTINGS "valhalla", 0);
-    setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 0);
-  }
+  setValue(GEOMASTER_SETTINGS "use_geocoder_nlp", 1);
+  setValue(MAPNIKMASTER_SETTINGS "use_mapnik", 1);
+  setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 1);
 
   /// set profile if specified (after all version checks)
   setProfile();
@@ -258,8 +192,7 @@ void AppSettings::setValue(const QString &key, const QVariant &value) {
 
   // http connection settings cannot be changed on fly
 
-  if (key.contains(OSM_SETTINGS) || key.contains(ROUTING_SPEED_SETTINGS) ||
-      key.contains(GEOMASTER_SETTINGS) || key.contains(MAPNIKMASTER_SETTINGS) ||
+  if (key.contains(GEOMASTER_SETTINGS) || key.contains(MAPNIKMASTER_SETTINGS) ||
       key.contains(VALHALLA_MASTER_SETTINGS) || key.contains(MAPMANAGER_SETTINGS) ||
       key.contains(REQUEST_MAPPER_SETTINGS) || key == GENERAL_SETTINGS "language") {
     // this delayed signal execution prevents fireing signals together
@@ -309,9 +242,7 @@ int AppSettings::unitDisplayDecimals() const {
 }
 
 bool AppSettings::hasUnits(const QString &key) const {
-  if (key == OSM_SETTINGS "routingCostLimitDistance" ||
-      key.contains(VALHALLA_MASTER_SETTINGS "limit_max_distance") ||
-      key.indexOf(ROUTING_SPEED_SETTINGS) == 0)
+  if (key.contains(VALHALLA_MASTER_SETTINGS "limit_max_distance"))
     return true;
   return false;
 }
@@ -326,12 +257,8 @@ QString AppSettings::unitName(bool speed) const {
 }
 
 QString AppSettings::unitName(const QString &key) const {
-  if (key == OSM_SETTINGS "routingCostLimitDistance" ||
-      key.contains(VALHALLA_MASTER_SETTINGS "limit_max_distance"))
+  if (key.contains(VALHALLA_MASTER_SETTINGS "limit_max_distance"))
     return unitName(false);
-
-  if (key.indexOf(ROUTING_SPEED_SETTINGS) == 0)
-    return unitName(true);
 
   return QString();
 }
@@ -361,10 +288,6 @@ QStringList AppSettings::availableProfiles() const {
     l << tr("Recommended for raster tiles maps");
   if (prof.contains(2))
     l << tr("Recommended for vector and raster tiles maps");
-  if (prof.contains(3))
-    l << tr("<i>libosmscout</i> with <i>Geocoder-NLP</i>");
-  if (prof.contains(4))
-    l << tr("<i>libosmscout</i>");
   if (prof.contains(5))
     l << tr("Custom");
   return l;
@@ -390,10 +313,6 @@ QList<int> AppSettings::availableProfilesIndex() const {
     prof.append(1);
   if (hasBackendMapnik() && hasBackendValhalla())
     prof.append(2);
-  if (hasBackendOsmScout())
-    prof.append(3);
-  if (hasBackendOsmScout())
-    prof.append(4);
   prof.append(5);
 
   return prof;
@@ -417,7 +336,6 @@ void AppSettings::setProfile() {
 
   if (index == 0 && prof.contains(0)) // default profile: Mapbox GL / GeocoderNLP / Valhalla.
   {
-    setValue(MAPMANAGER_SETTINGS "osmscout", 0);
     setValue(MAPMANAGER_SETTINGS "geocoder_nlp", 1);
     setValue(MAPMANAGER_SETTINGS "postal_country", 1);
     setValue(MAPMANAGER_SETTINGS "mapboxgl", 1);
@@ -429,7 +347,6 @@ void AppSettings::setProfile() {
     setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 1);
   } else if (index == 1 && prof.contains(1)) // Mapnik / GeocoderNLP / Valhalla
   {
-    setValue(MAPMANAGER_SETTINGS "osmscout", 0);
     setValue(MAPMANAGER_SETTINGS "geocoder_nlp", 1);
     setValue(MAPMANAGER_SETTINGS "postal_country", 1);
     setValue(MAPMANAGER_SETTINGS "mapboxgl", 0);
@@ -441,7 +358,6 @@ void AppSettings::setProfile() {
     setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 1);
   } else if (index == 2 && prof.contains(2)) // Mapbox GL + Mapnik / GeocoderNLP / Valhalla
   {
-    setValue(MAPMANAGER_SETTINGS "osmscout", 0);
     setValue(MAPMANAGER_SETTINGS "geocoder_nlp", 1);
     setValue(MAPMANAGER_SETTINGS "postal_country", 1);
     setValue(MAPMANAGER_SETTINGS "mapboxgl", 1);
@@ -451,30 +367,6 @@ void AppSettings::setProfile() {
     setValue(GEOMASTER_SETTINGS "use_geocoder_nlp", 1);
     setValue(MAPNIKMASTER_SETTINGS "use_mapnik", 1);
     setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 1);
-  } else if (index == 3 && prof.contains(3)) // libosmscout + geocoder-nlp
-  {
-    setValue(MAPMANAGER_SETTINGS "osmscout", 1);
-    setValue(MAPMANAGER_SETTINGS "geocoder_nlp", 1);
-    setValue(MAPMANAGER_SETTINGS "postal_country", 1);
-    setValue(MAPMANAGER_SETTINGS "mapboxgl", 0);
-    setValue(MAPMANAGER_SETTINGS "mapnik", 0);
-    setValue(MAPMANAGER_SETTINGS "valhalla", 0);
-
-    setValue(GEOMASTER_SETTINGS "use_geocoder_nlp", 1);
-    setValue(MAPNIKMASTER_SETTINGS "use_mapnik", 0);
-    setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 0);
-  } else if (index == 4 && prof.contains(4)) // libosmscout
-  {
-    setValue(MAPMANAGER_SETTINGS "osmscout", 1);
-    setValue(MAPMANAGER_SETTINGS "geocoder_nlp", 0);
-    setValue(MAPMANAGER_SETTINGS "postal_country", 0);
-    setValue(MAPMANAGER_SETTINGS "mapboxgl", 0);
-    setValue(MAPMANAGER_SETTINGS "mapnik", 0);
-    setValue(MAPMANAGER_SETTINGS "valhalla", 0);
-
-    setValue(GEOMASTER_SETTINGS "use_geocoder_nlp", 0);
-    setValue(MAPNIKMASTER_SETTINGS "use_mapnik", 0);
-    setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 0);
   }
   // all other profiles are either custom (index=5) or unknown
   else
@@ -501,11 +393,7 @@ QString AppSettings::preferredLanguage() {
 void AppSettings::checkCountrySelectionNeeded() {
   bool old = m_country_selection_needed;
 
-  if ((!valueBool(GEOMASTER_SETTINGS "search_all_maps")) ||
-      (valueBool(MAPMANAGER_SETTINGS "osmscout") &&
-       (!valueBool(GEOMASTER_SETTINGS "use_geocoder_nlp") ||
-        !valueBool(MAPNIKMASTER_SETTINGS "use_mapnik") ||
-        !valueBool(VALHALLA_MASTER_SETTINGS "use_valhalla"))))
+  if (!valueBool(GEOMASTER_SETTINGS "search_all_maps"))
     m_country_selection_needed = true;
   else
     m_country_selection_needed = false;

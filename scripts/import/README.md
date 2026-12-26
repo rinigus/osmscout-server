@@ -186,8 +186,9 @@ simplify polygons, which can reduce import processing time.
 
 ## Other Scripts
 
-* `pack.sh` - packs created libosmscout and geocoder-nlp datasets using bzip2
-  compression
+* `pack.sh` - compresses dataset files using bzip2 and writes size, timestamp,
+  and version metadata. It is used by the geocoder, postal, Mapbox GL, and
+  Valhalla import scripts.
 
 * `misc/get_base_from_geofabrik.py` - used to build the initial hierarchy
 

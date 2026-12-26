@@ -114,8 +114,7 @@ different tile sizes to optimize for performance and human-map
 interaction. Note that `shift` is ignored in Mapnik backend. See Poor
 Maps settings for example.
 
-At present, only Mapnik backend supports different styles. When using
-libosmscout backend, `styles` parameter is ignored.
+The Mapnik backend supports different styles.
 
 
 ## Mapbox GL vector tiles
@@ -301,10 +300,7 @@ search) and `"results"` (array with the POIs). See
 
 ## Routing
 
-The current protocol (version 2) is fully used by Valhalla's backend
-and is Valhalla's API for `route` call. In part, version 2 is
-supported, by libosmscout as well. Version 1 (`v1/route`) is used by
-libosmscout and is described in [OLD_API](README.older_api.md).
+The current protocol (version 2) uses Valhalla's API for the `route` call.
 
 
 ### Version 2: Valhalla
@@ -324,19 +320,6 @@ used by OSM Scout Server.
 At present, all calls via `v2/route`, as
 `http://localhost:8553/v2/route?...` would equivalent to Valhalla
 via `/route?...`.
-
-
-### Version 2: libosmscout
-
-When using libosmscout as a backend, version 2 can be used to request
-the routes. In this case, the server would consider limited subset of
-Valhalla's API. In particular, `costing` option would be used to
-select the transportation mode (`auto`, `bicycle`, or `pedestrian`)
-with the order of points found from `location`. The reply of the
-server will follow Version 1 protocol with an additional flag `API version`
-set to `libosmscout V1` in the response of the server. Using
-this flag, the client application can determine whether version 1
-protocol response has been used.
 
 
 ## Valhalla API for routing, map matching, and other services

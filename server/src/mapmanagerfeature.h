@@ -125,13 +125,6 @@ protected:
 ///////////////////////////////////////////////
 /// Specific backends support
 
-class FeatureOsmScout : public Feature {
-public:
-  FeatureOsmScout(PathProvider *path);
-  virtual ~FeatureOsmScout() {}
-  virtual QString errorMissing() const;
-};
-
 class FeatureGeocoderNLP : public Feature {
 public:
   FeatureGeocoderNLP(PathProvider *path);

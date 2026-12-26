@@ -20,11 +20,7 @@
 #include "appsettings.h"
 #include "config.h"
 
-#if defined(USE_OSMSCOUT) && defined(USE_OSMSCOUT_MAP_QT)
-#include <QGuiApplication>
-#else
 #include <QCoreApplication>
-#endif
 
 #include "consolelogger.h"
 #include "rollinglogger.h"
@@ -40,7 +36,6 @@
 #include "valhallamapmatcherdbus.h"
 #include "valhallamapmatcherdbusadaptor.h"
 
-#include "dbmaster.h"
 #include "geomaster.h"
 #include "mapboxglmaster.h"
 #include "mapnikmaster.h"
@@ -103,11 +98,7 @@ int main(int argc, char *argv[]) {
   }
 #endif
 
-#if defined(USE_OSMSCOUT) && defined(USE_OSMSCOUT_MAP_QT)
-  QScopedPointer<QGuiApplication> app(new QGuiApplication(argc, argv));
-#else
   QScopedPointer<QCoreApplication> app(new QCoreApplication(argc, argv));
-#endif
 
   app->setApplicationName(APP_NAME);
   app->setOrganizationName(APP_NAME);
@@ -336,20 +327,11 @@ int main(int argc, char *argv[]) {
   ValhallaMaster::instance()->setParent(app.data());
 #endif
 
-#ifdef USE_OSMSCOUT
-  DBMaster::instance()->setParent(app.data());
-#endif
 
   DBusTracker::instance()->setParent(app.data());
   InfoHub::instance()->setParent(app.data());
   SystemDService::instance()->setParent(app.data());
 
-#ifdef USE_OSMSCOUT
-  QObject::connect(&settings,
-                   &AppSettings::osmScoutSettingsChanged,
-                   DBMaster::instance(),
-                   &DBMaster::onSettingsChanged);
-#endif
   QObject::connect(&settings,
                    &AppSettings::osmScoutSettingsChanged,
                    GeoMaster::instance(),
@@ -387,12 +369,6 @@ int main(int argc, char *argv[]) {
                    &rolling_logger,
                    &RollingLogger::onSettingsChanged);
 
-#ifdef USE_OSMSCOUT
-  QObject::connect(MapManager::Manager::instance(),
-                   &MapManager::Manager::databaseOsmScoutChanged,
-                   DBMaster::instance(),
-                   &DBMaster::onDatabaseChanged);
-#endif
 
   QObject::connect(MapManager::Manager::instance(),
                    &MapManager::Manager::databaseGeocoderNLPChanged,

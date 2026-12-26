@@ -27,8 +27,7 @@ The server supports:
 * map rendering via Mapnik (https://github.com/mapnik/mapnik);
 * hosting of Mapbox GL vector tiles (https://github.com/mapbox/awesome-vector-tiles);
 * search via Geocoder-NLP (https://github.com/rinigus/geocoder-nlp) which is based on libpostal (https://github.com/openvenues/libpostal);
-* routing instructions via Valhalla (https://github.com/valhalla/valhalla);
-* map rendering, search, and routing via libosmscout (http://libosmscout.sourceforge.net/).
+* routing instructions via Valhalla (https://github.com/valhalla/valhalla).
 
 To use the server, you have to start it and configure the client to
 access it. An example configurations for JavaScript-based clients are
@@ -59,7 +58,7 @@ Starting from version 0.7, the server uses maps distributed via online
 distribution network. It is expected that the users would download,
 update, and, when needed, remove maps via server's GUI/CLI. This
 distribution model allows users to specify which components are
-required (libosmscout, geocoder-nlp, for example) and download only
+required (Mapnik, geocoder-nlp, for example) and download only
 the required components.
 
 If tinkering is required, it is still possible to import the maps
@@ -124,6 +123,12 @@ Up to date contribution of translations are given in the About page of
 the application for corresponding language.
 
 For translations, please see https://github.com/rinigus/osmscout-server/blob/master/translations/README.md
+
+
+## Discontinued backends
+
+Support for the libosmscout backend has been discontinued. Earlier versions
+used it for map rendering, search, and routing.
 
 
 ## Development

@@ -164,104 +164,6 @@ DialogPL {
             visible: settings.profilesUsed
         }
 
-        Column {
-            spacing: styler.themePaddingLarge
-            visible: !settings.profilesUsed
-            width: dialog.width
-
-            SectionHeaderPL {
-                text: qsTr("Rendering")
-                visible: cbMapnik.visible
-            }
-
-            ListItemLabel {
-                font.pixelSize: styler.themeFontSizeSmall
-                text: qsTr("Rendering backend is responsible for drawing the maps on raster tiles.")
-                visible: cbMapnik.visible
-            }
-
-            ComboBoxPL {
-                id: cbMapnik
-                enabled: dialog.backendSelectionPossible
-                label: qsTr("Renderer")
-                model: [
-                    qsTr("Mapnik (default)"),
-                    qsTr("libosmscout")
-                ]
-                visible: settings.hasBackendMapnik && settings.hasBackendOsmScout
-                Component.onCompleted: {
-                    if (settings.valueInt(settingsMapnikPrefix + "use_mapnik") > 0)
-                        currentIndex = 0;
-                    else
-                        currentIndex = 1;
-                }
-            }
-
-            SectionHeaderPL {
-                text: qsTr("Geocoder")
-                visible: cbGeocoder.visible
-            }
-
-            ListItemLabel {
-                font.pixelSize: styler.themeFontSizeSmall
-                text: qsTr("Geocoder is responsible for resolving search requests. " +
-                           "For that, it parses the search string and finds the corresponding objects on a map.")
-                visible: cbGeocoder.visible
-            }
-
-            ComboBoxPL {
-                id: cbGeocoder
-                enabled: dialog.backendSelectionPossible
-                label: qsTr("Geocoder")
-                model: [
-                    qsTr("Geocoder-NLP (default)"),
-                    qsTr("libosmscout")
-                ]
-                visible: settings.hasBackendOsmScout
-                Component.onCompleted: {
-                    if (settings.valueInt(settingsGeomasterPrefix + "use_geocoder_nlp") > 0)
-                        currentIndex = 0;
-                    else
-                        currentIndex = 1;
-                }
-            }
-
-            ListItemLabel {
-                font.pixelSize: styler.themeFontSizeSmall
-                text: qsTr("NB! If you select <i>Geocoder-NLP</i>, please specify languages that should be used for " +
-                           "address parsing in the backend settings below. Otherwise, the server could use large amounts of RAM.")
-                visible: cbGeocoder.currentIndex === 0 && cbGeocoder.visible
-            }
-
-            SectionHeaderPL {
-                text: qsTr("Routing Engine")
-                visible: cbRouter.visible
-            }
-
-            ListItemLabel {
-                font.pixelSize: styler.themeFontSizeSmall
-                text: qsTr("Routing engine is responsible for calculating routes between origin and destination.")
-                visible: cbRouter.visible
-            }
-
-            ComboBoxPL {
-                id: cbRouter
-                enabled: dialog.backendSelectionPossible
-                label: qsTr("Routing Engine")
-                model: [
-                    qsTr("Valhalla (default)"),
-                    qsTr("libosmscout")
-                ]
-                visible: settings.hasBackendMapnik && settings.hasBackendOsmScout
-                Component.onCompleted: {
-                    if (settings.valueInt(settingsValhallaPrefix + "use_valhalla") > 0)
-                        currentIndex = 0;
-                    else
-                        currentIndex = 1;
-                }
-            }
-        }
-
         SectionHeaderPL {
             text: qsTr("Backend settings")
         }
@@ -331,31 +233,6 @@ DialogPL {
             }
         }
 
-        Column {
-            width: parent.width
-            spacing: styler.themePaddingMedium
-            visible: settings.hasBackendOsmScout
-
-            Rectangle {
-                width: parent.width
-                height: styler.themePaddingLarge
-                color: "transparent"
-            }
-
-            ButtonPL {
-                anchors.horizontalCenter: parent.horizontalCenter
-                preferredWidth: styler.themeButtonWidthLarge
-                text: qsTr("OSM Scout library")
-                onClicked: app.push(Qt.resolvedUrl("OSMScoutPage.qml"))
-            }
-
-            ListItemLabel {
-                font.pixelSize: styler.themeFontSizeSmall
-                text: qsTr("OSM Scout library (<i>libosmscout</i>) settings. " +
-                           "The library can be used for drawing maps, search, and routing.")
-            }
-        }
-
         SectionHeaderPL {
             text: qsTr("Miscellaneous")
         }
@@ -408,12 +285,6 @@ DialogPL {
         settings.setValue(settingsGeneralPrefix + "language", preferredLanguageSelection.currentIndex)
 
         eMapsRoot.apply()
-        if (cbMapnik.visible)
-            settings.setValue(settingsMapnikPrefix + "use_mapnik", cbMapnik.currentIndex ? 0 : 1)
-        if (cbGeocoder.visible)
-            settings.setValue(settingsGeomasterPrefix + "use_geocoder_nlp", cbGeocoder.currentIndex ? 0 : 1)
-        if (cbRouter.visible)
-            settings.setValue(settingsValhallaPrefix + "use_valhalla", cbRouter.currentIndex ? 0 : 1)
 
         /// units are changed the last
         settings.setValue(settingsGeneralPrefix + "units", unitsBox.currentIndex)

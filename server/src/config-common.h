@@ -14,8 +14,6 @@
 
 #define MAPMANAGER_SETTINGS "maps/"
 
-#define OSM_SETTINGS "libosmscout/"
-#define ROUTING_SPEED_SETTINGS "libosmscout-speed/"
 
 #define GEOMASTER_SETTINGS "geocoder-nlp/"
 

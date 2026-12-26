@@ -167,8 +167,6 @@ int main(int argc, char *argv[]) {
     rootContext->setContextProperty("programVersion", APP_VERSION);
     rootContext->setContextProperty("settingsMapManagerPrefix", MAPMANAGER_SETTINGS);
     rootContext->setContextProperty("settingsGeneralPrefix", GENERAL_SETTINGS);
-    rootContext->setContextProperty("settingsOsmPrefix", OSM_SETTINGS);
-    rootContext->setContextProperty("settingsSpeedPrefix", ROUTING_SPEED_SETTINGS);
     rootContext->setContextProperty("settingsGeomasterPrefix", GEOMASTER_SETTINGS);
     rootContext->setContextProperty("settingsMapnikPrefix", MAPNIKMASTER_SETTINGS);
     rootContext->setContextProperty("settingsValhallaPrefix", VALHALLA_MASTER_SETTINGS);

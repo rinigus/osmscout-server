@@ -50,9 +50,6 @@ public:
   /// \brief build configuration: whether mapnik backend is available
   Q_PROPERTY(bool hasBackendMapnik READ hasBackendMapnik NOTIFY hasBackendMapnikChanged)
 
-  /// \brief build configuration: whether libosmscout backend is available
-  Q_PROPERTY(bool hasBackendOsmScout READ hasBackendOsmScout NOTIFY hasBackendOsmScoutChanged)
-
   /// \brief build configuration: whether systemd support is available
   Q_PROPERTY(bool hasBackendSystemD READ hasBackendSystemD NOTIFY hasBackendSystemDChanged)
 
@@ -66,10 +63,6 @@ public:
   inline bool firstTime() const { return qvariant_cast<bool>(property("firstTime")); }
 
   inline bool hasBackendMapnik() const { return qvariant_cast<bool>(property("hasBackendMapnik")); }
-
-  inline bool hasBackendOsmScout() const {
-    return qvariant_cast<bool>(property("hasBackendOsmScout"));
-  }
 
   inline bool hasBackendSystemD() const {
     return qvariant_cast<bool>(property("hasBackendSystemD"));
@@ -180,7 +173,6 @@ public Q_SLOTS: // METHODS
 Q_SIGNALS:
   void countrySelectionNeededChanged();
   void hasBackendMapnikChanged();
-  void hasBackendOsmScoutChanged();
   void hasBackendSystemDChanged();
   void hasBackendValhallaChanged();
   void osmScoutSettingsChanged();

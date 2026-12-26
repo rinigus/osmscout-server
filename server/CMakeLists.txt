@@ -68,43 +68,6 @@ target_link_libraries(${APP_NAME} PRIVATE
   PkgConfig::ZLIB
   PkgConfig::SQLITE3)
 
-if(WITH_OSMSCOUT)
-  # Legacy support retained for existing configurations; CMake discovery is untested.
-  find_library(OSMSCOUT_LIBRARY NAMES osmscout)
-  find_library(OSMSCOUT_MAP_LIBRARY NAMES osmscout_map)
-  if(NOT OSMSCOUT_LIBRARY OR NOT OSMSCOUT_MAP_LIBRARY)
-    message(FATAL_ERROR "WITH_OSMSCOUT requires libosmscout and libosmscout_map")
-  endif()
-
-  target_compile_definitions(${APP_NAME} PRIVATE USE_OSMSCOUT)
-  target_link_libraries(${APP_NAME} PRIVATE ${OSMSCOUT_LIBRARY} ${OSMSCOUT_MAP_LIBRARY})
-
-  if(WITH_OSMSCOUT_MAP_CAIRO)
-    pkg_check_modules(PANGO REQUIRED IMPORTED_TARGET pango)
-    pkg_check_modules(CAIRO REQUIRED IMPORTED_TARGET cairo)
-    find_library(OSMSCOUT_MAP_CAIRO_LIBRARY NAMES osmscout_map_cairo)
-    if(NOT OSMSCOUT_MAP_CAIRO_LIBRARY)
-      message(FATAL_ERROR "WITH_OSMSCOUT_MAP_CAIRO requires libosmscout_map_cairo")
-    endif()
-    target_compile_definitions(${APP_NAME} PRIVATE USE_OSMSCOUT_MAP_CAIRO)
-    target_link_libraries(${APP_NAME} PRIVATE
-      ${OSMSCOUT_MAP_CAIRO_LIBRARY} PkgConfig::PANGO PkgConfig::CAIRO)
-  else()
-    find_package(Qt${QT_VERSION_MAJOR} ${QT_MIN_VERSION} REQUIRED COMPONENTS Gui)
-    find_library(OSMSCOUT_MAP_QT_LIBRARY NAMES osmscout_map_qt)
-    if(NOT OSMSCOUT_MAP_QT_LIBRARY)
-      message(FATAL_ERROR "WITH_OSMSCOUT requires libosmscout_map_qt")
-    endif()
-    target_compile_definitions(${APP_NAME} PRIVATE USE_OSMSCOUT_MAP_QT)
-    target_link_libraries(${APP_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Gui ${OSMSCOUT_MAP_QT_LIBRARY})
-  endif()
-
-  if(NOT FLAVOR STREQUAL "silica")
-    find_package(OpenMP REQUIRED)
-    target_link_libraries(${APP_NAME} PRIVATE OpenMP::OpenMP_CXX)
-  endif()
-endif()
-
 if(WITH_MAPNIK)
   find_program(MAPNIK_CONFIG mapnik-config)
   if(NOT MAPNIK_CONFIG)

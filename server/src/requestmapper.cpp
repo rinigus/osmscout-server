@@ -19,7 +19,6 @@
 
 #include "requestmapper.h"
 
-#include "dbmaster.h"
 #include "geomaster.h"
 #include "mapboxglmaster.h"
 #include "mapnikmaster.h"
@@ -88,7 +87,6 @@ void RequestMapper::onSettingsChanged() {
   m_available_geocodernlp = settings.valueBool(MAPMANAGER_SETTINGS "geocoder_nlp");
   m_available_mapboxgl = settings.valueBool(MAPMANAGER_SETTINGS "mapboxgl");
   m_available_mapnik = settings.valueBool(MAPMANAGER_SETTINGS "mapnik");
-  m_available_osmscout = settings.valueBool(MAPMANAGER_SETTINGS "osmscout");
   m_available_valhalla = settings.valueBool(MAPMANAGER_SETTINGS "valhalla");
 }
 
@@ -96,7 +94,7 @@ void RequestMapper::onSettingsChanged() {
 /// Helper functions to get tile coordinates
 //////////////////////////////////////////////////////////////////////
 
-#if defined(USE_MAPNIK) || defined(USE_OSMSCOUT)
+#ifdef USE_MAPNIK
 static double tilex2long(int x, int z) {
   double zs = 1 << z;
   return x / (zs) * 360.0 - 180;
@@ -341,15 +339,15 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
   //////////////////////////////////////////////////////////////////////
   /// TILES
   if (path == "/v1/tile") {
-    if (!m_available_mapnik && !m_available_osmscout) {
+    if (!m_available_mapnik) {
       errorText(response, connection_id, "Raster tiles are not supported with these settings");
-      InfoHub::logWarning(tr("Raster tiles are not available since Mapnik and libosmscout are "
+      InfoHub::logWarning(tr("Raster tiles are not available since Mapnik is "
                              "disabled by selected profile or settings. %1")
                               .arg(m_info_enable_backends));
       return MHD_HTTP_INTERNAL_SERVER_ERROR;
     }
 
-#if !defined(USE_OSMSCOUT) && !defined(USE_MAPNIK)
+#ifndef USE_MAPNIK
     errorText(response, connection_id, "Raster tiles are not supported in this configuration");
     return MHD_HTTP_INTERNAL_SERVER_ERROR;
 #else
@@ -381,9 +379,6 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
       y = (y + (-y / zs + 1) * zs) % zs;
 
 #ifdef USE_MAPNIK
-#ifdef USE_OSMSCOUT
-    if (useMapnik)
-#endif
     {
       task = new Task(connection_id,
                       std::bind(&MapnikMaster::renderMap,
@@ -396,26 +391,6 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
                                 tilex2long(x, z),
                                 tiley2lat(y + 1, z),
                                 tilex2long(x + 1, z),
-                                std::placeholders::_1),
-                      "Error while rendering a tile");
-    }
-#ifdef USE_OSMSCOUT
-    else
-#endif
-#endif
-#ifdef USE_OSMSCOUT
-    {
-      int ntiles = 1 << shift;
-      task = new Task(connection_id,
-                      std::bind(&DBMaster::renderMap,
-                                DBMaster::instance(),
-                                daylight,
-                                96 * scale / ntiles,
-                                z + shift,
-                                256 * scale,
-                                256 * scale,
-                                (tiley2lat(y, z) + tiley2lat(y + 1, z)) / 2.0,
-                                (tilex2long(x, z) + tilex2long(x + 1, z)) / 2.0,
                                 std::placeholders::_1),
                       "Error while rendering a tile");
     }
@@ -586,9 +561,9 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
   //////////////////////////////////////////////////////////////////////
   /// SEARCH
   else if (path == "/v1/search" || path == "/v2/search") {
-    if (!m_available_geocodernlp && !m_available_osmscout) {
+    if (!m_available_geocodernlp) {
       errorText(response, connection_id, "Search is not supported with these settings");
-      InfoHub::logWarning(tr("Search is not available since GeocoderNLP and libosmscout are "
+      InfoHub::logWarning(tr("Search is not available since GeocoderNLP is "
                              "disabled by selected profile or settings. %1")
                               .arg(m_info_enable_backends));
       return MHD_HTTP_INTERNAL_SERVER_ERROR;
@@ -616,15 +591,6 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
     Task *task;
     bool  extended_reply = (path == "/v2/search");
 
-#ifdef USE_OSMSCOUT
-    if (!useGeocoderNLP)
-      task = new Task(
-          connection_id,
-          std::bind(
-              &DBMaster::searchExposed, DBMaster::instance(), search, std::placeholders::_1, limit),
-          "Error while searching");
-    else
-#endif
       task = new Task(connection_id,
                       std::bind(&GeoMaster::searchExposed,
                                 GeoMaster::instance(),
@@ -645,10 +611,10 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
   //////////////////////////////////////////////////////////////////////
   /// GUIDE: LOOKUP POIs NEAR REFERENCE POINT
   else if (path == "/v1/guide") {
-    if (!m_available_geocodernlp && !m_available_osmscout) {
+    if (!m_available_geocodernlp) {
       errorText(response, connection_id, "Guide is not supported with these settings");
-      InfoHub::logWarning(tr("Nearby POI lookup is not available since GeocoderNLP and libosmscout "
-                             "are disabled by selected profile or settings. %1")
+      InfoHub::logWarning(tr("Nearby POI lookup is not available since GeocoderNLP "
+                             "is disabled by selected profile or settings. %1")
                               .arg(m_info_enable_backends));
       return MHD_HTTP_INTERNAL_SERVER_ERROR;
     }
@@ -681,20 +647,6 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
     if (has("lng", options, connection) && has("lat", options, connection)) {
       Task *task;
 
-#ifdef USE_OSMSCOUT
-      if (!useGeocoderNLP)
-        task = new Task(connection_id,
-                        std::bind(&DBMaster::guide,
-                                  DBMaster::instance(),
-                                  poitype,
-                                  lat,
-                                  lon,
-                                  radius,
-                                  limit,
-                                  std::placeholders::_1),
-                        "Error while looking for POIs in guide");
-      else
-#endif
         task = new Task(connection_id,
                         std::bind(&GeoMaster::guide,
                                   GeoMaster::instance(),
@@ -716,27 +668,6 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
     else if (has("search", options, connection) && search.length() > 0) {
       std::string name;
 
-#ifdef USE_OSMSCOUT
-      if (!useGeocoderNLP) {
-        if (DBMaster::instance()->search(search, lat, lon, name)) {
-          Task *task = new Task(connection_id,
-                                std::bind(&DBMaster::guide,
-                                          DBMaster::instance(),
-                                          poitype,
-                                          lat,
-                                          lon,
-                                          radius,
-                                          limit,
-                                          std::placeholders::_1),
-                                "Error while looking for POIs in guide");
-          m_pool.start(task);
-        } else {
-          QByteArray bytes;
-          makeEmptyJson(bytes);
-          MicroHTTP::ConnectionStore::setData(connection_id, bytes, false);
-        }
-      } else
-#endif
       {
         if (GeoMaster::instance()->search(search, lat, lon, name)) {
           Task *task = new Task(connection_id,
@@ -763,7 +694,7 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
     }
 
     // check if only route was specified
-    else if (useGeocoderNLP && route_lat.size() > 0) {
+    else if (route_lat.size() > 0) {
       Task *task = new Task(connection_id,
                             std::bind(&GeoMaster::guide,
                                       GeoMaster::instance(),
@@ -796,15 +727,6 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
   else if (path == "/v1/poi_types") {
 
     QByteArray bytes;
-#ifdef USE_OSMSCOUT
-    if (!useGeocoderNLP) {
-      if (!DBMaster::instance()->poiTypes(bytes)) {
-        errorText(
-            response, connection_id, "Error while listing available POI types using libosmscout");
-        return MHD_HTTP_INTERNAL_SERVER_ERROR;
-      }
-    } else
-#endif
     {
       if (!GeoMaster::instance()->poiTypes(bytes)) {
         errorText(
@@ -820,105 +742,9 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
   }
 
   //////////////////////////////////////////////////////////////////////
-  /// ROUTING VIA OSMSCOUT [V1]
-#ifdef USE_OSMSCOUT
-  else if (path == "/v1/route" && !useValhalla) {
-    if (!m_available_osmscout) {
-      errorText(response, connection_id, "Routing is not supported with these settings");
-      InfoHub::logWarning(tr("Routing is not available since Valhalla and libosmscout are disabled "
-                             "by selected profile or settings. %1")
-                              .arg(m_info_enable_backends));
-      return MHD_HTTP_INTERNAL_SERVER_ERROR;
-    }
-
-    bool    ok = true;
-    QString type = q2value<QString>("type", "car", options, connection, ok);
-    double  radius = q2value<double>("radius", 1000.0, options, connection, ok);
-    bool    gpx = q2value<int>("gpx", 0, options, connection, ok);
-
-    std::vector<osmscout::GeoCoord> points;
-    std::vector<std::string>        names;
-
-    bool points_done = false;
-    for (int i = 0; !points_done && ok; ++i) {
-      QString prefix = "p[" + QString::number(i) + "]";
-      if (has(prefix + "[lng]", options, connection) &&
-          has(prefix + "[lat]", options, connection)) {
-        double             lon = q2value<double>(prefix + "[lng]", 0, options, connection, ok);
-        double             lat = q2value<double>(prefix + "[lat]", 0, options, connection, ok);
-        osmscout::GeoCoord c(lat, lon);
-        points.push_back(c);
-        names.push_back(std::string());
-      }
-
-      else if (has(prefix + "[search]", options, connection)) {
-        QString search = q2value<QString>(prefix + "[search]", "", options, connection, ok);
-        search = search.simplified();
-        if (search.length() < 1) {
-          errorText(response, connection_id, "Error in routing parameters: search term is missing");
-          return MHD_HTTP_BAD_REQUEST;
-        }
-
-        double      lat, lon;
-        std::string name;
-        bool        unlp = useGeocoderNLP;
-        if ((unlp && GeoMaster::instance()->search(search, lat, lon, name)) ||
-            (!unlp && DBMaster::instance()->search(search, lat, lon, name))) {
-          osmscout::GeoCoord c(lat, lon);
-          points.push_back(c);
-          names.push_back(name);
-        } else
-          ok = false;
-      }
-
-      else
-        points_done = true;
-    }
-
-    if (!ok || points.size() < 2) {
-      errorText(response, connection_id, "Error in routing parameters: too few routing points");
-      return MHD_HTTP_BAD_REQUEST;
-    }
-
-    osmscout::Vehicle vehicle;
-    if (type == "car")
-      vehicle = osmscout::vehicleCar;
-    else if (type == "bicycle")
-      vehicle = osmscout::vehicleBicycle;
-    else if (type == "foot")
-      vehicle = osmscout::vehicleFoot;
-    else {
-      errorText(response, connection_id, "Error in routing parameters: unknown vehicle");
-      return MHD_HTTP_BAD_REQUEST;
-    }
-
-    Task *task = new Task(connection_id,
-                          std::bind(&DBMaster::route,
-                                    DBMaster::instance(),
-                                    vehicle,
-                                    points,
-                                    radius,
-                                    names,
-                                    gpx,
-                                    std::placeholders::_1),
-                          "Error while looking for route");
-    m_pool.start(task);
-
-    if (!gpx)
-      MHD_add_response_header(response, MHD_HTTP_HEADER_CONTENT_TYPE, "text/plain; charset=UTF-8");
-    else
-      MHD_add_response_header(response, MHD_HTTP_HEADER_CONTENT_TYPE, "text/xml; charset=UTF-8");
-    return MHD_HTTP_OK;
-  }
-#endif
-
-  //////////////////////////////////////////////////////////////////////
   /// ROUTING, MAP MATCHING AND OTHER VALHALLA SERVICES [V2]
 #ifdef USE_VALHALLA
   else if (
-#ifdef USE_OSMSCOUT
-      useValhalla &&
-#endif
       (path == "/v2/height" || path == "/v2/isochrone" || path == "/v2/locate" ||
        path == "/v2/matrix" || path == "/v2/optimized_route" || path == "/v2/route" ||
        path == "/v2/trace_attributes" || path == "/v2/trace_route")) {
@@ -984,79 +810,6 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
   }
 #endif
 
-  //////////////////////////////////////////////////////////////////////
-  /// ROUTING VIA OSMSCOUT [V2]
-#ifdef USE_OSMSCOUT
-  else if (path == "/v2/route" && !useValhalla) {
-    if (!m_available_osmscout) {
-      errorText(response, connection_id, "Routing is not supported with these settings");
-      InfoHub::logWarning(tr("Routing is not available since Valhalla and libosmscout are disabled "
-                             "by selected profile or settings. %1")
-                              .arg(m_info_enable_backends));
-      return MHD_HTTP_INTERNAL_SERVER_ERROR;
-    }
-
-    bool        ok = true;
-    QString     json = q2value<QString>("json", "", options, connection, ok);
-    QJsonObject objreq = QJsonDocument::fromJson(json.toUtf8()).object();
-
-    double radius = 1000.0;
-    bool   gpx = false;
-
-    std::vector<osmscout::GeoCoord> points;
-    std::vector<std::string>        names;
-
-    osmscout::Vehicle vehicle;
-    QString           type = objreq.value("costing").toString();
-    if (type == "auto" || type == "auto_shorter")
-      vehicle = osmscout::vehicleCar;
-    else if (type == "bicycle")
-      vehicle = osmscout::vehicleBicycle;
-    else if (type == "pedestrian")
-      vehicle = osmscout::vehicleFoot;
-    else {
-      errorText(response, connection_id, "Error in routing parameters: unknown vehicle");
-      return MHD_HTTP_BAD_REQUEST;
-    }
-
-    QJsonArray arr = objreq.value("locations").toArray();
-    for (const auto &a : arr) {
-      double lat = a.toObject().value("lat").toDouble(-301.0);
-      double lon = a.toObject().value("lon").toDouble(-301.0);
-
-      if (lat < -300 || lon < -300) {
-        errorText(response,
-                  connection_id,
-                  "Error in routing parameters: unknown coordinates for location");
-        return MHD_HTTP_BAD_REQUEST;
-      }
-
-      osmscout::GeoCoord c(lat, lon);
-      points.push_back(c);
-      names.push_back(std::string());
-    }
-
-    if (points.size() < 2) {
-      errorText(response, connection_id, "Error in routing parameters: too few routing points");
-      return MHD_HTTP_BAD_REQUEST;
-    }
-
-    Task *task = new Task(connection_id,
-                          std::bind(&DBMaster::route,
-                                    DBMaster::instance(),
-                                    vehicle,
-                                    points,
-                                    radius,
-                                    names,
-                                    gpx,
-                                    std::placeholders::_1),
-                          "Error while looking for route");
-    m_pool.start(task);
-
-    MHD_add_response_header(response, MHD_HTTP_HEADER_CONTENT_TYPE, "text/plain; charset=UTF-8");
-    return MHD_HTTP_OK;
-  }
-#endif
   //////////////////////////////////////////////////////////////////////
   /// Activation URL
   else if (path == "/v1/activate") {

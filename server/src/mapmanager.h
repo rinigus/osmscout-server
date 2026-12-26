@@ -203,7 +203,6 @@ public:
   void onSettingsChanged();
 
 signals:
-  void databaseOsmScoutChanged(QString database);
   void databaseGeocoderNLPChanged(QHash<QString, QString> dirs);
   void databasePostalChanged(QString global, QHash<QString, QString> dirs_country);
   void databaseMapnikChanged(QString root_directory, QStringList country_files);
@@ -256,7 +255,6 @@ protected:
   /// \brief Wrapper around makeCountriesList transforming the results to JSON
   QString makeCountriesListAsJSON(ListType list_type, bool tree);
 
-  void updateOsmScout();
   void updateGeocoderNLP();
   void updatePostal();
   void updateMapnik();

@@ -12,7 +12,6 @@
         "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
         "FLAVOR": "kirigami",
         "WITH_MAPNIK": "OFF",
-        "WITH_OSMSCOUT": "OFF",
         "WITH_CURL": "OFF",
         "WITH_DBUS_ACTIVATION": "OFF"
       }

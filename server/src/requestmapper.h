@@ -58,7 +58,6 @@ protected:
   bool m_available_geocodernlp{ false };
   bool m_available_mapboxgl{ false };
   bool m_available_mapnik{ false };
-  bool m_available_osmscout{ false };
   bool m_available_valhalla{ false };
 
   QString m_info_enable_backends;

@@ -24,10 +24,6 @@
 #include "infohub.h"
 #include "mapmanagerfeature_packtaskworker.h"
 
-#ifdef USE_OSMSCOUT
-// for libosmscout file version
-#include <osmscout/TypeConfig.h>
-#endif
 
 #include <QCoreApplication>
 #include <QDir>
@@ -198,31 +194,6 @@ void Feature::fillWantedFiles(const QJsonObject &request, QSet<QString> &wanted)
 //        %1").arg(fp));
 //    }
 //}
-
-////////////////////////////////////////////////////////////
-/// libosmscout support
-const static QStringList osmscout_files{ "areaarea.idx",      "areanode.idx",      "areas.dat",
-                                         "areasopt.dat",      "areaway.idx",       "bounding.dat",
-                                         "intersections.dat", "intersections.idx", "location.idx",
-                                         "nodes.dat",         "router2.dat",       "router.dat",
-                                         "router.idx",        "textloc.dat",       "textother.dat",
-                                         "textpoi.dat",       "textregion.dat",    "water.idx",
-                                         "ways.dat",          "waysopt.dat",       "types.dat" };
-
-FeatureOsmScout::FeatureOsmScout(PathProvider *path)
-  : Feature(path, "territory", "osmscout",
-            QCoreApplication::translate("MapManagerFeature", "OSM Scout library"), osmscout_files,
-#ifdef USE_OSMSCOUT
-            osmscout::FILE_FORMAT_VERSION
-#else
-            1 // placeholder
-#endif
-    ) {
-}
-
-QString FeatureOsmScout::errorMissing() const {
-  return QCoreApplication::translate("MapManagerFeature", "Missing libosmscout maps");
-}
 
 ////////////////////////////////////////////////////////////
 /// Geocoder NLP support
