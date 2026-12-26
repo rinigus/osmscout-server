@@ -31,6 +31,7 @@ PagePL {
     Item {
         // wrapper to keep Kirigami happy (it handles only up to one
         // item as a contents)
+        implicitHeight: column.height
         height: column.height
         width: rootPage.width
 

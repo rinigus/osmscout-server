@@ -100,6 +100,7 @@ PagePL {
 
 
     Item {
+        implicitHeight: column.height
         height: column.height
         width: page.width
 
