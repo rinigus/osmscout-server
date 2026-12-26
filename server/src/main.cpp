@@ -327,7 +327,6 @@ int main(int argc, char *argv[]) {
   ValhallaMaster::instance()->setParent(app.data());
 #endif
 
-
   DBusTracker::instance()->setParent(app.data());
   InfoHub::instance()->setParent(app.data());
   SystemDService::instance()->setParent(app.data());
@@ -368,7 +367,6 @@ int main(int argc, char *argv[]) {
                    &AppSettings::osmScoutSettingsChanged,
                    &rolling_logger,
                    &RollingLogger::onSettingsChanged);
-
 
   QObject::connect(MapManager::Manager::instance(),
                    &MapManager::Manager::databaseGeocoderNLPChanged,

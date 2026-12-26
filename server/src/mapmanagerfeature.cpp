@@ -24,7 +24,6 @@
 #include "infohub.h"
 #include "mapmanagerfeature_packtaskworker.h"
 
-
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>

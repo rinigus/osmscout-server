@@ -591,15 +591,15 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
     Task *task;
     bool  extended_reply = (path == "/v2/search");
 
-      task = new Task(connection_id,
-                      std::bind(&GeoMaster::searchExposed,
-                                GeoMaster::instance(),
-                                search,
-                                std::placeholders::_1,
-                                reference,
-                                limit,
-                                extended_reply),
-                      "Error while searching");
+    task = new Task(connection_id,
+                    std::bind(&GeoMaster::searchExposed,
+                              GeoMaster::instance(),
+                              search,
+                              std::placeholders::_1,
+                              reference,
+                              limit,
+                              extended_reply),
+                    "Error while searching");
 
     m_pool.start(task);
 
@@ -647,20 +647,20 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
     if (has("lng", options, connection) && has("lat", options, connection)) {
       Task *task;
 
-        task = new Task(connection_id,
-                        std::bind(&GeoMaster::guide,
-                                  GeoMaster::instance(),
-                                  poitype,
-                                  name_query,
-                                  true,
-                                  lat,
-                                  lon,
-                                  route_lat,
-                                  route_lon,
-                                  radius,
-                                  limit,
-                                  std::placeholders::_1),
-                        "Error while looking for POIs in guide");
+      task = new Task(connection_id,
+                      std::bind(&GeoMaster::guide,
+                                GeoMaster::instance(),
+                                poitype,
+                                name_query,
+                                true,
+                                lat,
+                                lon,
+                                route_lat,
+                                route_lon,
+                                radius,
+                                limit,
+                                std::placeholders::_1),
+                      "Error while looking for POIs in guide");
 
       m_pool.start(task);
     }
@@ -744,10 +744,9 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
   //////////////////////////////////////////////////////////////////////
   /// ROUTING, MAP MATCHING AND OTHER VALHALLA SERVICES [V2]
 #ifdef USE_VALHALLA
-  else if (
-      (path == "/v2/height" || path == "/v2/isochrone" || path == "/v2/locate" ||
-       path == "/v2/matrix" || path == "/v2/optimized_route" || path == "/v2/route" ||
-       path == "/v2/trace_attributes" || path == "/v2/trace_route")) {
+  else if ((path == "/v2/height" || path == "/v2/isochrone" || path == "/v2/locate" ||
+            path == "/v2/matrix" || path == "/v2/optimized_route" || path == "/v2/route" ||
+            path == "/v2/trace_attributes" || path == "/v2/trace_route")) {
     if (!m_available_valhalla) {
       errorText(response, connection_id, path + " is not supported with these settings");
       InfoHub::logWarning(tr("Routing and other Valhalla's services are not available since "

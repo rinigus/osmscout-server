@@ -14,7 +14,6 @@
 
 #define MAPMANAGER_SETTINGS "maps/"
 
-
 #define GEOMASTER_SETTINGS "geocoder-nlp/"
 
 #define MAPNIKMASTER_SETTINGS "mapnik/"
