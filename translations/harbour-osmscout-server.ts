@@ -108,52 +108,52 @@
 <context>
     <name>AppSettings</name>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="348"/>
+        <location filename="../server/src/appsettings.cpp" line="323"/>
         <source>mph</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="348"/>
+        <location filename="../server/src/appsettings.cpp" line="323"/>
         <source>mi.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="350"/>
+        <location filename="../server/src/appsettings.cpp" line="325"/>
         <source>km/h</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="350"/>
+        <location filename="../server/src/appsettings.cpp" line="325"/>
         <source>km</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="385"/>
+        <location filename="../server/src/appsettings.cpp" line="359"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="386"/>
+        <location filename="../server/src/appsettings.cpp" line="361"/>
         <source>Recommended for raster tiles maps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="387"/>
+        <location filename="../server/src/appsettings.cpp" line="363"/>
         <source>Recommended for vector and raster tiles maps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="388"/>
+        <location filename="../server/src/appsettings.cpp" line="365"/>
         <source>&lt;i&gt;libosmscout&lt;/i&gt; with &lt;i&gt;Geocoder-NLP&lt;/i&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="389"/>
+        <location filename="../server/src/appsettings.cpp" line="367"/>
         <source>&lt;i&gt;libosmscout&lt;/i&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="390"/>
+        <location filename="../server/src/appsettings.cpp" line="369"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
@@ -258,102 +258,102 @@
 <context>
     <name>DBMaster</name>
     <message>
-        <location filename="../server/src/dbmaster.cpp" line="39"/>
+        <location filename="../server/src/dbmaster.cpp" line="37"/>
         <source>Cannot create database object</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster.cpp" line="111"/>
+        <location filename="../server/src/dbmaster.cpp" line="100"/>
         <source>Opened OSM Scout database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster.cpp" line="113"/>
+        <location filename="../server/src/dbmaster.cpp" line="104"/>
         <source>Cannot open OSM Scout database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster.cpp" line="138"/>
+        <location filename="../server/src/dbmaster.cpp" line="125"/>
         <source>Cannot allocate Style config</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster.cpp" line="146"/>
+        <location filename="../server/src/dbmaster.cpp" line="132"/>
         <source>Cannot open style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster.cpp" line="152"/>
+        <location filename="../server/src/dbmaster.cpp" line="138"/>
         <source>Loaded style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_map.cpp" line="95"/>
+        <location filename="../server/src/dbmaster_map.cpp" line="91"/>
         <source>Database is not open, cannot render a tile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="101"/>
+        <location filename="../server/src/dbmaster_route.cpp" line="98"/>
         <source>Database is not open, cannot route</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="121"/>
+        <location filename="../server/src/dbmaster_route.cpp" line="116"/>
         <source>Cannot open routing database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="158"/>
+        <location filename="../server/src/dbmaster_route.cpp" line="146"/>
         <source>There was an error while calculating the route!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="168"/>
+        <location filename="../server/src/dbmaster_route.cpp" line="154"/>
         <source>Error during route conversion to points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="217"/>
+        <location filename="../server/src/dbmaster_route.cpp" line="207"/>
         <source>Start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="218"/>
+        <location filename="../server/src/dbmaster_route.cpp" line="208"/>
         <source>Target</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="276"/>
+        <location filename="../server/src/dbmaster_search.cpp" line="239"/>
         <source>Database is not open, cannot search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="294"/>
+        <location filename="../server/src/dbmaster_search.cpp" line="255"/>
         <source>Error while parsing search string</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="301"/>
+        <location filename="../server/src/dbmaster_search.cpp" line="260"/>
         <source>Error while searching for location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="508"/>
+        <location filename="../server/src/dbmaster_search.cpp" line="440"/>
         <source>Search for reference point failed: cannot find</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="533"/>
+        <location filename="../server/src/dbmaster_search.cpp" line="464"/>
         <source>Database is not open, cannot search for POI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="594"/>
+        <location filename="../server/src/dbmaster_search.cpp" line="512"/>
         <source>Cannot load data from database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="694"/>
+        <location filename="../server/src/dbmaster_search.cpp" line="608"/>
         <source>Database is not open, cannot list POI types</source>
         <translation type="unfinished"></translation>
     </message>
@@ -362,6 +362,7 @@
     <name>DialogPL</name>
     <message>
         <location filename="../gui/qml/platform.kirigami/DialogPL.qml" line="26"/>
+        <location filename="../gui/qml/platform.kirigami6/DialogPL.qml" line="26"/>
         <location filename="../gui/qml/platform.lomiri/DialogPL.qml" line="33"/>
         <location filename="../gui/qml/platform.qtcontrols/DialogPL.qml" line="33"/>
         <source>Accept</source>
@@ -450,7 +451,7 @@
 <context>
     <name>ElementSelector</name>
     <message>
-        <location filename="../gui/qml/ElementSelector.qml" line="122"/>
+        <location filename="../gui/qml/ElementSelector.qml" line="121"/>
         <source>&lt;Not selected&gt;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -458,34 +459,34 @@
 <context>
     <name>FileDownloader</name>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="364"/>
-        <location filename="../server/src/filedownloader.cpp" line="390"/>
+        <location filename="../server/src/filedownloader.cpp" line="329"/>
+        <location filename="../server/src/filedownloader.cpp" line="353"/>
         <source>Failed to download</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="365"/>
+        <location filename="../server/src/filedownloader.cpp" line="330"/>
         <source>Error code: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="372"/>
+        <location filename="../server/src/filedownloader.cpp" line="335"/>
         <source>Note that if download fails due to the file missing on the server, please consider checking for updates in Map Manager. When new maps are uploaded, the URL for each database is changed that can lead to such error until the local list of available maps is updated by Map Manager.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="391"/>
+        <location filename="../server/src/filedownloader.cpp" line="353"/>
         <source>Timeout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="425"/>
-        <location filename="../server/src/filedownloader.cpp" line="445"/>
+        <location filename="../server/src/filedownloader.cpp" line="383"/>
+        <location filename="../server/src/filedownloader.cpp" line="402"/>
         <source>Error in processing downloaded data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="455"/>
+        <location filename="../server/src/filedownloader.cpp" line="409"/>
         <source>Error in processing downloaded data: could not start the program</source>
         <translation type="unfinished"></translation>
     </message>
@@ -511,64 +512,64 @@
 <context>
     <name>GeoMaster</name>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="113"/>
+        <location filename="../server/src/geomaster.cpp" line="107"/>
         <source>Cannot open geocoder database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="117"/>
+        <location filename="../server/src/geomaster.cpp" line="111"/>
         <source>Opened geocoder database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="86"/>
+        <location filename="../server/src/geomaster.cpp" line="82"/>
         <source>Selected country not available for geocoder: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="99"/>
+        <location filename="../server/src/geomaster.cpp" line="94"/>
         <source>Countries used in search: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="136"/>
+        <location filename="../server/src/geomaster.cpp" line="133"/>
         <source>libpostal using languages: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="141"/>
+        <location filename="../server/src/geomaster.cpp" line="136"/>
         <source>libpostal will use all covered languages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="263"/>
+        <location filename="../server/src/geomaster.cpp" line="254"/>
         <source>Any</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="311"/>
-        <location filename="../server/src/geomaster.cpp" line="574"/>
+        <location filename="../server/src/geomaster.cpp" line="298"/>
+        <location filename="../server/src/geomaster.cpp" line="536"/>
         <source>Cannot open geocoding database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="337"/>
+        <location filename="../server/src/geomaster.cpp" line="320"/>
         <source>Error parsing by libpostal, maybe libpostal databases are not available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="373"/>
+        <location filename="../server/src/geomaster.cpp" line="355"/>
         <source>Parsed query [%1]: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="384"/>
-        <location filename="../server/src/geomaster.cpp" line="621"/>
+        <location filename="../server/src/geomaster.cpp" line="365"/>
+        <location filename="../server/src/geomaster.cpp" line="577"/>
         <source>Error while searching with geocoder-nlp</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="468"/>
+        <location filename="../server/src/geomaster.cpp" line="442"/>
         <source>Search for reference point failed: cannot find</source>
         <translation type="unfinished"></translation>
     </message>
@@ -639,17 +640,17 @@
 <context>
     <name>InfoHub</name>
     <message>
-        <location filename="../server/src/infohub.cpp" line="144"/>
+        <location filename="../server/src/infohub.cpp" line="115"/>
         <source>ERROR: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/infohub.cpp" line="150"/>
+        <location filename="../server/src/infohub.cpp" line="120"/>
         <source>WARNING: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/infohub.cpp" line="159"/>
+        <location filename="../server/src/infohub.cpp" line="128"/>
         <source>INFO: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -703,27 +704,27 @@
 <context>
     <name>MapManager::DeleterThread</name>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="30"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="29"/>
         <source>Cleanup: %1 files to delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="36"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="33"/>
         <source>Error while deleting file:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="37"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="34"/>
         <source>Cancelling the removal of remaining files.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="46"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="42"/>
         <source>Files left to remove: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="51"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="47"/>
         <source>Cleanup finished</source>
         <translation type="unfinished"></translation>
     </message>
@@ -731,217 +732,217 @@
 <context>
     <name>MapManager::Manager</name>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="78"/>
+        <location filename="../server/src/mapmanager.cpp" line="79"/>
         <source>Could not allocate Map Manager features</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="129"/>
+        <location filename="../server/src/mapmanager.cpp" line="122"/>
         <source>Storage folder changed to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="136"/>
+        <location filename="../server/src/mapmanager.cpp" line="130"/>
         <source>Maps storage folder does not exist: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="139"/>
+        <location filename="../server/src/mapmanager.cpp" line="132"/>
         <source>Maps storage folder path does not point to a directory: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="145"/>
+        <location filename="../server/src/mapmanager.cpp" line="137"/>
         <source>Maps storage folder is not writable, please adjust permissions for %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="198"/>
-        <location filename="../server/src/mapmanager.cpp" line="200"/>
+        <location filename="../server/src/mapmanager.cpp" line="185"/>
+        <location filename="../server/src/mapmanager.cpp" line="187"/>
         <source>Failed to open the database for tracking downloaded files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="201"/>
+        <location filename="../server/src/mapmanager.cpp" line="188"/>
         <source>Map Manager functionality would be disturbed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="263"/>
+        <location filename="../server/src/mapmanager.cpp" line="242"/>
         <source>Cannot create directory without any name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="270"/>
+        <location filename="../server/src/mapmanager.cpp" line="249"/>
         <source>Error creating directory %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="317"/>
+        <location filename="../server/src/mapmanager.cpp" line="285"/>
         <source>Address parsing language support</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="350"/>
-        <location filename="../server/src/mapmanager.cpp" line="821"/>
-        <location filename="../server/src/mapmanager.cpp" line="950"/>
+        <location filename="../server/src/mapmanager.cpp" line="309"/>
+        <location filename="../server/src/mapmanager.cpp" line="740"/>
+        <location filename="../server/src/mapmanager.cpp" line="860"/>
         <source>Maps storage folder does not exist: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="359"/>
-        <location filename="../server/src/mapmanager.cpp" line="828"/>
+        <location filename="../server/src/mapmanager.cpp" line="317"/>
+        <location filename="../server/src/mapmanager.cpp" line="746"/>
         <source>No maps were requested</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="380"/>
+        <location filename="../server/src/mapmanager.cpp" line="337"/>
         <source>No maps loaded: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="855"/>
+        <location filename="../server/src/mapmanager.cpp" line="774"/>
         <source>%1: version of dataset for %2 is not supported</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="406"/>
+        <location filename="../server/src/mapmanager.cpp" line="362"/>
         <source>Missing dataset for %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="319"/>
+        <location filename="../server/src/mapmanager.cpp" line="287"/>
         <source>Mapnik World coastlines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="321"/>
+        <location filename="../server/src/mapmanager.cpp" line="289"/>
         <source>Mapbox GL World overlay</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="323"/>
+        <location filename="../server/src/mapmanager.cpp" line="291"/>
         <source>Mapbox GL fonts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="453"/>
+        <location filename="../server/src/mapmanager.cpp" line="406"/>
         <source>Available country or territory: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="654"/>
+        <location filename="../server/src/mapmanager.cpp" line="589"/>
         <source>World</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="718"/>
+        <location filename="../server/src/mapmanager.cpp" line="648"/>
         <source>Removing country from requested list: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="876"/>
+        <location filename="../server/src/mapmanager.cpp" line="792"/>
         <source>Missing data: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="956"/>
+        <location filename="../server/src/mapmanager.cpp" line="865"/>
         <source>No servers found to download the data from</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="979"/>
+        <location filename="../server/src/mapmanager.cpp" line="889"/>
         <source>Error starting the download of</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="996"/>
+        <location filename="../server/src/mapmanager.cpp" line="908"/>
         <source>File downloaded:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1024"/>
+        <location filename="../server/src/mapmanager.cpp" line="932"/>
         <source>Could not register downloaded file in the tracking database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1025"/>
+        <location filename="../server/src/mapmanager.cpp" line="933"/>
         <source>File registration error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1048"/>
-        <location filename="../server/src/mapmanager.cpp" line="1049"/>
+        <location filename="../server/src/mapmanager.cpp" line="953"/>
+        <location filename="../server/src/mapmanager.cpp" line="954"/>
         <source>Could not retrieve server URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1080"/>
+        <location filename="../server/src/mapmanager.cpp" line="980"/>
         <source>Download failed from %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1116"/>
+        <location filename="../server/src/mapmanager.cpp" line="1011"/>
         <source>List of countries: %L1 (D) / %L2 (W) MB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1057"/>
+        <location filename="../server/src/mapmanager.cpp" line="962"/>
         <source>Downloading the list of countries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1385"/>
+        <location filename="../server/src/mapmanager.cpp" line="1259"/>
         <source>Cannot check for updates due to missing list of provided countries. Download the list before checking for updates.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1127"/>
+        <location filename="../server/src/mapmanager.cpp" line="1020"/>
         <source>%1: %L2 (D) / %L3 (W) MB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="691"/>
+        <location filename="../server/src/mapmanager.cpp" line="622"/>
         <source>Add country or feature to requested list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1091"/>
+        <location filename="../server/src/mapmanager.cpp" line="989"/>
         <source>Download failed, dropping all downloads</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1120"/>
+        <location filename="../server/src/mapmanager.cpp" line="1015"/>
         <source>List of countries: %L1 (D) / %L2 (W)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1140"/>
+        <location filename="../server/src/mapmanager.cpp" line="1038"/>
         <source>Unpacking files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1142"/>
+        <location filename="../server/src/mapmanager.cpp" line="1040"/>
         <source>%1; Unpacking files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1168"/>
+        <location filename="../server/src/mapmanager.cpp" line="1063"/>
         <source>Stopping downloads</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1328"/>
+        <location filename="../server/src/mapmanager.cpp" line="1206"/>
         <source>Updating the distribution server URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1381"/>
+        <location filename="../server/src/mapmanager.cpp" line="1254"/>
         <source>Cannot check for updates due to missing maps storage folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1383"/>
+        <location filename="../server/src/mapmanager.cpp" line="1256"/>
         <source>Cannot check for updates due to missing list of requested countries. Select countries before checking for updates.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -949,127 +950,127 @@
 <context>
     <name>MapManagerFeature</name>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="36"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="33"/>
         <source>Error deleting Valhalla&apos;s tile directory %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="52"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="50"/>
         <source>Error while starting unpacking program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="63"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="57"/>
         <source>Error during unpacking Valhalla&apos;s package</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="70"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="65"/>
         <source>Unpacked Valhalla&apos;s package: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="76"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="72"/>
         <source>Failed to remove unnecessary file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="237"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="224"/>
         <source>Missing libosmscout maps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="248"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="235"/>
         <source>Geocoder-NLP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="256"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="239"/>
         <source>Missing geocoder-nlp dataset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="274"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="256"/>
         <source>Address parsing language support</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="294"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="272"/>
         <source>Address parsing country-specific support</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="327"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="302"/>
         <source>Mapnik World coastlines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="335"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="306"/>
         <source>Missing Mapnik World coastlines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="347"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="317"/>
         <source>Mapnik country-specific support</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="355"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="321"/>
         <source>Missing country-specific Mapnik dataset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="374"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="337"/>
         <source>Mapbox GL World overlay</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="382"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="341"/>
         <source>Missing Mapbox GL World overlay</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="399"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="354"/>
         <source>Mapbox GL fonts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="407"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="358"/>
         <source>Missing Mapbox GL fonts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="420"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="369"/>
         <source>Mapbox GL country-specific support</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="428"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="373"/>
         <source>Missing country-specific Mapbox GL dataset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="473"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="417"/>
         <source>Valhalla</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="481"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="420"/>
         <source>Missing Valhalla tiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="282"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="260"/>
         <source>Missing address language parsing dataset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="224"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="214"/>
         <source>OSM Scout library</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="302"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="277"/>
         <source>Missing country-specific address parsing dataset</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1215,57 +1216,57 @@
 <context>
     <name>MapboxGLMaster</name>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="120"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="116"/>
         <source>Failed to open Mapbox GL database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="169"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="159"/>
         <source>Failed to run query in Mapbox GL database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="220"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="204"/>
         <source>Failed to run query in Mapbox GL fonts database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="239"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="221"/>
         <source>Malformed Mapbox GL file request: %1/%2 [%3] [%4]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="245"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="231"/>
         <source>Requested Mapbox GL file does not exist: %1 [%2]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="264"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="247"/>
         <source>Error opening Mapbox GL style template %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="272"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="254"/>
         <source>Error reading Mapbox GL style template %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="291"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="271"/>
         <source>Error opening Mapbox GL sprite JSON</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="299"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="278"/>
         <source>Error reading Mapbox GL sprite JSON</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="317"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="294"/>
         <source>Error opening Mapbox GL sprite image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="324"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="300"/>
         <source>Error reading Mapbox GL sprite image</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1273,42 +1274,42 @@
 <context>
     <name>MapnikMaster</name>
     <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="151"/>
+        <location filename="../server/src/mapnikmaster.cpp" line="140"/>
         <source>Problems with removing configuration directory used by Mapnik</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="157"/>
+        <location filename="../server/src/mapnikmaster.cpp" line="145"/>
         <source>Cannot create configuration directory for Mapnik</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="176"/>
+        <location filename="../server/src/mapnikmaster.cpp" line="165"/>
         <source>Failed to create symbolic link to Mapnik configuration (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="223"/>
+        <location filename="../server/src/mapnikmaster.cpp" line="203"/>
         <source>Failed to load Mapnik configuration: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="281"/>
+        <location filename="../server/src/mapnikmaster.cpp" line="254"/>
         <source>Cannot write Mapnik configuration file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="292"/>
+        <location filename="../server/src/mapnikmaster.cpp" line="265"/>
         <source>Mapnik: adding %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="370"/>
+        <location filename="../server/src/mapnikmaster.cpp" line="334"/>
         <source>Mapnik: failed to transform coordinates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="386"/>
+        <location filename="../server/src/mapnikmaster.cpp" line="349"/>
         <source>Mapnik not available</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1664,6 +1665,7 @@
     <name>PageListPL</name>
     <message>
         <location filename="../gui/qml/platform.kirigami/PageListPL.qml" line="58"/>
+        <location filename="../gui/qml/platform.kirigami6/PageListPL.qml" line="62"/>
         <source>Accept</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1672,6 +1674,8 @@
     <name>PagePL</name>
     <message>
         <location filename="../gui/qml/platform.kirigami/PagePL.qml" line="49"/>
+        <location filename="../gui/qml/platform.kirigami6/PagePL.qml" line="53"/>
+        <location filename="../gui/qml/platform.qtcontrols6/PagePL.qml" line="32"/>
         <source>Accept</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1713,38 +1717,38 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="372"/>
+        <location filename="../server/src/requestmapper.cpp" line="329"/>
         <source>Loading posted data for request %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="392"/>
+        <location filename="../server/src/requestmapper.cpp" line="346"/>
         <source>Raster tiles are not available since Mapnik and libosmscout are disabled by selected profile or settings. %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="465"/>
+        <location filename="../server/src/requestmapper.cpp" line="435"/>
         <source>Mapbox GL backend is disabled by selected profile or settings. %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="633"/>
+        <location filename="../server/src/requestmapper.cpp" line="591"/>
         <source>Search is not available since GeocoderNLP and libosmscout are disabled by selected profile or settings. %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="689"/>
+        <location filename="../server/src/requestmapper.cpp" line="650"/>
         <source>Nearby POI lookup is not available since GeocoderNLP and libosmscout are disabled by selected profile or settings. %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="838"/>
-        <location filename="../server/src/requestmapper.cpp" line="995"/>
+        <location filename="../server/src/requestmapper.cpp" line="828"/>
+        <location filename="../server/src/requestmapper.cpp" line="993"/>
         <source>Routing is not available since Valhalla and libosmscout are disabled by selected profile or settings. %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="939"/>
+        <location filename="../server/src/requestmapper.cpp" line="927"/>
         <source>Routing and other Valhalla&apos;s services are not available since Valhalla is disabled by selected profile or settings. %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1752,195 +1756,195 @@
 <context>
     <name>RoutingForHuman</name>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="92"/>
+        <location filename="../server/src/routingforhuman.cpp" line="87"/>
         <source>Turn sharp left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="94"/>
+        <location filename="../server/src/routingforhuman.cpp" line="91"/>
         <source>Turn left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="96"/>
+        <location filename="../server/src/routingforhuman.cpp" line="95"/>
         <source>Turn slightly left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="98"/>
+        <location filename="../server/src/routingforhuman.cpp" line="99"/>
         <source>Straight on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="100"/>
+        <location filename="../server/src/routingforhuman.cpp" line="103"/>
         <source>Turn slightly right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="102"/>
+        <location filename="../server/src/routingforhuman.cpp" line="107"/>
         <source>Turn right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="104"/>
+        <location filename="../server/src/routingforhuman.cpp" line="111"/>
         <source>Turn sharp right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="119"/>
+        <location filename="../server/src/routingforhuman.cpp" line="126"/>
         <source>Drive along %along%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="120"/>
+        <location filename="../server/src/routingforhuman.cpp" line="128"/>
         <source>Start at %start%. Drive along %along%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="127"/>
+        <location filename="../server/src/routingforhuman.cpp" line="134"/>
         <source>Start at %start%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="175"/>
+        <location filename="../server/src/routingforhuman.cpp" line="179"/>
         <source>At crossing (%crossingway%), %turncommand%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="244"/>
+        <location filename="../server/src/routingforhuman.cpp" line="251"/>
         <source>Enter motorway %motorway%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="248"/>
+        <location filename="../server/src/routingforhuman.cpp" line="254"/>
         <source>At crossing %crossing%, enter motorway %motorway%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="287"/>
+        <location filename="../server/src/routingforhuman.cpp" line="295"/>
         <source>Change motorway to %to%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="290"/>
+        <location filename="../server/src/routingforhuman.cpp" line="297"/>
         <source>Change motorway from %from%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="293"/>
+        <location filename="../server/src/routingforhuman.cpp" line="299"/>
         <source>Change motorway from %from% to %to%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="298"/>
-        <location filename="../server/src/routingforhuman.cpp" line="384"/>
+        <location filename="../server/src/routingforhuman.cpp" line="302"/>
+        <location filename="../server/src/routingforhuman.cpp" line="378"/>
         <source>At %motoName% (exit %motoRef%), %command%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="304"/>
-        <location filename="../server/src/routingforhuman.cpp" line="390"/>
+        <location filename="../server/src/routingforhuman.cpp" line="308"/>
+        <location filename="../server/src/routingforhuman.cpp" line="384"/>
         <source>At %motoName%, %command%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="356"/>
+        <location filename="../server/src/routingforhuman.cpp" line="360"/>
         <source>Leave motorway into %into%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="359"/>
+        <location filename="../server/src/routingforhuman.cpp" line="362"/>
         <source>Leave motorway. %move%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="362"/>
-        <location filename="../server/src/routingforhuman.cpp" line="369"/>
+        <location filename="../server/src/routingforhuman.cpp" line="364"/>
+        <location filename="../server/src/routingforhuman.cpp" line="368"/>
         <source>Leave motorway %from%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="365"/>
+        <location filename="../server/src/routingforhuman.cpp" line="366"/>
         <source>Leave motorway. %move% into %into%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="373"/>
+        <location filename="../server/src/routingforhuman.cpp" line="370"/>
         <source>Leave motorway %from%. %move%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="377"/>
+        <location filename="../server/src/routingforhuman.cpp" line="372"/>
         <source>Leave motorway %from%. %move% into %into%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="405"/>
+        <location filename="../server/src/routingforhuman.cpp" line="398"/>
         <source>Way changes name from %from% to %to%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="409"/>
+        <location filename="../server/src/routingforhuman.cpp" line="406"/>
         <source>Way changes name to %to%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="167"/>
+        <location filename="../server/src/routingforhuman.cpp" line="171"/>
         <source>Turn</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="213"/>
+        <location filename="../server/src/routingforhuman.cpp" line="219"/>
         <source>Leave roundabout (%num% exit) into street %street%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="217"/>
+        <location filename="../server/src/routingforhuman.cpp" line="223"/>
         <source>Leave roundabout (%num% exit)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="188"/>
+        <location filename="../server/src/routingforhuman.cpp" line="194"/>
         <source>Enter roundabout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="139"/>
+        <location filename="../server/src/routingforhuman.cpp" line="146"/>
         <source>Target reached: %target%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="170"/>
+        <location filename="../server/src/routingforhuman.cpp" line="174"/>
         <source>%turncommand% into %where%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="192"/>
+        <location filename="../server/src/routingforhuman.cpp" line="198"/>
         <source>At crossing %crossway%, enter roundabout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="209"/>
+        <location filename="../server/src/routingforhuman.cpp" line="215"/>
         <source>Leave roundabout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="209"/>
+        <location filename="../server/src/routingforhuman.cpp" line="216"/>
         <source>exit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="242"/>
+        <location filename="../server/src/routingforhuman.cpp" line="249"/>
         <source>Enter motorway</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="285"/>
+        <location filename="../server/src/routingforhuman.cpp" line="293"/>
         <source>Change motorway</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/routingforhuman.cpp" line="354"/>
+        <location filename="../server/src/routingforhuman.cpp" line="358"/>
         <source>Leave motorway</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1948,47 +1952,47 @@
 <context>
     <name>ServerController</name>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="54"/>
+        <location filename="../gui/src/servercontroller.cpp" line="42"/>
         <source>Activating server via network</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="74"/>
+        <location filename="../gui/src/servercontroller.cpp" line="59"/>
         <source>Server reached via network</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="80"/>
+        <location filename="../gui/src/servercontroller.cpp" line="65"/>
         <source>Failed to reach server via network</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="89"/>
+        <location filename="../gui/src/servercontroller.cpp" line="72"/>
         <source>Activating server via DBus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="103"/>
+        <location filename="../gui/src/servercontroller.cpp" line="84"/>
         <source>Server reached via DBus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="108"/>
+        <location filename="../gui/src/servercontroller.cpp" line="89"/>
         <source>Failed to reach server via DBus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="114"/>
+        <location filename="../gui/src/servercontroller.cpp" line="94"/>
         <source>Starting server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="128"/>
+        <location filename="../gui/src/servercontroller.cpp" line="107"/>
         <source>Server stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="133"/>
+        <location filename="../gui/src/servercontroller.cpp" line="111"/>
         <source>Error starting server&lt;br&gt;Used path: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2401,12 +2405,12 @@
 <context>
     <name>SystemDService</name>
     <message>
-        <location filename="../server/src/systemdservice.cpp" line="117"/>
+        <location filename="../server/src/systemdservice.cpp" line="126"/>
         <source>Cannot create or change to directory: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/systemdservice.cpp" line="127"/>
+        <location filename="../server/src/systemdservice.cpp" line="135"/>
         <source>Cannot find OSM Scout Server in the PATH</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2451,15 +2455,6 @@
     </message>
 </context>
 <context>
-    <name>This</name>
-    <message>
-        <location filename="../gui/qml/AboutPage.qml" line="28"/>
-        <source></source>
-        <comment>is a special message that shouldn&apos;t be translated</comment>
-        <translation></translation>
-    </message>
-</context>
-<context>
     <name>UpdatesFound</name>
     <message>
         <location filename="../gui/qml/UpdatesFound.qml" line="27"/>
@@ -2485,12 +2480,12 @@
 <context>
     <name>ValhallaMapMatcher</name>
     <message>
-        <location filename="../server/src/valhallamapmatcher.cpp" line="66"/>
+        <location filename="../server/src/valhallamapmatcher.cpp" line="61"/>
         <source>Map matching requested: mode=%1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamapmatcher.cpp" line="262"/>
+        <location filename="../server/src/valhallamapmatcher.cpp" line="263"/>
         <source>Map matching mode %1 is not supported</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2498,7 +2493,7 @@
 <context>
     <name>ValhallaMapMatcherDBus</name>
     <message>
-        <location filename="../server/src/valhallamapmatcherdbus.cpp" line="88"/>
+        <location filename="../server/src/valhallamapmatcherdbus.cpp" line="77"/>
         <source>Closing map matching service for DBus client %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2506,27 +2501,27 @@
 <context>
     <name>ValhallaMaster</name>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="193"/>
+        <location filename="../server/src/valhallamaster.cpp" line="187"/>
         <source>Error opening Valhalla&apos;s configuration template %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="201"/>
+        <location filename="../server/src/valhallamaster.cpp" line="194"/>
         <source>Error reading Valhalla&apos;s configuration template</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="233"/>
+        <location filename="../server/src/valhallamaster.cpp" line="225"/>
         <source>Failed to load Valhalla configuration: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="271"/>
+        <location filename="../server/src/valhallamaster.cpp" line="268"/>
         <source>Exception in Valhalla: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="238"/>
+        <location filename="../server/src/valhallamaster.cpp" line="230"/>
         <source>Valhalla routing engine started</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2587,17 +2582,17 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../server/src/main.cpp" line="142"/>
+        <location filename="../server/src/main.cpp" line="139"/>
         <source>OSM Scout Server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="147"/>
+        <location filename="../server/src/main.cpp" line="145"/>
         <source>Versions of the used libraries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="151"/>
+        <location filename="../server/src/main.cpp" line="150"/>
         <source>Do not output logs when running in console mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2607,30 +2602,30 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="161"/>
+        <location filename="../server/src/main.cpp" line="162"/>
         <source>Run the server in DBus activated mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="165"/>
+        <location filename="../server/src/main.cpp" line="167"/>
         <source>Listen for connection on configured port and start full server on activity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="464"/>
-        <location filename="../server/src/main.cpp" line="472"/>
-        <location filename="../server/src/main.cpp" line="478"/>
-        <location filename="../server/src/main.cpp" line="484"/>
+        <location filename="../server/src/main.cpp" line="485"/>
+        <location filename="../server/src/main.cpp" line="492"/>
+        <location filename="../server/src/main.cpp" line="497"/>
+        <location filename="../server/src/main.cpp" line="503"/>
         <source>Failed to register DBus object: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="513"/>
+        <location filename="../server/src/main.cpp" line="534"/>
         <source>Failed to register DBus service: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/src/main.cpp" line="108"/>
+        <location filename="../gui/src/main.cpp" line="106"/>
         <source>OSM Scout Server GUI</source>
         <translation type="unfinished"></translation>
     </message>

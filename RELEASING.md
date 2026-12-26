@@ -1,23 +1,9 @@
 # Releasing new version
 
-Update the Transifex source translation catalog on desktop:
+Update translations using Podman and the local Transifex client:
 
 ```
-cmake -S . -B build-release -G Ninja -DFLAVOR=kirigami -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --target osmscout-update-translations
-```
-
-Push source changes to Transifex and pull new translations
-
-```
-tx push -s
-tx pull -a --minimum-perc=60
-```
-
-Compile the pulled catalogs:
-
-```
-cmake --build build-release --target osmscout-translations
+scripts/update-translations
 ```
 
 Commit all translations
