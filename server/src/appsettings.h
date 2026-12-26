@@ -108,13 +108,7 @@ public:
 
   /// State of the backends
 
-  bool hasBackendMapnik() const {
-#ifdef USE_MAPNIK
-    return true;
-#else
-    return false;
-#endif
-  }
+  bool hasBackendMapnik() const { return false; }
 
   bool hasBackendSystemD() const {
 #ifdef USE_SYSTEMD

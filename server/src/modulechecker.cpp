@@ -18,10 +18,6 @@
  */
 
 #include "modulechecker.h"
-#include "appsettings.h"
-#include "config.h"
-
-#include <QFileInfo>
 
 ModuleChecker::ModuleChecker(QObject *parent)
   : QObject(parent) {
@@ -31,15 +27,6 @@ ModuleChecker::ModuleChecker(QObject *parent)
 void ModuleChecker::onSettingsChanged() { checkModules(); }
 
 void ModuleChecker::checkModules() {
-  AppSettings settings;
-  bool        available_mapnik = settings.valueBool(MAPMANAGER_SETTINGS "mapnik");
-
-#ifdef USE_MAPNIK
-  { // fonts module
-    QFileInfo f(MAPNIK_FONTS_DIR);
-    m_fonts = !available_mapnik || f.exists();
-  }
-#endif
 
 #ifdef USE_VALHALLA
   {

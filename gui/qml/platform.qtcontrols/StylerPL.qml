@@ -59,7 +59,6 @@ QtObject {
     property string iconCountryRequested: "country-download"
     property string iconFolder: "folder-symbolic"
     property string iconIncompatibleVersion: "incompatible-version"
-    property string iconMapnikGlobal: "globe"
     property string iconPostalGlobal: "language"
     property string iconRegion: "country-available"
 

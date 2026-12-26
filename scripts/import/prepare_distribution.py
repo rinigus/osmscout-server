@@ -23,17 +23,10 @@ url_specs["base"] = url_base
 url_specs["type"] = "url"
 
 dist = json.loads( open(countries_json, "r").read() )
-
 dist["postal/global"] = {
     "id": "postal/global",
     "type": "postal/global",
     "postal_global": { "path": "postal/global-v1" }
-    }
-
-dist["mapnik/global"] = {
-    "id": "mapnik/global",
-    "type": "mapnik/global",
-    "mapnik_global": { "path": "mapnik/global" }
     }
 
 dist["mapboxgl/glyphs"] = {
@@ -123,15 +116,12 @@ os.symlink("../provided/countries_provided.json",
 
 distlink = {  "geocoder_nlp": "geocoder-nlp",
               "mapboxgl_country": "mapboxgl",
-              "mapnik_country": "mapnik",
-              "mapnik_global": "mapnik",
               #"osmscout": "osmscout",
               "postal_country": "postal",
               "postal_global": "postal",
               "valhalla": "valhalla" }
 
 for t in ["geocoder_nlp", "mapboxgl_country",
-          "mapnik_country", "mapnik_global",
           #"osmscout",
           "postal_country",  "postal_global", "valhalla" ]:
     d = os.path.join(testing_mirror, url_specs[t])

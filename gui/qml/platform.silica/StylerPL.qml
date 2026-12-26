@@ -62,7 +62,6 @@ QtObject {
     property string iconCountryRequested: "image://theme/icon-m-cloud-download"
     property string iconFolder: "image://theme/icon-m-file-folder"
     property string iconIncompatibleVersion: "image://theme/icon-m-sync"
-    property string iconMapnikGlobal: "image://theme/icon-m-image"
     property string iconPostalGlobal: "image://theme/icon-m-chat"
     property string iconRegion: "image://theme/icon-m-region"
 

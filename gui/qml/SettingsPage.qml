@@ -171,24 +171,6 @@ DialogPL {
         Column {
             width: parent.width
             spacing: styler.themePaddingMedium
-            visible: settings.hasBackendMapnik
-
-            ButtonPL {
-                anchors.horizontalCenter: parent.horizontalCenter
-                preferredWidth: styler.themeButtonWidthLarge
-                text: qsTr("Mapnik")
-                onClicked: app.push(Qt.resolvedUrl("MapnikPage.qml"))
-            }
-
-            ListItemLabel {
-                font.pixelSize: styler.themeFontSizeSmall
-                text: qsTr("Map rendering settings for <i>mapnik</i> backend")
-            }
-        }
-
-        Column {
-            width: parent.width
-            spacing: styler.themePaddingMedium
 
             Rectangle {
                 width: parent.width

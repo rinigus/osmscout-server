@@ -15,7 +15,6 @@
         <file>qml/ElementEntry.qml</file>
         <file>qml/ProfilesPage.qml</file>
         <file>qml/GeocoderPage.qml</file>
-        <file>qml/MapnikPage.qml</file>
         <file>qml/ValhallaPage.qml</file>
         <file>qml/MapManagerPage.qml</file>
         <file>qml/ElementCountryListItem.qml</file>

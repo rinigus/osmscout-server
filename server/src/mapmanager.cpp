@@ -61,10 +61,6 @@ Manager::Manager(QObject *parent)
   m_features.append(new FeatureMapboxGLGlobal(this));
   m_features.append(new FeatureMapboxGLGlyphs(this));
   m_features.append(new FeatureMapboxGLCountry(this));
-  m_features.append(new FeatureMapnikGlobal(this));
-#ifdef USE_MAPNIK
-  m_features.append(new FeatureMapnikCountry(this));
-#endif
 
   m_feature_valhalla = new FeatureValhalla(this);
 #ifdef USE_VALHALLA
@@ -151,11 +147,6 @@ void Manager::loadSettings() {
     addCountry(const_feature_id_postal_global);
   else
     rmCountry(const_feature_id_postal_global);
-
-  if (settings.valueBool(MAPMANAGER_SETTINGS "mapnik"))
-    addCountry(const_feature_id_mapnik_global);
-  else
-    rmCountry(const_feature_id_mapnik_global);
 
   if (settings.valueBool(MAPMANAGER_SETTINGS "mapboxgl")) {
     addCountry(const_feature_id_mapboxgl_global);
@@ -256,7 +247,6 @@ void Manager::nothingAvailable() {
 
   updateGeocoderNLP();
   updatePostal();
-  updateMapnik();
   updateMapboxGL();
   updateValhalla();
 
@@ -279,8 +269,6 @@ QString Manager::getType(const QJsonObject &obj) const { return obj.value("type"
 QString Manager::getPretty(const QJsonObject &obj) const {
   if (obj.value("id").toString() == const_feature_id_postal_global)
     return tr("Address parsing language support");
-  else if (obj.value("id").toString() == const_feature_id_mapnik_global)
-    return tr("Mapnik World coastlines");
   else if (obj.value("id").toString() == const_feature_id_mapboxgl_global)
     return tr("Mapbox GL World overlay");
   else if (obj.value("id").toString() == const_feature_id_mapboxgl_glyphs)
@@ -384,7 +372,6 @@ void Manager::scanDirectories(bool force_update) {
            i != m_maps_available.constEnd();
            ++i)
         if (i.key() != const_feature_id_postal_global &&
-            i.key() != const_feature_id_mapnik_global &&
             i.key() != const_feature_id_mapboxgl_global &&
             i.key() != const_feature_id_mapboxgl_glyphs) {
           m_map_selected = i.key();
@@ -403,7 +390,6 @@ void Manager::scanDirectories(bool force_update) {
 
     updateGeocoderNLP();
     updatePostal();
-    updateMapnik();
     updateMapboxGL();
     updateValhalla();
 
@@ -1342,34 +1328,6 @@ void Manager::updatePostal() {
   }
 
   emit databasePostalChanged(path_global, dirs_country);
-}
-
-////////////////////////////////////////////////////////////
-/// mapnik support
-void Manager::updateMapnik() {
-  // Mapnik is able to draw all available maps, so we give the full list
-  QString     path_global;
-  QStringList path_countries;
-
-  QJsonObject obj_global = m_maps_available.value(const_feature_id_mapnik_global).toObject();
-  for (const Feature *f : m_features)
-    if (f->enabled() && f->name() == "mapnik_global")
-      path_global = fullPath(f->getPath(obj_global));
-
-  for (QJsonObject::const_iterator i = m_maps_available.constBegin();
-       i != m_maps_available.constEnd();
-       ++i) {
-    const QJsonObject c = i.value().toObject();
-    QString           id = getId(c);
-
-    if (getType(c) == const_feature_type_country)
-      for (const Feature *f : m_features)
-        if (f->enabled() && f->name() == "mapnik_country")
-          path_countries.append(fullPath(f->getPath(c)));
-  }
-
-  // let Mapnik check whether anything has actually changed
-  emit databaseMapnikChanged(path_global, path_countries);
 }
 
 ////////////////////////////////////////////////////////////

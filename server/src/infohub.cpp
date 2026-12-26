@@ -31,9 +31,6 @@
 
 #include <iostream>
 
-#ifdef USE_MAPNIK
-#include <mapnik/version.hpp>
-#endif
 #ifdef USE_VALHALLA
 #include <valhalla/valhalla.h>
 #endif
@@ -157,10 +154,6 @@ QString InfoHub::versionLibs() {
   QString     version;
   QTextStream s(&version);
   s << QStringLiteral("GeocoderNLP: ") << GEOCODERNLP_VERSION_STRING << "\n";
-#ifdef USE_MAPNIK
-  s << QStringLiteral("Mapnik: ") << MAPNIK_VERSION_STRING << "\n";
-
-#endif
 #ifdef USE_VALHALLA
   s << QStringLiteral("Valhalla: ") << VALHALLA_VERSION_MAJOR << "." << VALHALLA_VERSION_MINOR
     << "." << VALHALLA_VERSION_PATCH << "\n";

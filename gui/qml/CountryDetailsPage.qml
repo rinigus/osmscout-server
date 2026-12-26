@@ -258,7 +258,7 @@ PagePL {
     }
 
     function canBeActive() {
-        if (countryId === "postal/global" || countryId === "mapnik/global")
+        if (countryId === "postal/global")
             return false;
         return true;
     }

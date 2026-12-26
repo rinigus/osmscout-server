@@ -249,56 +249,6 @@ QString FeaturePostalCountry::errorMissing() const {
 }
 
 ////////////////////////////////////////////////////////////
-/// mapnik support
-const static QStringList mapnik_global_files{
-  "land-polygons-split-3857/land_polygons.cpg",
-  "land-polygons-split-3857/land_polygons.index",
-  "land-polygons-split-3857/land_polygons.shp",
-  "land-polygons-split-3857/land_polygons.dbf",
-  "land-polygons-split-3857/land_polygons.prj",
-  "land-polygons-split-3857/land_polygons.shx",
-  "simplified-land-polygons-complete-3857/simplified_land_polygons.cpg",
-  "simplified-land-polygons-complete-3857/simplified_land_polygons.dbf",
-  "simplified-land-polygons-complete-3857/simplified_land_polygons.index",
-  "simplified-land-polygons-complete-3857/simplified_land_polygons.prj",
-  "simplified-land-polygons-complete-3857/simplified_land_polygons.shp",
-  "simplified-land-polygons-complete-3857/simplified_land_polygons.shx"
-};
-
-const static QStringList mapnik_country_files{ "mapnik.sqlite" };
-
-FeatureMapnikGlobal::FeatureMapnikGlobal(PathProvider *path)
-  : Feature(path, "mapnik/global", "mapnik_global",
-            QCoreApplication::translate("MapManagerFeature", "Mapnik World coastlines"),
-            mapnik_global_files, 1) {}
-
-QString FeatureMapnikGlobal::errorMissing() const {
-  return QCoreApplication::translate("MapManagerFeature", "Missing Mapnik World coastlines");
-}
-
-void FeatureMapnikGlobal::loadSettings() {
-  Feature::loadSettings();
-  AppSettings settings;
-  m_enabled = settings.valueBool(MAPMANAGER_SETTINGS "mapnik");
-}
-
-FeatureMapnikCountry::FeatureMapnikCountry(PathProvider *path)
-  : Feature(path, "territory", "mapnik_country",
-            QCoreApplication::translate("MapManagerFeature", "Mapnik country-specific support"),
-            mapnik_country_files, 3) {}
-
-QString FeatureMapnikCountry::errorMissing() const {
-  return QCoreApplication::translate("MapManagerFeature",
-                                     "Missing country-specific Mapnik dataset");
-}
-
-void FeatureMapnikCountry::loadSettings() {
-  Feature::loadSettings();
-  AppSettings settings;
-  m_enabled = settings.valueBool(MAPMANAGER_SETTINGS "mapnik");
-}
-
-////////////////////////////////////////////////////////////
 /// MapboxGL support
 const static QStringList mapboxgl_global_files{ "tiles-world.sqlite" };
 

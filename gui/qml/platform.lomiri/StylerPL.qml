@@ -61,7 +61,6 @@ QtObject {
     property string iconCountryRequested: "qrc:/icons/lomiri/country-download.svg"
     property string iconFolder: "image://theme/folder-symbolic"
     property string iconIncompatibleVersion: "image://theme/emblem-important-symbolic"
-    property string iconMapnikGlobal: "image://theme/network-workgroup-symbolic"
     property string iconPostalGlobal: "image://theme/preferences-desktop-locale-symbolic"
     property string iconRegion: "qrc:/icons/lomiri/country-available.svg"
 

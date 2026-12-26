@@ -6,20 +6,6 @@ There are several aspects that became evident while developing and
 using OSM Scout Server for providing offline solution on a mobile
 platform, such as Sailfish OS.
 
-### Request large tiles
-
-When requesting rendered map tiles, its advantageous to request larger
-tiles. Each tile is rendered with an overhead that is induced by
-labels located close to the borders. For example, current default
-settings in Mapnik backend, add 128 pixels on each side of the
-tile. This buffer is internally multiplied by the scale of Mapnik map,
-commonly set to 3. So, we have 384 pixels added on each side. If the
-common size of the tiles is requested (256x256), each tile triggers
-rendering of 1024x1024 out of which only 256x256 section is used. In
-other words, we use only 6.25% of the rendered data. By requesting
-tiles with the size 1024x1024, we bring up efficiency to 32.7%, a
-significant increase.
-
 ### Do not use timeouts
 
 When using the server on mobile, one has to remember that the server
@@ -92,29 +78,9 @@ queries, see accompanying [README](examples/README.md).
 
 ## Raster tiles
 
-The server component for providing raster tiles operates using OSM convention
-with small extensions. URL is
-
-`http://localhost:8553/v1/tile?style={style}&daylight={dlight}&shift={shift}&scale={scale}&z={z}&x={x}&y={y}`
-
-where
-
-`{style}` - style of the map, set to `default` if not specified
-
-`{dlight}` - either 0 for night or 1 for day
-
-`{shift}` - allows to change used {z} by increasing it to {z}+{shift}
-
-`{scale}` - size of a tile in pixels is {scale}*256
-
-`{z}`, `{x}`, and `{y}` are as in http://wiki.openstreetmap.org/wiki/Slippy_map_tilenames .
-
-Addition of `{scale}` and `{shift}` allows to experiment with
-different tile sizes to optimize for performance and human-map
-interaction. Note that `shift` is ignored in Mapnik backend. See Poor
-Maps settings for example.
-
-The Mapnik backend supports different styles.
+Raster tile rendering has been discontinued. `/v1/tile` returns HTTP
+500 with an unsupported-configuration error. Clients should use the vector
+tile API instead.
 
 
 ## Mapbox GL vector tiles

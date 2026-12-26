@@ -114,10 +114,6 @@ ListItemPL {
                 iconSource = styler.iconCountryAvailable
                 info = qsTr("Available") + "; "
             }
-            else if (manager.isCountryAvailable(c.id) && c.id==="mapnik/global") {
-                iconSource = styler.iconMapnikGlobal
-                info = qsTr("Available") + "; "
-            }
             else if (manager.isCountryAvailable(c.id)) {
                 iconSource = styler.iconCountryAvailable
                 info = qsTr("Available") + "; "

@@ -68,42 +68,6 @@ target_link_libraries(${APP_NAME} PRIVATE
   PkgConfig::ZLIB
   PkgConfig::SQLITE3)
 
-if(WITH_MAPNIK)
-  find_program(MAPNIK_CONFIG mapnik-config)
-  if(NOT MAPNIK_CONFIG)
-    message(FATAL_ERROR "WITH_MAPNIK requires mapnik-config")
-  endif()
-  find_package(ICU REQUIRED COMPONENTS uc)
-  execute_process(COMMAND ${MAPNIK_CONFIG} --includes
-    OUTPUT_VARIABLE MAPNIK_INCLUDE_FLAGS OUTPUT_STRIP_TRAILING_WHITESPACE)
-  execute_process(COMMAND ${MAPNIK_CONFIG} --libs
-    OUTPUT_VARIABLE MAPNIK_LINK_FLAGS OUTPUT_STRIP_TRAILING_WHITESPACE)
-  separate_arguments(MAPNIK_INCLUDE_FLAGS NATIVE_COMMAND "${MAPNIK_INCLUDE_FLAGS}")
-  separate_arguments(MAPNIK_LINK_FLAGS NATIVE_COMMAND "${MAPNIK_LINK_FLAGS}")
-  target_compile_definitions(${APP_NAME} PRIVATE USE_MAPNIK)
-  target_compile_options(${APP_NAME} PRIVATE ${MAPNIK_INCLUDE_FLAGS})
-  target_link_libraries(${APP_NAME} PRIVATE ${MAPNIK_LINK_FLAGS} ICU::uc)
-
-  if(FLAVOR STREQUAL "silica")
-    target_compile_definitions(${APP_NAME} PRIVATE
-      MAPNIK_FONTS_DIR=\"/usr/share/harbour-osmscout-server-module-fonts/fonts\"
-      MAPNIK_INPUT_PLUGINS_DIR=\"/usr/share/${APP_NAME}/lib/mapnik/input\")
-  else()
-    execute_process(COMMAND ${MAPNIK_CONFIG} --fonts
-      OUTPUT_VARIABLE MAPNIK_FONTS_DIR OUTPUT_STRIP_TRAILING_WHITESPACE)
-    execute_process(COMMAND ${MAPNIK_CONFIG} --input-plugins
-      OUTPUT_VARIABLE MAPNIK_INPUT_PLUGINS_DIR OUTPUT_STRIP_TRAILING_WHITESPACE)
-    target_compile_definitions(${APP_NAME} PRIVATE
-      MAPNIK_FONTS_DIR=\"${MAPNIK_FONTS_DIR}\"
-      MAPNIK_INPUT_PLUGINS_DIR=\"${MAPNIK_INPUT_PLUGINS_DIR}\")
-  endif()
-
-  if(FLAVOR STREQUAL "uuitk" OR FLAVOR STREQUAL "lomiri")
-    pkg_check_modules(PROJ REQUIRED IMPORTED_TARGET proj)
-    target_link_libraries(${APP_NAME} PRIVATE PkgConfig::PROJ)
-  endif()
-endif()
-
 if(WITH_VALHALLA)
   pkg_check_modules(VALHALLA REQUIRED IMPORTED_TARGET libvalhalla)
   target_compile_features(${APP_NAME} PRIVATE cxx_std_20)

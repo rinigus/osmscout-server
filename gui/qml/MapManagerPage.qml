@@ -226,23 +226,6 @@ PagePL {
             visible: !settings.profilesUsed
 
             ElementSwitch {
-                id: eManagerMapnik
-                activeState: page.backendSelectionPossible
-                key: settingsMapManagerPrefix + "mapnik"
-                autoApply: true
-                mainLabel: qsTr("Store datasets for Mapnik")
-                secondaryLabel: qsTr("When selected, datasets allowing rendering of maps with Mapnik will be stored on device after downloading them. " +
-                                     "These datasets consist of World coastlines (about 700 MB) and country-specific datasets used for rendering.")
-
-                onSwitchChanged: {
-                    // ensure that we have the same value for geocoder-nlp as postal
-                    // on mobile device
-                    settings.setValue( settingsMapManagerPrefix + "mapnik",
-                                      settings.valueInt(settingsMapManagerPrefix + "mapnik") )
-                }
-            }
-
-            ElementSwitch {
                 id: eManagerMapbox
                 activeState: page.backendSelectionPossible
                 key: settingsMapManagerPrefix + "mapboxgl"

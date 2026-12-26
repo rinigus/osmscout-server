@@ -35,9 +35,8 @@ DialogPL {
 
         ListItemLabel {
             font.pixelSize: styler.themeFontSizeMedium
-            text: qsTr("OSM Scout Server uses profiles to simplify the selection " +
-                       "of backends and the sets of downloaded databases.<br><br>" +
-                       "Please select active profile."
+            text: qsTr("Profiles simplify the selection of services and downloaded datasets.<br><br>" +
+                       "Please select a profile."
                        )
         }
 
@@ -53,31 +52,19 @@ DialogPL {
 
         ListItemLabel {
             font.pixelSize: styler.themeFontSizeMedium
-            text: qsTr("<i>Default</i> profile supports map applications using <i>Mapbox GL</i> plugin, uses " +
-                       "<i>Geocoder-NLP</i> to search for locations, " +
-                       "and <i>Valhalla</i> to calculate the routes. " +
-                       "This profile is a recommended one for new vector tile map clients.<br><br>" +
+            text: qsTr("The <i>Default</i> profile provides <i>Mapbox GL</i> vector tiles, " +
+                       "uses <i>Geocoder-NLP</i> to search for locations, " +
+                       "and uses <i>Valhalla</i> to calculate routes. " +
+                       "This profile is recommended for map clients.<br><br>" +
 
-                       "For users with map applications using traditional raster tiles, " +
-                       "the recommended profile for raster tiles maps includes <i>Mapnik</i> datasets and uses " +
-                       "the same search and routing plugins as the <i>Default</i> profile.<br><br>" +
-
-                       "For users wishing to use raster and vector tile map clients, " +
-                       "the recommended profile combining vector and raster tiles includes <i>Mapbox GL</i> datasets, supports " +
-                       "map rendering into raster tiles by <i>Mapnik</i>, and uses " +
-                       "the same search and routing plugins as the <i>Default</i> profile. Since this profile includes " +
-                       " data for multiple rendering backends, it has the largest storage requirements.<br><br>" +
-
-                       "When using <i>Custom</i> profile, Settings and Map Manager Storage are not set by profiles " +
-                       "and should be specified by user. " +
-                       "This profile allows to select rendering, search, and routing components individually. Note that " +
-                       "the user is responsible for adjusting the settings to make them consistent between requirements of " +
-                       "the used backends and storage." )
+                       "With the <i>Custom</i> profile, select the datasets for vector tiles, " +
+                       "search, and routing in Map Manager storage settings. " +
+                       "Disabling a dataset also disables the corresponding service." )
         }
 
         ListItemLabel {
             font.pixelSize: styler.themeFontSizeMedium
-            text: qsTr("Please note that some profiles maybe missing due to the packaging of OSM Scout Server.")
+            text: qsTr("Some profiles may be unavailable depending on how OSM Scout Server was packaged.")
         }
     }
 

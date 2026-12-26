@@ -75,7 +75,6 @@ void AppSettings::initDefaults() {
   CHECK(MAPMANAGER_SETTINGS "map_selected", "");
   CHECK(MAPMANAGER_SETTINGS "geocoder_nlp", 1);
   CHECK(MAPMANAGER_SETTINGS "postal_country", 1);
-  CHECK(MAPMANAGER_SETTINGS "mapnik", 1);
   CHECK(MAPMANAGER_SETTINGS "mapboxgl", 0);
   CHECK(MAPMANAGER_SETTINGS "valhalla", 1);
   CHECK(MAPMANAGER_SETTINGS "max_download_speed_in_kbps", -1);
@@ -98,18 +97,6 @@ void AppSettings::initDefaults() {
   CHECK(GEOMASTER_SETTINGS "languages", "");
   CHECK(GEOMASTER_SETTINGS "search_all_maps", 1);
   CHECK(GEOMASTER_SETTINGS "continue_search_if_hit_found", 1);
-
-  /////////////////////////////////////////
-  /// mapnik settings
-
-  CHECK(MAPNIKMASTER_SETTINGS "use_mapnik", 0);
-#ifdef IS_SAILFISH_OS
-  CHECK(MAPNIKMASTER_SETTINGS "scale", 3.0);
-#else
-  CHECK(MAPNIKMASTER_SETTINGS "scale", 1.0);
-#endif
-  CHECK(MAPNIKMASTER_SETTINGS "buffer_size_in_pixels", 64);
-  CHECK(MAPNIKMASTER_SETTINGS "styles_dir", DATA_PREFIX "styles/mapnik");
 
   /////////////////////////////////////////
   /// valhalla settings
@@ -153,11 +140,6 @@ void AppSettings::initDefaults() {
     }
   }
 
-  /// location of styles changed in version 3
-  if (m_last_run_version < 3) {
-    setValue(MAPNIKMASTER_SETTINGS "styles_dir", DATA_PREFIX "styles/mapnik");
-  }
-
   /// profiles changed from version 2 to version 4
   if (m_last_run_version < 4) {
     int old_profile = valueInt(GENERAL_SETTINGS "profile");
@@ -177,7 +159,6 @@ void AppSettings::initDefaults() {
     setValue(GENERAL_SETTINGS "profile", defaultProfile());
 
   setValue(GEOMASTER_SETTINGS "use_geocoder_nlp", 1);
-  setValue(MAPNIKMASTER_SETTINGS "use_mapnik", 1);
   setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 1);
 
   /// set profile if specified (after all version checks)
@@ -192,9 +173,9 @@ void AppSettings::setValue(const QString &key, const QVariant &value) {
 
   // http connection settings cannot be changed on fly
 
-  if (key.contains(GEOMASTER_SETTINGS) || key.contains(MAPNIKMASTER_SETTINGS) ||
-      key.contains(VALHALLA_MASTER_SETTINGS) || key.contains(MAPMANAGER_SETTINGS) ||
-      key.contains(REQUEST_MAPPER_SETTINGS) || key == GENERAL_SETTINGS "language") {
+  if (key.contains(GEOMASTER_SETTINGS) || key.contains(VALHALLA_MASTER_SETTINGS) ||
+      key.contains(MAPMANAGER_SETTINGS) || key.contains(REQUEST_MAPPER_SETTINGS) ||
+      key == GENERAL_SETTINGS "language") {
     // this delayed signal execution prevents fireing signals together
     // if there are many changes in settings
     if (!m_signal_osm_scout_changed_waiting) {
@@ -284,10 +265,6 @@ QStringList AppSettings::availableProfiles() const {
   const QList<int> &prof = m_available_profile_index;
   if (prof.contains(0))
     l << tr("Default");
-  if (prof.contains(1))
-    l << tr("Recommended for raster tiles maps");
-  if (prof.contains(2))
-    l << tr("Recommended for vector and raster tiles maps");
   if (prof.contains(5))
     l << tr("Custom");
   return l;
@@ -309,10 +286,6 @@ QList<int> AppSettings::availableProfilesIndex() const {
   QList<int> prof;
   if (hasBackendValhalla())
     prof.append(0);
-  if (hasBackendMapnik() && hasBackendValhalla())
-    prof.append(1);
-  if (hasBackendMapnik() && hasBackendValhalla())
-    prof.append(2);
   prof.append(5);
 
   return prof;
@@ -323,8 +296,6 @@ int AppSettings::defaultProfile() const {
   const QList<int> &prof = m_available_profile_index;
   if (prof.contains(0))
     return 0;
-  if (prof.contains(1))
-    return 1;
   return 5; // custom
 }
 
@@ -339,33 +310,9 @@ void AppSettings::setProfile() {
     setValue(MAPMANAGER_SETTINGS "geocoder_nlp", 1);
     setValue(MAPMANAGER_SETTINGS "postal_country", 1);
     setValue(MAPMANAGER_SETTINGS "mapboxgl", 1);
-    setValue(MAPMANAGER_SETTINGS "mapnik", 0);
     setValue(MAPMANAGER_SETTINGS "valhalla", 1);
 
     setValue(GEOMASTER_SETTINGS "use_geocoder_nlp", 1);
-    setValue(MAPNIKMASTER_SETTINGS "use_mapnik", 0);
-    setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 1);
-  } else if (index == 1 && prof.contains(1)) // Mapnik / GeocoderNLP / Valhalla
-  {
-    setValue(MAPMANAGER_SETTINGS "geocoder_nlp", 1);
-    setValue(MAPMANAGER_SETTINGS "postal_country", 1);
-    setValue(MAPMANAGER_SETTINGS "mapboxgl", 0);
-    setValue(MAPMANAGER_SETTINGS "mapnik", 1);
-    setValue(MAPMANAGER_SETTINGS "valhalla", 1);
-
-    setValue(GEOMASTER_SETTINGS "use_geocoder_nlp", 1);
-    setValue(MAPNIKMASTER_SETTINGS "use_mapnik", 1);
-    setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 1);
-  } else if (index == 2 && prof.contains(2)) // Mapbox GL + Mapnik / GeocoderNLP / Valhalla
-  {
-    setValue(MAPMANAGER_SETTINGS "geocoder_nlp", 1);
-    setValue(MAPMANAGER_SETTINGS "postal_country", 1);
-    setValue(MAPMANAGER_SETTINGS "mapboxgl", 1);
-    setValue(MAPMANAGER_SETTINGS "mapnik", 1);
-    setValue(MAPMANAGER_SETTINGS "valhalla", 1);
-
-    setValue(GEOMASTER_SETTINGS "use_geocoder_nlp", 1);
-    setValue(MAPNIKMASTER_SETTINGS "use_mapnik", 1);
     setValue(VALHALLA_MASTER_SETTINGS "use_valhalla", 1);
   }
   // all other profiles are either custom (index=5) or unknown

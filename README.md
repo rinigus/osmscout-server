@@ -16,7 +16,7 @@ offline operation is possible if the device has a server and map
 client programs installed and running.
 
 Among other services, the server can be used to provide:
-* vector or raster tiles for other applications;
+* vector tiles for other applications;
 * search for locations and free text search;
 * search for POIs next to a reference point or route;
 * calculating routes between given sequence of points;
@@ -24,7 +24,6 @@ Among other services, the server can be used to provide:
 User's guide is available at https://rinigus.github.io/osmscout-server .
 
 The server supports:
-* map rendering via Mapnik (https://github.com/mapnik/mapnik);
 * hosting of Mapbox GL vector tiles (https://github.com/mapbox/awesome-vector-tiles);
 * search via Geocoder-NLP (https://github.com/rinigus/geocoder-nlp) which is based on libpostal (https://github.com/openvenues/libpostal);
 * routing instructions via Valhalla (https://github.com/valhalla/valhalla).
@@ -58,7 +57,7 @@ Starting from version 0.7, the server uses maps distributed via online
 distribution network. It is expected that the users would download,
 update, and, when needed, remove maps via server's GUI/CLI. This
 distribution model allows users to specify which components are
-required (Mapnik, geocoder-nlp, for example) and download only
+required (geocoder-nlp, Valhalla, for example) and download only
 the required components.
 
 If tinkering is required, it is still possible to import the maps
@@ -130,6 +129,8 @@ For translations, please see https://github.com/rinigus/osmscout-server/blob/mas
 Support for the libosmscout backend has been discontinued. Earlier versions
 used it for map rendering, search, and routing.
 
+Support for Mapnik raster tile rendering has been discontinued.
+
 
 ## Development
 
@@ -177,7 +178,7 @@ Planetiler, vector tiles import: https://github.com/onthegomap/planetiler
 
 OpenMapTiles, vector tiles schema: https://github.com/openmaptiles/openmaptiles
 
-mapnik, rendering of raster tiles: https://github.com/mapnik/mapnik
+mapnik, used in earlier versions for raster tile rendering: https://github.com/mapnik/mapnik
 
 libosmscout, used in the earlier versions as a base library: http://libosmscout.sourceforge.net
 

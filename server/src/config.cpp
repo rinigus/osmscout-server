@@ -28,5 +28,4 @@ bool startedByDBus{ false };
 bool startedBySystemD{ false };
 
 std::atomic<bool> useGeocoderNLP;
-std::atomic<bool> useMapnik;
 std::atomic<bool> useValhalla;

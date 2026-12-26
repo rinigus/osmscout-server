@@ -8,8 +8,5 @@
     "valhalla": "valhalla-34",
 
     "postal_global": "postal-global-2",
-    "postal_country": "postal-country-2",
-
-    "mapnik_global": "mapnik-global-1",
-    "mapnik_country": "mapnik-country-28"
+    "postal_country": "postal-country-2"
 }

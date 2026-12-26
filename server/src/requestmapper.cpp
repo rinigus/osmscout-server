@@ -21,7 +21,6 @@
 
 #include "geomaster.h"
 #include "mapboxglmaster.h"
-#include "mapnikmaster.h"
 #include "valhallamaster.h"
 
 #include "appsettings.h"
@@ -86,26 +85,8 @@ void RequestMapper::onSettingsChanged() {
   // availibility
   m_available_geocodernlp = settings.valueBool(MAPMANAGER_SETTINGS "geocoder_nlp");
   m_available_mapboxgl = settings.valueBool(MAPMANAGER_SETTINGS "mapboxgl");
-  m_available_mapnik = settings.valueBool(MAPMANAGER_SETTINGS "mapnik");
   m_available_valhalla = settings.valueBool(MAPMANAGER_SETTINGS "valhalla");
 }
-
-//////////////////////////////////////////////////////////////////////
-/// Helper functions to get tile coordinates
-//////////////////////////////////////////////////////////////////////
-
-#ifdef USE_MAPNIK
-static double tilex2long(int x, int z) {
-  double zs = 1 << z;
-  return x / (zs) * 360.0 - 180;
-}
-
-static double tiley2lat(int y, int z) {
-  double zs = 1 << z;
-  double n = M_PI - 2.0 * M_PI * y / (zs);
-  return 180.0 / M_PI * atan(0.5 * (exp(n) - exp(-n)));
-}
-#endif
 
 //////////////////////////////////////////////////////////////////////
 /// Helper functions to get extract values from query
@@ -339,68 +320,8 @@ unsigned int RequestMapper::service(const char *url_c, MHD_Connection *connectio
   //////////////////////////////////////////////////////////////////////
   /// TILES
   if (path == "/v1/tile") {
-    if (!m_available_mapnik) {
-      errorText(response, connection_id, "Raster tiles are not supported with these settings");
-      InfoHub::logWarning(tr("Raster tiles are not available since Mapnik is "
-                             "disabled by selected profile or settings. %1")
-                              .arg(m_info_enable_backends));
-      return MHD_HTTP_INTERNAL_SERVER_ERROR;
-    }
-
-#ifndef USE_MAPNIK
     errorText(response, connection_id, "Raster tiles are not supported in this configuration");
     return MHD_HTTP_INTERNAL_SERVER_ERROR;
-#else
-    bool    ok = true;
-    QString style = q2value<QString>("style", "default", options, connection, ok);
-    bool    daylight = q2value<bool>("daylight", true, options, connection, ok);
-    int     shift = q2value<int>("shift", 0, options, connection, ok);
-    int     scale = q2value<int>("scale", 1, options, connection, ok);
-    int     x = q2value<int>("x", 0, options, connection, ok);
-    int     y = q2value<int>("y", 0, options, connection, ok);
-    int     z = q2value<int>("z", 0, options, connection, ok);
-
-    if (!ok) {
-      errorText(response, connection_id, "Error while reading tile query parameters");
-      return MHD_HTTP_BAD_REQUEST;
-    }
-
-    Task *task = nullptr;
-
-    // ensure that x and y comply with the limits
-    int zs = 1 << z;
-    if (x > 0)
-      x = x % zs;
-    else if (x < 0)
-      x = (x + (-x / zs + 1) * zs) % zs;
-    if (y > 0)
-      y = y % zs;
-    else if (y < 0)
-      y = (y + (-y / zs + 1) * zs) % zs;
-
-#ifdef USE_MAPNIK
-    {
-      task = new Task(connection_id,
-                      std::bind(&MapnikMaster::renderMap,
-                                MapnikMaster::instance(),
-                                style,
-                                daylight,
-                                256 * scale,
-                                256 * scale,
-                                tiley2lat(y, z),
-                                tilex2long(x, z),
-                                tiley2lat(y + 1, z),
-                                tilex2long(x + 1, z),
-                                std::placeholders::_1),
-                      "Error while rendering a tile");
-    }
-#endif
-
-    m_pool.start(task);
-
-    MHD_add_response_header(response, MHD_HTTP_HEADER_CONTENT_TYPE, "image/png");
-    return MHD_HTTP_OK;
-#endif
   }
 
   //////////////////////////////////////////////////////////////////////

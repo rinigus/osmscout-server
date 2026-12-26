@@ -37,7 +37,7 @@ PagePL {
     property string mainText: "<p>" +
                               qsTr("The server has to be used with the client program that is able to display maps, query for searches and " +
                                    "display selected routes. The server is a thin layer exposing functionality of " +
-                                   "<i>Mapnik</i>, <i>Valhalla</i>, <i>libpostal</i>, <i>Geocoder-NLP</i> and providing data for " +
+                                    "<i>Valhalla</i>, <i>libpostal</i>, <i>Geocoder-NLP</i> and providing data for " +
                                    "<i>Mapbox GL</i> through web service. " +
                                    "This server can be used as a drop-in replacement for " +
                                    "online services providing maps.") + "</p><br>" +
@@ -90,7 +90,6 @@ PagePL {
                               "External projects:<br>" +
                               "<a href='http://libosmscout.sourceforge.net/'>libosmscout</a><br>" +
                               "<a href='https://github.com/openvenues/libpostal'>libpostal</a><br>" +
-                              "<a href='http://mapnik.org'>Mapnik</a><br>" +
                               "<a href='https://github.com/valhalla/valhalla'>Valhalla</a><br>" +
                               "<a href='https://github.com/rinigus/geocoder-nlp'>Geocoder-NLP</a><br>" +
                               "<a href='https://www.gnu.org/software/libmicrohttpd'>GNU Libmicrohttpd</a><br>" +

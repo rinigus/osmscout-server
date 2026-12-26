@@ -6,8 +6,7 @@ Server.
 
 At the time of writing, all datasets used by OSM Scout Server are imported as
 described in this README, except for libpostal, which uses old training
-datasets, and Mapnik, which is no longer actively imported but whose old data
-is still distributed.
+datasets.
 
 ## Prerequisites
 

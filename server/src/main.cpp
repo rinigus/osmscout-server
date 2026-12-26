@@ -38,7 +38,6 @@
 
 #include "geomaster.h"
 #include "mapboxglmaster.h"
-#include "mapnikmaster.h"
 #include "valhallamaster.h"
 
 #include "dbustracker.h"
@@ -317,11 +316,6 @@ int main(int argc, char *argv[]) {
   CHECK_FOR_ERROR(MapboxGLMaster::instance() == nullptr, "Failed to allocate MapboxGLMaster", 3);
   MapboxGLMaster::instance()->setParent(app.data());
 
-#ifdef USE_MAPNIK
-  CHECK_FOR_ERROR(MapnikMaster::instance() == nullptr, "Failed to allocate MapnikMaster", 4);
-  MapnikMaster::instance()->setParent(app.data());
-#endif
-
 #ifdef USE_VALHALLA
   CHECK_FOR_ERROR(ValhallaMaster::instance() == nullptr, "Failed to allocate ValhallaMaster", 5);
   ValhallaMaster::instance()->setParent(app.data());
@@ -339,12 +333,6 @@ int main(int argc, char *argv[]) {
                    &AppSettings::osmScoutSettingsChanged,
                    MapboxGLMaster::instance(),
                    &MapboxGLMaster::onSettingsChanged);
-#ifdef USE_MAPNIK
-  QObject::connect(&settings,
-                   &AppSettings::osmScoutSettingsChanged,
-                   MapnikMaster::instance(),
-                   &MapnikMaster::onSettingsChanged);
-#endif
 #ifdef USE_VALHALLA
   QObject::connect(&settings,
                    &AppSettings::osmScoutSettingsChanged,
@@ -384,12 +372,6 @@ int main(int argc, char *argv[]) {
                    &MapManager::Manager::databaseMapboxGLChanged,
                    MapboxGLMaster::instance(),
                    &MapboxGLMaster::onMapboxGLChanged);
-#ifdef USE_MAPNIK
-  QObject::connect(MapManager::Manager::instance(),
-                   &MapManager::Manager::databaseMapnikChanged,
-                   MapnikMaster::instance(),
-                   &MapnikMaster::onMapnikChanged);
-#endif
 #ifdef USE_VALHALLA
   QObject::connect(MapManager::Manager::instance(),
                    &MapManager::Manager::databaseValhallaChanged,

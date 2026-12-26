@@ -13,7 +13,7 @@ Name:       osmscout-server
 
 %if %{with jollaharbour}
 %define __provides_exclude_from ^%{_datadir}/.*$
-%define __requires_exclude ^libboost_filesystem|libboost_regex|libboost_system|libboost_iostreams|libboost_chrono|libboost_thread|libboost_date_time|libpostal|libprotobuf|liblz4|libfreetype|libharfbuzz|libjpeg|libmapnik|libproj|libtiff.*$
+%define __requires_exclude ^libboost_filesystem|libboost_regex|libboost_system|libboost_iostreams|libboost_chrono|libboost_thread|libboost_date_time|libpostal|libprotobuf|liblz4|libfreetype|libharfbuzz|libjpeg|libtiff.*$
 %endif
 
 Summary:    Offline maps, routing, and search
@@ -61,13 +61,11 @@ BuildRequires:  pkgconfig(libsystemd)
 %if 0%{?sailfishos}
 Requires:   sailfishsilica-qt5 >= 0.10.9
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
-BuildRequires:  mapnik-devel
 #BuildRequires:  pkgconfig(libsystemd-daemon)
 BuildRequires:  pkgconfig(libsystemd)
 %else
 BuildRequires:  cmake(KF5Kirigami2)
 BuildRequires:  pkgconfig(Qt5QuickControls2)
-BuildRequires:  pkgconfig(mapnik)
 %endif
 
 
@@ -77,8 +75,8 @@ services providing map tiles, search, and routing. As a result, an
 offline operation is possible if the device has a server and map
 client programs installed and running.
 
-Among other services, the server can be used to provide: vector or
-raster tiles for other applications; search for locations and free
+Among other services, the server can be used to provide: vector
+tiles for other applications; search for locations and free
 text search; search for POIs next to a reference point or route;
 calculating routes between given sequence of points;
 
@@ -140,15 +138,10 @@ desktop-file-install --delete-original       \
 %if %{with jollaharbour}
 # ship all shared libraries not allowed in Harbour with the app
 mkdir -p %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libmapnik.so.* %{buildroot}%{_datadir}/%{name}/lib
-cp %{_libdir}/libproj.so.12 %{buildroot}%{_datadir}/%{name}/lib
 cp %{_libdir}/libtiff.so.5 %{buildroot}%{_datadir}/%{name}/lib
 cp %{_libdir}/libharfbuzz.so.0 %{buildroot}%{_datadir}/%{name}/lib
 cp %{_libdir}/libjpeg.so.62 %{buildroot}%{_datadir}/%{name}/lib
 cp %{_libdir}/libfreetype.so.6 %{buildroot}%{_datadir}/%{name}/lib
-#cp %{_libdir}/libicui18n.so.52 %{buildroot}%{_datadir}/%{name}/lib
-#cp %{_libdir}/libicudata.so.52 %{buildroot}%{_datadir}/%{name}/lib
-#cp %{_libdir}/libicuuc.so.52 %{buildroot}%{_datadir}/%{name}/lib
 
 cp %{_libdir}/libboost_filesystem-mt.so.* %{buildroot}%{_datadir}/%{name}/lib
 cp %{_libdir}/libboost_filesystem.so.* %{buildroot}%{_datadir}/%{name}/lib
@@ -167,18 +160,8 @@ cp %{_libdir}/libprotobuf.so*  %{buildroot}%{_datadir}/%{name}/lib
 
 cp %{_libdir}/liblz4.so.1* %{buildroot}%{_datadir}/%{name}/lib
 
-# mapnik fonts and input plugins
-# not needed anymore since input plugins are linked
-# into main mapnik library and fonts are distributed with
-# the styles
-#cp -r %{_libdir}/mapnik %{buildroot}%{_datadir}/%{name}/lib
-
-strip %{buildroot}%{_datadir}/%{name}/lib/libmapnik.so.*
-#strip %{buildroot}%{_datadir}/%{name}/lib/libicudata.so.52
-
 # strip executable bit from all libraries
 chmod -x %{buildroot}%{_datadir}/%{name}/lib/*.so*
-#chmod -x %{buildroot}%{_datadir}/%{name}/lib/mapnik/*/*
 %endif
 
 %endif # sailfishos

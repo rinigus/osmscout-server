@@ -16,8 +16,6 @@
 
 #define GEOMASTER_SETTINGS "geocoder-nlp/"
 
-#define MAPNIKMASTER_SETTINGS "mapnik/"
-
 #define VALHALLA_MASTER_SETTINGS "valhalla/"
 
 #define HTTP_SERVER_SETTINGS "http-listener/"

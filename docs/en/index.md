@@ -56,9 +56,8 @@ started by users.
 In other Linux systems, you may need to install separate packages to
 install corresponding modules.
 
-At the moment of writing, default configuration does not require any
-modules. For raster tiles, fonts would have to be provided for Mapnik
-rendering.
+At the moment of writing, the default configuration does not require any
+modules.
 
 ### Storage
 
@@ -102,10 +101,7 @@ of writing, its [Pure Maps](https://rinigus.github.io/pure-maps),
 [Kuri](https://openrepos.net/content/elboberido/kuri), and
 (Amazfish)[https://github.com/piggz/harbour-amazfish].
 
-Clients that request rendered tiles from the server, such as
-[modRana](https://openrepos.net/content/martink/modrana-0), would
-require selection of OSM Scout Server profile that includes _raster
-tiles_. Please adjust the profile if you want to use these clients.
+Clients that require server-rendered raster tiles are no longer supported.
 
 
 ### Settings

@@ -9,7 +9,6 @@ ignore_review_errors: true
 builder: cmake
 build_args:
 - -DFLAVOR=lomiri
-- -DWITH_MAPNIK=OFF
 - -DCMAKE_PREFIX_PATH=${LIBPOSTAL_LIB_INSTALL_DIR}/usr/local;${VALHALLA_LIB_INSTALL_DIR}/usr
 env_vars:
   PKG_CONFIG_PATH: ${LIBPOSTAL_LIB_INSTALL_DIR}/usr/local/lib/pkgconfig:${VALHALLA_LIB_INSTALL_DIR}/usr/lib/${ARCH_TRIPLET}/pkgconfig
