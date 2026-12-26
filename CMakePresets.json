@@ -22,6 +22,14 @@
       "cacheVariables": {
         "FLAVOR": "kirigami6"
       }
+    },
+    {
+      "name": "debug-qtcontrols-qt6",
+      "displayName": "Debug Qt Controls Qt 6",
+      "inherits": "debug-kirigami-qt5",
+      "cacheVariables": {
+        "FLAVOR": "qtcontrols6"
+      }
     }
   ]
 }
