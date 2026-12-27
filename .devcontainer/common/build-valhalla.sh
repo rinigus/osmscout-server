@@ -17,5 +17,7 @@ cmake -S . -B build -G "Unix Makefiles" \
   -DENABLE_WERROR=OFF \
   -DENABLE_SINGLE_FILES_WERROR=OFF
 cmake --build build --parallel "$(nproc)"
-cmake --install build
+cd build
+cmake --install .
+cd /
 rm -rf /tmp/valhalla
