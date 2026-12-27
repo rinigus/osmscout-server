@@ -23,6 +23,7 @@
 #include "appsettings.h"
 #include "config.h"
 #include "infohub.h"
+#include "valhallaconfigtemplate.h"
 
 #include <QDir>
 #include <QFile>
@@ -139,8 +140,9 @@ void ValhallaMaster::onSettingsChanged() {
 
   if (useValhalla) {
     if (!m_dirname.isEmpty() && (changed || !m_actor)) {
-      generateConfig();
-      if (!m_idle_mode)
+      if (!generateConfig())
+        stop();
+      else if (!m_idle_mode)
         start();
     }
   } else
@@ -154,46 +156,32 @@ void ValhallaMaster::onValhallaChanged(QString valhalla_directory, QStringList c
     m_countries = countries;
 
     if (useValhalla) {
-      generateConfig();
-      if (!m_idle_mode)
+      if (!generateConfig())
+        stop();
+      else if (!m_idle_mode)
         start();
     }
   }
 }
 
-void ValhallaMaster::generateConfig() {
-  QString fname = VALHALLA_CONFIG_TEMPLATE "-";
-#if VALHALLA_VERSION_CURRENT >= VALHALLA_VERSION(3, 8, 0)
-  fname += QStringLiteral("3.8.3");
-#elif VALHALLA_VERSION_CURRENT >= VALHALLA_VERSION(3, 6, 0)
-  fname += QStringLiteral("3.6.3");
-#elif VALHALLA_VERSION_CURRENT >= VALHALLA_VERSION(3, 4, 0)
-  fname += QStringLiteral("3.4.0");
-#elif VALHALLA_VERSION_CURRENT >= VALHALLA_VERSION(3, 2, 1)
-  fname += QStringLiteral("3.2.1");
-#elif VALHALLA_VERSION_CURRENT >= VALHALLA_VERSION(3, 1, 4)
-  fname += QStringLiteral("3.1.4");
-#elif VALHALLA_VERSION_CURRENT >= VALHALLA_VERSION(3, 1, 1)
-  fname += QStringLiteral("3.1.1");
-#elif VALHALLA_VERSION_CURRENT >= VALHALLA_VERSION(3, 1, 0)
-  fname += QStringLiteral("3.1");
-#else
-  fname += QStringLiteral("3.0");
-#endif
-
-  QFile fin(fname);
-  if (!fin.open(QIODevice::ReadOnly | QIODevice::Text)) {
-    InfoHub::logWarning(
-        tr("Error opening Valhalla's configuration template %1").arg(VALHALLA_CONFIG_TEMPLATE));
-    return;
+bool ValhallaMaster::generateConfig() {
+  m_config_json.clear();
+  const QVersionNumber version(
+      VALHALLA_VERSION_MAJOR, VALHALLA_VERSION_MINOR, VALHALLA_VERSION_PATCH);
+  const QString fname = ValhallaConfigTemplate::select(VALHALLA_CONFIG_TEMPLATE, version);
+  if (fname.isEmpty()) {
+    InfoHub::logWarning(tr("No Valhalla configuration template found for version %1 in %2")
+                            .arg(version.toString(), VALHALLA_CONFIG_TEMPLATE));
+    return false;
   }
 
-  QTextStream tin(&fin);
-  QString     conf = tin.readAll();
-  if (tin.status() != QTextStream::Ok) {
-    InfoHub::logWarning(tr("Error reading Valhalla's configuration template"));
-    return;
+  QString conf;
+  if (!ValhallaConfigTemplate::read(fname, conf)) {
+    InfoHub::logWarning(tr("Error reading Valhalla's configuration template %1").arg(fname));
+    return false;
   }
+
+  InfoHub::logInfo(tr("Loaded Valhalla configuration template %1").arg(fname));
 
   QString cache = QString::number(m_cache * 1024L * 1024L);
   conf.replace(const_tag_cache, cache);
@@ -205,6 +193,7 @@ void ValhallaMaster::generateConfig() {
                QString::number(m_limit_max_distance_pedestrian * 1e3));
 
   m_config_json = conf.toStdString();
+  return true;
 }
 
 /// interaction with valhalla route service process
@@ -214,6 +203,8 @@ void ValhallaMaster::start() {
 
   m_idle_mode = false;
   m_actor.reset();
+  if (m_config_json.empty())
+    return;
 
   std::stringstream ss;
   ss << m_config_json;
