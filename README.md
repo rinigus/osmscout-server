@@ -23,10 +23,7 @@ Among other services, the server can be used to provide:
 
 User's guide is available at https://rinigus.github.io/osmscout-server .
 
-The server supports:
-* hosting of Mapbox GL vector tiles (https://github.com/mapbox/awesome-vector-tiles);
-* search via Geocoder-NLP (https://github.com/rinigus/geocoder-nlp) which is based on libpostal (https://github.com/openvenues/libpostal);
-* routing instructions via Valhalla (https://github.com/valhalla/valhalla).
+## Getting started
 
 To use the server, you have to start it and configure the client to
 access it. An example configurations for JavaScript-based clients are
@@ -65,6 +62,8 @@ manually. However, in this case, the user is expected to incorporate
 the manually imported maps into configuration JSON file describing
 that map and use specific developer options.
 
+See [Map imports](scripts/import/README.md) for map import instructions.
+
 
 ### Maps distribution and data
 
@@ -102,6 +101,21 @@ of CPUs. Depending on the used backend, one operation can block other
 operations due to the blocking of the corresponding
 database. Exceeding the number of supported connections would lead to
 dropping the connections exceeding the limit.
+
+
+## Backends
+
+The server hosts [Mapbox GL vector tiles](https://github.com/mapbox/awesome-vector-tiles),
+uses [Geocoder-NLP](https://github.com/rinigus/geocoder-nlp) and
+[libpostal](https://github.com/openvenues/libpostal) for search, and
+[Valhalla](https://github.com/valhalla/valhalla) for routing.
+
+### Valhalla
+
+- The source code is compatible with Valhalla **3.4.0 and 3.5.0**.
+- Routing with current map data has been tested with Valhalla **3.4.0 and 3.5.0**.
+
+See [Valhalla maintenance](scripts/valhalla/README.md) for maintenance instructions.
 
 
 ## API and Adding support for OSM Scout Server to map clients
