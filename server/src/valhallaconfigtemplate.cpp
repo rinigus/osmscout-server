@@ -41,7 +41,7 @@ QString select(const QString &basePath, const QVersionNumber &version) {
       selected = dir.filePath(name);
     }
   }
-  
+
   return selected;
 }
 
