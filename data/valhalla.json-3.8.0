@@ -33,7 +33,6 @@
     "global_synchronized_cache": false,
     "max_concurrent_reader_users": 1,
     "reclassify_links": true,
-    "pedestrian_areas": false,
     "data_processing": {
       "infer_internal_intersections": true,
       "infer_turn_channels": true,
@@ -90,13 +89,13 @@
       "mvt_max_age": "1800"
     },
     "service": {
-      "proxy": "ipc:///tmp/osmscout_server_valhalla_loki"
+      "proxy": "ipc:///tmp/loki"
     }
   },
   "thor": {
     "source_to_target_algorithm": "select_optimal",
     "service": {
-      "proxy": "ipc:///tmp/osmscout_server_valhalla_thor"
+      "proxy": "ipc:///tmp/thor"
     },
     "max_reserved_labels_count_astar": 2000000,
     "max_reserved_labels_count_bidir_astar": 1000000,
@@ -154,7 +153,7 @@
   },
   "odin": {
     "service": {
-      "proxy": "ipc:///tmp/osmscout_server_valhalla_odin"
+      "proxy": "ipc:///tmp/odin"
     },
     "markup_formatter": {
       "markup_enabled": false,
@@ -204,7 +203,7 @@
       "turn_penalty_factor": 70
     },
     "service": {
-      "proxy": "ipc:///tmp/osmscout_server_valhalla_meili"
+      "proxy": "ipc:///tmp/meili"
     },
     "grid": {
       "size": 500,
@@ -213,9 +212,9 @@
   },
   "httpd": {
     "service": {
-      "listen": "tcp://127.0.0.1:TCPIP_ROUTE_PORT",
-      "loopback": "ipc:///tmp/osmscout_server_valhalla_loopback",
-      "interrupt": "ipc:///tmp/osmscout_server_valhalla_interrupt",
+      "listen": "tcp://*:8002",
+      "loopback": "ipc:///tmp/loopback",
+      "interrupt": "ipc:///tmp/interrupt",
       "drain_seconds": 28,
       "shutdown_seconds": 1,
       "timeout_seconds": -1
@@ -226,25 +225,25 @@
       "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 20,
       "max_matrix_distance": 400000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "bus": {
       "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 50,
       "max_matrix_distance": 400000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "taxi": {
       "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 20,
       "max_matrix_distance": 400000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "pedestrian": {
       "max_distance": LIMIT_MAX_DISTANCE_PEDESTRIAN,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500,
+      "max_matrix_location_pairs": 50,
       "min_multimodal_walking_distance": 1,
       "max_multimodal_walking_distance": 10000
     },
@@ -252,19 +251,19 @@
       "max_distance": LIMIT_MAX_DISTANCE_BICYCLE,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "motorcycle": {
       "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "bicycle": {
       "max_distance": LIMIT_MAX_DISTANCE_BICYCLE,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "multimodal": {
       "max_distance": 500000.0,
@@ -276,16 +275,16 @@
       "allow_verbose": false
     },
     "transit": {
-      "max_distance": 500000.0,
+      "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "truck": {
-      "max_distance": 5000000.0,
+      "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 20,
       "max_matrix_distance": 400000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "skadi": {
       "max_shape": 750000,
@@ -310,10 +309,10 @@
       "max_distance": LIMIT_MAX_DISTANCE_BICYCLE,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "auto_pedestrian": {
-      "max_distance": LIMIT_MAX_DISTANCE_AUTO,
+      "max_distance": 5000000.0,
       "max_matrix_distance": 400000.0,
       "max_matrix_location_pairs": 2500
     },

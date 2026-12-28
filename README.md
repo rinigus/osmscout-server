@@ -112,8 +112,8 @@ uses [Geocoder-NLP](https://github.com/rinigus/geocoder-nlp) and
 
 ### Valhalla
 
-- The source code is compatible with Valhalla **3.4.0 and 3.5.0**.
-- Routing with current map data has been tested with Valhalla **3.4.0 and 3.5.0**.
+- The source code is compatible with Valhalla **3.4.0 through 3.9.3**.
+- Routing with current map data has been tested with Valhalla **3.4.0 through 3.9.3**.
 
 See [Valhalla maintenance](scripts/valhalla/README.md) for maintenance instructions.
 
