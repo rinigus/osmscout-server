@@ -5,10 +5,11 @@
   "httpd": {
     "service": {
       "drain_seconds": 28,
-      "interrupt": "ipc:///tmp/osmscout_server_valhalla_interrupt",
-      "listen": "tcp://127.0.0.1:TCPIP_ROUTE_PORT",
-      "loopback": "ipc:///tmp/osmscout_server_valhalla_loopback",
-      "shutdown_seconds": 1
+      "interrupt": "ipc:///tmp/interrupt",
+      "listen": "tcp://*:8002",
+      "loopback": "ipc:///tmp/loopback",
+      "shutdown_seconds": 1,
+      "timeout_seconds": -1
     }
   },
   "loki": {
@@ -29,11 +30,11 @@
     "logging": {
       "color": false,
       "file_name": "path_to_some_file.log",
-      "long_request": 3000.0,
+      "long_request": 3000,
       "type": "osmscout"
     },
     "service": {
-      "proxy": "ipc:///tmp/osmscout_server_valhalla_loki"
+      "proxy": "ipc:///tmp/loki"
     },
     "service_defaults": {
       "heading_tolerance": 60,
@@ -97,12 +98,12 @@
       "turn_penalty_factor": 100
     },
     "service": {
-      "proxy": "ipc:///tmp/osmscout_server_valhalla_meili"
+      "proxy": "ipc:///tmp/meili"
     },
     "verbose": false
   },
   "mjolnir": {
-    "admin": "tiles/admin.sqlite",
+    "admin": "/data/valhalla/admin.sqlite",
     "data_processing": {
       "allow_alt_name": false,
       "apply_country_overrides": true,
@@ -119,9 +120,11 @@
     "id_table_size": 1300000000,
     "import_bike_share_stations": false,
     "include_bicycle": true,
+    "include_construction": false,
     "include_driveways": true,
     "include_driving": true,
     "include_pedestrian": true,
+    "include_platforms": false,
     "logging": {
       "color": false,
       "file_name": "path_to_some_file.log",
@@ -134,10 +137,11 @@
     "shortcuts": true,
     "tile_dir": "VALHALLA_TILE_DIRECTORY",
     "tile_extract": "/data/valhalla/tiles.tar",
-    "timezone": "tiles/tz_world.sqlite",
+    "timezone": "/data/valhalla/tz_world.sqlite",
     "traffic_extract": "/data/valhalla/traffic.tar",
-    "transit_dir": "transit",
-    "transit_feeds_dir": "transit_feeds",
+    "transit_dir": "/data/valhalla/transit",
+    "transit_feeds_dir": "/data/valhalla/transit_feeds",
+    "transit_pbf_limit": 20000,
     "use_lru_mem_cache": false,
     "use_simple_mem_cache": false
   },
@@ -152,7 +156,7 @@
       "phoneme_format": "<TEXTUAL_STRING> (<span class=<QUOTES>phoneme<QUOTES>>/<VERBAL_STRING>/</span>)"
     },
     "service": {
-      "proxy": "ipc:///tmp/osmscout_server_valhalla_odin"
+      "proxy": "ipc:///tmp/odin"
     }
   },
   "service_limits": {
@@ -160,25 +164,25 @@
       "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 20,
       "max_matrix_distance": 400000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "bicycle": {
       "max_distance": LIMIT_MAX_DISTANCE_BICYCLE,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "bikeshare": {
       "max_distance": LIMIT_MAX_DISTANCE_BICYCLE,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "bus": {
       "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 50,
       "max_matrix_distance": 400000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "centroid": {
       "max_distance": 200000.0,
@@ -198,29 +202,30 @@
     "max_radius": 200,
     "max_reachability": 100,
     "max_timedep_distance": LIMIT_MAX_DISTANCE_AUTO,
+    "max_timedep_distance_matrix": 0,
     "motor_scooter": {
       "max_distance": LIMIT_MAX_DISTANCE_BICYCLE,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "motorcycle": {
       "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "multimodal": {
       "max_distance": 500000.0,
       "max_locations": 50,
-      "max_matrix_distance": 0,
+      "max_matrix_distance": 0.0,
       "max_matrix_location_pairs": 0
     },
     "pedestrian": {
       "max_distance": LIMIT_MAX_DISTANCE_PEDESTRIAN,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500,
+      "max_matrix_location_pairs": 50,
       "max_transit_walking_distance": 10000,
       "min_transit_walking_distance": 1
     },
@@ -235,7 +240,7 @@
       "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 20,
       "max_matrix_distance": 400000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "trace": {
       "max_alternates": 3,
@@ -246,16 +251,16 @@
       "max_shape": 16000
     },
     "transit": {
-      "max_distance": 500000.0,
+      "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 50,
       "max_matrix_distance": 200000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     },
     "truck": {
-      "max_distance": 5000000.0,
+      "max_distance": LIMIT_MAX_DISTANCE_AUTO,
       "max_locations": 20,
       "max_matrix_distance": 400000.0,
-      "max_matrix_location_pairs": 2500
+      "max_matrix_location_pairs": 50
     }
   },
   "statsd": {
@@ -263,11 +268,12 @@
     "prefix": "valhalla"
   },
   "thor": {
+    "clear_reserved_memory": false,
     "extended_search": false,
     "logging": {
       "color": false,
       "file_name": "path_to_some_file.log",
-      "long_request": 3000.0,
+      "long_request": 3000,
       "type": "osmscout"
     },
     "max_reserved_labels_count_astar": 2000000,
@@ -275,7 +281,7 @@
     "max_reserved_labels_count_bidir_dijkstras": 2000000,
     "max_reserved_labels_count_dijkstras": 4000000,
     "service": {
-      "proxy": "ipc:///tmp/osmscout_server_valhalla_thor"
+      "proxy": "ipc:///tmp/thor"
     },
     "source_to_target_algorithm": "select_optimal"
   }

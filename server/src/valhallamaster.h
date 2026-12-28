@@ -76,7 +76,7 @@ public slots:
   void onValhallaChanged(QString valhalla_directory, QStringList countries);
 
 protected:
-  void generateConfig();
+  bool generateConfig();
   void stop();
 
 protected:
@@ -99,7 +99,6 @@ protected:
 
   const QString const_tag_cache{ "MAXIMAL_CACHE_SIZE" };
   const QString const_tag_dirname{ "VALHALLA_TILE_DIRECTORY" };
-  const QString const_tag_route_port{ "TCPIP_ROUTE_PORT" };
   const QString const_tag_limit_max_distance_auto{ "LIMIT_MAX_DISTANCE_AUTO" };
   const QString const_tag_limit_max_distance_bicycle{ "LIMIT_MAX_DISTANCE_BICYCLE" };
   const QString const_tag_limit_max_distance_pedestrian{ "LIMIT_MAX_DISTANCE_PEDESTRIAN" };

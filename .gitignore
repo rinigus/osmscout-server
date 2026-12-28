@@ -27,3 +27,4 @@ __pycache__/
 # import
 /scripts/import/data
 /scripts/import/.env
+/scripts/valhalla/logs/

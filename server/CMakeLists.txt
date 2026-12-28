@@ -70,11 +70,43 @@ target_link_libraries(${APP_NAME} PRIVATE
 
 if(WITH_VALHALLA)
   pkg_check_modules(VALHALLA REQUIRED IMPORTED_TARGET libvalhalla)
+  if(NOT VALHALLA_VERSION MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+$")
+    message(FATAL_ERROR
+      "Cannot select a Valhalla configuration: libvalhalla.pc reports version '${VALHALLA_VERSION}', expected MAJOR.MINOR.PATCH")
+  endif()
+
+  # Match the most recent template whose minimum version does not exceed the
+  # target library version.
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${PROJECT_SOURCE_DIR}/data")
+  file(GLOB valhalla_templates "${PROJECT_SOURCE_DIR}/data/valhalla.json-*")
+  set(valhalla_template "")
+  set(valhalla_template_version "")
+  foreach(template ${valhalla_templates})
+    get_filename_component(template_name "${template}" NAME)
+    if(template_name MATCHES "^valhalla\\.json-((0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*))$")
+      set(candidate_version "${CMAKE_MATCH_1}")
+      if(candidate_version VERSION_LESS_EQUAL VALHALLA_VERSION AND
+          (NOT valhalla_template OR candidate_version VERSION_GREATER valhalla_template_version))
+        set(valhalla_template "${template}")
+        set(valhalla_template_version "${candidate_version}")
+      endif()
+    endif()
+  endforeach()
+  if(NOT valhalla_template)
+    message(FATAL_ERROR
+      "No Valhalla configuration template found for libvalhalla ${VALHALLA_VERSION}")
+  endif()
+  message(STATUS "  Valhalla ${VALHALLA_VERSION} configuration: ${valhalla_template}")
+
   target_compile_features(${APP_NAME} PRIVATE cxx_std_20)
   target_compile_definitions(${APP_NAME} PRIVATE
     USE_VALHALLA
     VALHALLA_CONFIG_TEMPLATE=\"${SCOUT_RUNTIME_DATADIR}/data/valhalla.json\")
   target_link_libraries(${APP_NAME} PRIVATE PkgConfig::VALHALLA)
+  install(FILES "${valhalla_template}"
+    DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/${APP_NAME}/data
+    RENAME valhalla.json)
 endif()
 
 if(WITH_CURL)
@@ -94,7 +126,6 @@ install(DIRECTORY ${PROJECT_SOURCE_DIR}/styles
   DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/${APP_NAME})
 install(FILES
   ${PROJECT_SOURCE_DIR}/data/geocoder-npl-tag-aliases.json
-  ${VALHALLA_TEMPLATES}
   DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/${APP_NAME}/data)
 
 if(WITH_DBUS_ACTIVATION)

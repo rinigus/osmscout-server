@@ -1,0 +1,16 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+USER root
+ARG VALHALLA_VERSION
+RUN find /usr/local -depth \
+      \( -name valhalla -o -name 'valhalla_*' -o -name 'valhalla-*' -o -name 'valhalla.*' \
+         -o -name 'libvalhalla*' \) -exec rm -rf {} + \
+    && ldconfig \
+    && apt-get update && apt-get install -y --no-install-recommends \
+      libgdal-dev libhowardhinnant-date-dev protobuf-compiler \
+    && rm -rf /var/lib/apt/lists/*
+COPY .devcontainer/common/build-valhalla.sh /tmp/build-valhalla.sh
+RUN CXXFLAGS="-include algorithm -include stdexcept -include cstdint" \
+      sh /tmp/build-valhalla.sh "${VALHALLA_VERSION}" \
+    && rm /tmp/build-valhalla.sh \
+    && ldconfig
