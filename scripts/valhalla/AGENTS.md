@@ -103,9 +103,11 @@ upstream defaults:
 
 - Name it `data/valhalla.json-MAJOR.MINOR.PATCH`, using the **earliest
   release needing it**. Selection uses the greatest numeric lower bound not
-  exceeding the compiled version. Do not add a file merely because upstream
-  defaults changed; don't merge/remove files without testing the entire
-  affected range.
+  exceeding the target `libvalhalla` pkg-config version. CMake selects the
+  template at configure time and installs it as `data/valhalla.json`;
+  `build-release.sh` checks the installed file. Do not add a file merely
+  because upstream defaults changed; don't merge/remove files without testing
+  the entire affected range.
 - Replace `mjolnir.max_cache_size` with the unquoted numeric placeholder
   `MAXIMAL_CACHE_SIZE` and `mjolnir.tile_dir` with the quoted string
   `"VALHALLA_TILE_DIRECTORY"`. `generateConfig()` substitutes cache MiB

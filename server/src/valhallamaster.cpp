@@ -23,7 +23,6 @@
 #include "appsettings.h"
 #include "config.h"
 #include "infohub.h"
-#include "valhallaconfigtemplate.h"
 
 #include <QDir>
 #include <QFile>
@@ -166,17 +165,17 @@ void ValhallaMaster::onValhallaChanged(QString valhalla_directory, QStringList c
 
 bool ValhallaMaster::generateConfig() {
   m_config_json.clear();
-  const QVersionNumber version(
-      VALHALLA_VERSION_MAJOR, VALHALLA_VERSION_MINOR, VALHALLA_VERSION_PATCH);
-  const QString fname = ValhallaConfigTemplate::select(VALHALLA_CONFIG_TEMPLATE, version);
-  if (fname.isEmpty()) {
-    InfoHub::logWarning(tr("No Valhalla configuration template found for version %1 in %2")
-                            .arg(version.toString(), VALHALLA_CONFIG_TEMPLATE));
+
+  const QString fname = QStringLiteral(VALHALLA_CONFIG_TEMPLATE);
+  QFile         file(fname);
+  if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+    InfoHub::logWarning(tr("Error reading Valhalla's configuration template %1").arg(fname));
     return false;
   }
 
-  QString conf;
-  if (!ValhallaConfigTemplate::read(fname, conf)) {
+  QTextStream stream(&file);
+  QString     conf = stream.readAll();
+  if (stream.status() != QTextStream::Ok || file.error() != QFileDevice::NoError) {
     InfoHub::logWarning(tr("Error reading Valhalla's configuration template %1").arg(fname));
     return false;
   }

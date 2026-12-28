@@ -42,6 +42,22 @@ if ! "$ENGINE" run --name "$CONTAINER" --userns=keep-id \
         -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
       cmake --build /tmp/osmscout-build --parallel "$BUILD_JOBS"
       cmake --install /tmp/osmscout-build
+      expected_template=$(python3 -c "
+import pathlib, re, sys
+version = tuple(map(int, sys.argv[1].split(\".\")))
+templates = []
+for path in pathlib.Path(\"/source/data\").glob(\"valhalla.json-*\"):
+    match = re.fullmatch(r\"valhalla[.]json-(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)\", path.name)
+    if match:
+        candidate = tuple(map(int, match.groups()))
+        if candidate <= version:
+            templates.append((candidate, path))
+if not templates:
+    sys.exit(\"No template for \" + sys.argv[1])
+print(max(templates)[1])
+" "$REQUESTED_VERSION")
+      echo "Expected Valhalla template: $expected_template"
+      cmp "$expected_template" /usr/local/share/osmscout-server/data/valhalla.json
       ldd /usr/local/bin/osmscout-server | tee /tmp/osmscout-ldd
       grep -E "libvalhalla\\.so.*=> /usr/local/" /tmp/osmscout-ldd
       rm -rf /tmp/osmscout-build
