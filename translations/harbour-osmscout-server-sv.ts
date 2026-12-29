@@ -19,8 +19,8 @@
     </message>
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="38"/>
-        <source>The server has to be used with the client program that is able to display maps, query for searches and display selected routes. The server is a thin layer exposing functionality of &lt;i&gt;libosmscout&lt;/i&gt;, &lt;i&gt;Mapnik&lt;/i&gt;, &lt;i&gt;Valhalla&lt;/i&gt;, &lt;i&gt;libpostal&lt;/i&gt;, &lt;i&gt;Geocoder-NLP&lt;/i&gt; and providing data for &lt;i&gt;Mapbox GL&lt;/i&gt; through web service. This server can be used as a drop-in replacement for online services providing maps.</source>
-        <translation>Servern måste användas med ett klientprogram som kan visa kartor, utföra sökningar och visa beräknade rutter. Servern är ett tunt lager som exponerar funktionaliteten i &lt;i&gt;libosmscout&lt;/i&gt;, &lt;i&gt;Mapnik&lt;/i&gt;, &lt;i&gt;Valhalla&lt;/i&gt;, &lt;i&gt;libpostal&lt;/i&gt; och &lt;i&gt;Geocoder-NLP&lt;/i&gt; och tillhandahåller data för &lt;i&gt;Mapbox GL&lt;/i&gt; genom webbtjänst. Denna server kan användas som ersättning för de online-tjänster som tillhandahåller kartor.</translation>
+        <source>The server has to be used with the client program that is able to display maps, query for searches and display selected routes. The server is a thin layer exposing functionality of &lt;i&gt;Valhalla&lt;/i&gt;, &lt;i&gt;libpostal&lt;/i&gt;, &lt;i&gt;Geocoder-NLP&lt;/i&gt; and providing data for &lt;i&gt;Mapbox GL&lt;/i&gt; through web service. This server can be used as a drop-in replacement for online services providing maps.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="44"/>
@@ -88,17 +88,22 @@
         <translation>Erkännanden</translation>
     </message>
     <message>
-        <location filename="../gui/qml/AboutPage.qml" line="135"/>
+        <location filename="../gui/qml/AboutPage.qml" line="89"/>
+        <source>This project originally started as a server for libosmscout.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../gui/qml/AboutPage.qml" line="136"/>
         <source>Version</source>
         <translation>Version</translation>
     </message>
     <message>
-        <location filename="../gui/qml/AboutPage.qml" line="141"/>
+        <location filename="../gui/qml/AboutPage.qml" line="142"/>
         <source>is a server that provides offline map services</source>
         <translation>är en server som tillhandahåller karttjänster offline.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/AboutPage.qml" line="145"/>
+        <location filename="../gui/qml/AboutPage.qml" line="146"/>
         <source>User&apos;s guide is available &lt;a href=&apos;https://rinigus.github.io/osmscout-server&apos;&gt;online&lt;/a&gt;</source>
         <translation>Användarmanual finns tillgänglig &lt;a href=&apos;https://rinigus.github.io/osmscout-server&apos;&gt;online&lt;/a&gt;</translation>
     </message>
@@ -106,52 +111,32 @@
 <context>
     <name>AppSettings</name>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="348"/>
+        <location filename="../server/src/appsettings.cpp" line="235"/>
         <source>mph</source>
         <translation>mph</translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="348"/>
+        <location filename="../server/src/appsettings.cpp" line="235"/>
         <source>mi.</source>
         <translation>mi.</translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="350"/>
+        <location filename="../server/src/appsettings.cpp" line="237"/>
         <source>km/h</source>
         <translation>km/h</translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="350"/>
+        <location filename="../server/src/appsettings.cpp" line="237"/>
         <source>km</source>
         <translation>km</translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="385"/>
+        <location filename="../server/src/appsettings.cpp" line="267"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="386"/>
-        <source>Recommended for raster tiles maps</source>
-        <translation>Rekommenderas för rasterkartor</translation>
-    </message>
-    <message>
-        <location filename="../server/src/appsettings.cpp" line="387"/>
-        <source>Recommended for vector and raster tiles maps</source>
-        <translation>Rekommenderas för vektor- och rasterbaserade kartrutor</translation>
-    </message>
-    <message>
-        <location filename="../server/src/appsettings.cpp" line="388"/>
-        <source>&lt;i&gt;libosmscout&lt;/i&gt; with &lt;i&gt;Geocoder-NLP&lt;/i&gt;</source>
-        <translation>&lt;i&gt;libosmscout&lt;/i&gt; med &lt;i&gt;Geocoder-NLP&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <location filename="../server/src/appsettings.cpp" line="389"/>
-        <source>&lt;i&gt;libosmscout&lt;/i&gt;</source>
-        <translation>&lt;i&gt;libosmscout&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <location filename="../server/src/appsettings.cpp" line="390"/>
+        <location filename="../server/src/appsettings.cpp" line="269"/>
         <source>Custom</source>
         <translation>Anpassad</translation>
     </message>
@@ -254,112 +239,10 @@
     </message>
 </context>
 <context>
-    <name>DBMaster</name>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="39"/>
-        <source>Cannot create database object</source>
-        <translation>Kan inte skapa databasobjekt</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="111"/>
-        <source>Opened OSM Scout database: %1</source>
-        <translation>Öppnad OSM Scout-databas: %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="113"/>
-        <source>Cannot open OSM Scout database: %1</source>
-        <translation>Kan inte öppna OSM Scout-databas: %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="138"/>
-        <source>Cannot allocate Style config</source>
-        <translation>Kan inte allokera stilkonfiguration</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="146"/>
-        <source>Cannot open style</source>
-        <translation>Kan inte öppna stil</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="152"/>
-        <source>Loaded style</source>
-        <translation>Inläst stil</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_map.cpp" line="95"/>
-        <source>Database is not open, cannot render a tile</source>
-        <translation>Databasen är inte öppen, kan inte rendera en kartbild</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="101"/>
-        <source>Database is not open, cannot route</source>
-        <translation>Databasen är inte öppet, kan inte beräkna rutten</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="121"/>
-        <source>Cannot open routing database</source>
-        <translation>Kan inte öppna ruttdatabasen</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="158"/>
-        <source>There was an error while calculating the route!</source>
-        <translation>Ett fel inträffade vid beräkning av rutten!</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="168"/>
-        <source>Error during route conversion to points</source>
-        <translation>Fel vid ruttens konvertering till punkter</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="217"/>
-        <source>Start</source>
-        <translation>Start</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="218"/>
-        <source>Target</source>
-        <translation>Mål</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="276"/>
-        <source>Database is not open, cannot search</source>
-        <translation>Databasen är inte öppen, kan inte söka</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="294"/>
-        <source>Error while parsing search string</source>
-        <translation>Fel vid tolkning av söksträngen</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="301"/>
-        <source>Error while searching for location</source>
-        <translation>Fel vid sökning efter plats</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="508"/>
-        <source>Search for reference point failed: cannot find</source>
-        <translation>Sökning efter referenspunkt misslyckades. Hittades inte</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="533"/>
-        <source>Database is not open, cannot search for POI</source>
-        <translation>Databasen är inte öppen, kan inte söka efter POI</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="594"/>
-        <source>Cannot load data from database</source>
-        <translation>Kan inte läsa in data från databasen</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="694"/>
-        <source>Database is not open, cannot list POI types</source>
-        <translation>Databasen är inte öppen, kan inte lista POI-typer</translation>
-    </message>
-</context>
-<context>
     <name>DialogPL</name>
     <message>
         <location filename="../gui/qml/platform.kirigami/DialogPL.qml" line="26"/>
+        <location filename="../gui/qml/platform.kirigami6/DialogPL.qml" line="26"/>
         <location filename="../gui/qml/platform.lomiri/DialogPL.qml" line="33"/>
         <location filename="../gui/qml/platform.qtcontrols/DialogPL.qml" line="33"/>
         <source>Accept</source>
@@ -384,22 +267,21 @@
     <message>
         <location filename="../gui/qml/ElementCountryListItem.qml" line="115"/>
         <location filename="../gui/qml/ElementCountryListItem.qml" line="119"/>
-        <location filename="../gui/qml/ElementCountryListItem.qml" line="123"/>
         <source>Available</source>
         <translation>Tillgänglig</translation>
     </message>
     <message>
-        <location filename="../gui/qml/ElementCountryListItem.qml" line="128"/>
+        <location filename="../gui/qml/ElementCountryListItem.qml" line="124"/>
         <source>Incompatible version</source>
         <translation>Inkompatibel version</translation>
     </message>
     <message>
-        <location filename="../gui/qml/ElementCountryListItem.qml" line="132"/>
+        <location filename="../gui/qml/ElementCountryListItem.qml" line="128"/>
         <source>Subscribed</source>
         <translation>Prenumererad</translation>
     </message>
     <message>
-        <location filename="../gui/qml/ElementCountryListItem.qml" line="137"/>
+        <location filename="../gui/qml/ElementCountryListItem.qml" line="133"/>
         <source>Size: %1 MB</source>
         <translation>Storlek: %1 MB</translation>
     </message>
@@ -448,7 +330,7 @@
 <context>
     <name>ElementSelector</name>
     <message>
-        <location filename="../gui/qml/ElementSelector.qml" line="122"/>
+        <location filename="../gui/qml/ElementSelector.qml" line="121"/>
         <source>&lt;Not selected&gt;</source>
         <translation>&lt;Ej vald&gt;</translation>
     </message>
@@ -456,34 +338,34 @@
 <context>
     <name>FileDownloader</name>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="364"/>
-        <location filename="../server/src/filedownloader.cpp" line="390"/>
+        <location filename="../server/src/filedownloader.cpp" line="329"/>
+        <location filename="../server/src/filedownloader.cpp" line="353"/>
         <source>Failed to download</source>
         <translation>Kunde inte ladda ner</translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="365"/>
+        <location filename="../server/src/filedownloader.cpp" line="330"/>
         <source>Error code: %1</source>
         <translation>Felkod: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="372"/>
+        <location filename="../server/src/filedownloader.cpp" line="335"/>
         <source>Note that if download fails due to the file missing on the server, please consider checking for updates in Map Manager. When new maps are uploaded, the URL for each database is changed that can lead to such error until the local list of available maps is updated by Map Manager.</source>
         <translation>Notera att om nerladdningen misslyckas på grund av att filen saknas på servern, bör du söka efter uppdateringar i karthanteraren. När nya kartor laddas upp, ändras webbadressen för motsvarande databas, vilket kan leda till kvarvarande fel, till dess att tillgängliga kartor uppdaterats via karthanteraren.</translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="391"/>
+        <location filename="../server/src/filedownloader.cpp" line="353"/>
         <source>Timeout</source>
         <translation>Tidsgräns</translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="425"/>
-        <location filename="../server/src/filedownloader.cpp" line="445"/>
+        <location filename="../server/src/filedownloader.cpp" line="383"/>
+        <location filename="../server/src/filedownloader.cpp" line="402"/>
         <source>Error in processing downloaded data</source>
         <translation>Fel vid bearbetning av nerladdad data</translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="455"/>
+        <location filename="../server/src/filedownloader.cpp" line="409"/>
         <source>Error in processing downloaded data: could not start the program</source>
         <translation>Fel vid bearbetning av nerladdad data: Kunde inte starta programmet</translation>
     </message>
@@ -509,64 +391,64 @@
 <context>
     <name>GeoMaster</name>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="113"/>
+        <location filename="../server/src/geomaster.cpp" line="107"/>
         <source>Cannot open geocoder database</source>
         <translation>Kan inte öppna geokodningsdatabasen</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="117"/>
+        <location filename="../server/src/geomaster.cpp" line="111"/>
         <source>Opened geocoder database</source>
         <translation>Öppnade geokodningsdatabasen</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="86"/>
+        <location filename="../server/src/geomaster.cpp" line="82"/>
         <source>Selected country not available for geocoder: %1</source>
         <translation>Det valda landet är inte tillgängligt för geocoder: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="99"/>
+        <location filename="../server/src/geomaster.cpp" line="94"/>
         <source>Countries used in search: </source>
         <translation>Länder använda i sökning: </translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="136"/>
+        <location filename="../server/src/geomaster.cpp" line="133"/>
         <source>libpostal using languages: %1</source>
         <translation>libpostal använder språken: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="141"/>
+        <location filename="../server/src/geomaster.cpp" line="136"/>
         <source>libpostal will use all covered languages</source>
         <translation>libpostal använder alla språk som stöds</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="263"/>
+        <location filename="../server/src/geomaster.cpp" line="254"/>
         <source>Any</source>
         <translation>Alla</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="311"/>
-        <location filename="../server/src/geomaster.cpp" line="574"/>
+        <location filename="../server/src/geomaster.cpp" line="298"/>
+        <location filename="../server/src/geomaster.cpp" line="536"/>
         <source>Cannot open geocoding database: %1</source>
         <translation>Kan inte öppna geocoding-databas: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="337"/>
+        <location filename="../server/src/geomaster.cpp" line="320"/>
         <source>Error parsing by libpostal, maybe libpostal databases are not available</source>
         <translation>Fel vid tolkning av libpostal. libpostal-databaserna kanske inte är tillgängliga</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="373"/>
+        <location filename="../server/src/geomaster.cpp" line="355"/>
         <source>Parsed query [%1]: %2</source>
         <translation>Analyserad fråga [%1]: %2</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="384"/>
-        <location filename="../server/src/geomaster.cpp" line="621"/>
+        <location filename="../server/src/geomaster.cpp" line="365"/>
+        <location filename="../server/src/geomaster.cpp" line="577"/>
         <source>Error while searching with geocoder-nlp</source>
         <translation>Fel vid sökning med geocoder-nlp</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="468"/>
+        <location filename="../server/src/geomaster.cpp" line="442"/>
         <source>Search for reference point failed: cannot find</source>
         <translation>Sökning efter referenspunkt misslyckades. kan inte hitta</translation>
     </message>
@@ -637,17 +519,17 @@
 <context>
     <name>InfoHub</name>
     <message>
-        <location filename="../server/src/infohub.cpp" line="144"/>
+        <location filename="../server/src/infohub.cpp" line="112"/>
         <source>ERROR: </source>
         <translation>FEL: </translation>
     </message>
     <message>
-        <location filename="../server/src/infohub.cpp" line="150"/>
+        <location filename="../server/src/infohub.cpp" line="117"/>
         <source>WARNING: </source>
         <translation>VARNING: </translation>
     </message>
     <message>
-        <location filename="../server/src/infohub.cpp" line="159"/>
+        <location filename="../server/src/infohub.cpp" line="125"/>
         <source>INFO: </source>
         <translation>INFO: </translation>
     </message>
@@ -701,27 +583,27 @@
 <context>
     <name>MapManager::DeleterThread</name>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="30"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="29"/>
         <source>Cleanup: %1 files to delete</source>
         <translation>Rensning: %1 filer att ta bort</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="36"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="33"/>
         <source>Error while deleting file:</source>
         <translation>Fel vid borttagning av fil:</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="37"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="34"/>
         <source>Cancelling the removal of remaining files.</source>
         <translation>Avbryter borttagning av återstående filer.</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="46"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="42"/>
         <source>Files left to remove: %1</source>
         <translation>Filer kvar att ta bort: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="51"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="47"/>
         <source>Cleanup finished</source>
         <translation>Rensning slutförd.</translation>
     </message>
@@ -729,217 +611,212 @@
 <context>
     <name>MapManager::Manager</name>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="78"/>
+        <location filename="../server/src/mapmanager.cpp" line="72"/>
         <source>Could not allocate Map Manager features</source>
         <translation>Kunde inte allokera karthanteringsfunktioner</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="129"/>
+        <location filename="../server/src/mapmanager.cpp" line="115"/>
         <source>Storage folder changed to %1</source>
         <translation>Lagringsmappen ändrad till %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="136"/>
+        <location filename="../server/src/mapmanager.cpp" line="123"/>
         <source>Maps storage folder does not exist: %1</source>
         <translation>Kartlagringsmappen finns inte: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="139"/>
+        <location filename="../server/src/mapmanager.cpp" line="125"/>
         <source>Maps storage folder path does not point to a directory: %1</source>
         <translation>Sökvägen för kartlagring pekar inte mot någon mapp: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="145"/>
+        <location filename="../server/src/mapmanager.cpp" line="130"/>
         <source>Maps storage folder is not writable, please adjust permissions for %1</source>
         <translation>Kartlagringsmappen är inte skrivbar, justera rättigheterna för %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="198"/>
-        <location filename="../server/src/mapmanager.cpp" line="200"/>
+        <location filename="../server/src/mapmanager.cpp" line="173"/>
+        <location filename="../server/src/mapmanager.cpp" line="175"/>
         <source>Failed to open the database for tracking downloaded files</source>
         <translation>Kunde inte öppna databasen för att spåra nerladdade filer</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="201"/>
+        <location filename="../server/src/mapmanager.cpp" line="176"/>
         <source>Map Manager functionality would be disturbed</source>
         <translation>Karthanteringsfunktioner kommer att störas</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="263"/>
+        <location filename="../server/src/mapmanager.cpp" line="230"/>
         <source>Cannot create directory without any name</source>
         <translation>Kan inte skapa en mapp utan namn</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="270"/>
+        <location filename="../server/src/mapmanager.cpp" line="237"/>
         <source>Error creating directory %1</source>
         <translation>Kunde inte skapa mappen %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="317"/>
+        <location filename="../server/src/mapmanager.cpp" line="271"/>
         <source>Address parsing language support</source>
         <translation>Språkstöd för adresstolkning</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="350"/>
-        <location filename="../server/src/mapmanager.cpp" line="821"/>
-        <location filename="../server/src/mapmanager.cpp" line="950"/>
+        <location filename="../server/src/mapmanager.cpp" line="293"/>
+        <location filename="../server/src/mapmanager.cpp" line="721"/>
+        <location filename="../server/src/mapmanager.cpp" line="841"/>
         <source>Maps storage folder does not exist: </source>
         <translation>Kartlagringsmappen finns inte: </translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="359"/>
-        <location filename="../server/src/mapmanager.cpp" line="828"/>
+        <location filename="../server/src/mapmanager.cpp" line="301"/>
+        <location filename="../server/src/mapmanager.cpp" line="727"/>
         <source>No maps were requested</source>
         <translation>Inga kartor efterfrågades</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="380"/>
+        <location filename="../server/src/mapmanager.cpp" line="321"/>
         <source>No maps loaded: %1</source>
         <translation>Inga kartor inlästa: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="855"/>
+        <location filename="../server/src/mapmanager.cpp" line="755"/>
         <source>%1: version of dataset for %2 is not supported</source>
         <translation>%1: Dataupssättningsversionen för %2 stöds inte</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="406"/>
+        <location filename="../server/src/mapmanager.cpp" line="346"/>
         <source>Missing dataset for %1: %2</source>
         <translation>Saknad datamängd för %1: %2</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="319"/>
-        <source>Mapnik World coastlines</source>
-        <translation>Mapnik World kustlinjer</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanager.cpp" line="321"/>
+        <location filename="../server/src/mapmanager.cpp" line="273"/>
         <source>Mapbox GL World overlay</source>
         <translation>Mapbox GL World överlager</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="323"/>
+        <location filename="../server/src/mapmanager.cpp" line="275"/>
         <source>Mapbox GL fonts</source>
         <translation>Mapbox GL teckensnitt</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="453"/>
+        <location filename="../server/src/mapmanager.cpp" line="389"/>
         <source>Available country or territory: </source>
         <translation>Tillgängligt land eller område: </translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="654"/>
+        <location filename="../server/src/mapmanager.cpp" line="570"/>
         <source>World</source>
         <translation>Världen</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="718"/>
+        <location filename="../server/src/mapmanager.cpp" line="629"/>
         <source>Removing country from requested list: </source>
         <translation>Tar bort land från förfrågningslitan: </translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="876"/>
+        <location filename="../server/src/mapmanager.cpp" line="773"/>
         <source>Missing data: </source>
         <translation>Saknad data: </translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="956"/>
+        <location filename="../server/src/mapmanager.cpp" line="846"/>
         <source>No servers found to download the data from</source>
         <translation>Inga servrar hittades att ladda ner data från</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="979"/>
+        <location filename="../server/src/mapmanager.cpp" line="870"/>
         <source>Error starting the download of</source>
         <translation>Kunde inte starta nerladdning av</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="996"/>
+        <location filename="../server/src/mapmanager.cpp" line="889"/>
         <source>File downloaded:</source>
         <translation>Nerladdad fil:</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1024"/>
+        <location filename="../server/src/mapmanager.cpp" line="913"/>
         <source>Could not register downloaded file in the tracking database</source>
         <translation>Kunde inte registrera nerladdad fil i spårningsdatabasen</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1025"/>
+        <location filename="../server/src/mapmanager.cpp" line="914"/>
         <source>File registration error</source>
         <translation>Filregistreringsfel</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1048"/>
-        <location filename="../server/src/mapmanager.cpp" line="1049"/>
+        <location filename="../server/src/mapmanager.cpp" line="934"/>
+        <location filename="../server/src/mapmanager.cpp" line="935"/>
         <source>Could not retrieve server URL</source>
         <translation>Kunde inte hämta serverns URL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1080"/>
+        <location filename="../server/src/mapmanager.cpp" line="961"/>
         <source>Download failed from %1</source>
         <translation>Nerladdning från %1 misslyckades</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1116"/>
+        <location filename="../server/src/mapmanager.cpp" line="992"/>
         <source>List of countries: %L1 (D) / %L2 (W) MB</source>
         <translation>Lista över länder: %L1 (D) / %L2 (W) MB</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1057"/>
+        <location filename="../server/src/mapmanager.cpp" line="943"/>
         <source>Downloading the list of countries</source>
         <translation>Laddar ner lista över länder</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1385"/>
+        <location filename="../server/src/mapmanager.cpp" line="1240"/>
         <source>Cannot check for updates due to missing list of provided countries. Download the list before checking for updates.</source>
         <translation>Kan inte söka efter uppdateringar, eftersom listan över tillgängliga länder saknas. Ladda ner listan före uppdateringskontroll.</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1127"/>
+        <location filename="../server/src/mapmanager.cpp" line="1001"/>
         <source>%1: %L2 (D) / %L3 (W) MB</source>
         <translation>%1: %L2 (D) / %L3 (W) MB</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="691"/>
+        <location filename="../server/src/mapmanager.cpp" line="603"/>
         <source>Add country or feature to requested list</source>
         <translation>Lägg till land eller funktion i förfrågningslistan</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1091"/>
+        <location filename="../server/src/mapmanager.cpp" line="970"/>
         <source>Download failed, dropping all downloads</source>
         <translation>Nerladdning misslyckades, släpper alla nerladdningar</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1120"/>
+        <location filename="../server/src/mapmanager.cpp" line="996"/>
         <source>List of countries: %L1 (D) / %L2 (W)</source>
         <translation>Lista över länder: %L1 (D) / %L2 (W)</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1140"/>
+        <location filename="../server/src/mapmanager.cpp" line="1019"/>
         <source>Unpacking files</source>
         <translation>Packar upp filer</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1142"/>
+        <location filename="../server/src/mapmanager.cpp" line="1021"/>
         <source>%1; Unpacking files</source>
         <translation>%1; Packar upp filer</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1168"/>
+        <location filename="../server/src/mapmanager.cpp" line="1044"/>
         <source>Stopping downloads</source>
         <translation>Stoppar nerladdningar</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1328"/>
+        <location filename="../server/src/mapmanager.cpp" line="1187"/>
         <source>Updating the distribution server URL</source>
         <translation>Uppdaterar distributionsserverns URL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1381"/>
+        <location filename="../server/src/mapmanager.cpp" line="1235"/>
         <source>Cannot check for updates due to missing maps storage folder</source>
         <translation>Kan inte söka efter uppdateringar, eftersom kartlagringsmapp saknas.</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1383"/>
+        <location filename="../server/src/mapmanager.cpp" line="1237"/>
         <source>Cannot check for updates due to missing list of requested countries. Select countries before checking for updates.</source>
         <translation>Kan inte söka efter uppdateringar, eftersom listan över efterfrågade länder saknas. Välj länder före uppdateringskontroll.</translation>
     </message>
@@ -947,127 +824,97 @@
 <context>
     <name>MapManagerFeature</name>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="36"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="33"/>
         <source>Error deleting Valhalla&apos;s tile directory %1</source>
         <translation>Fel vid bortagning av Valhallas kartmapp %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="52"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="50"/>
         <source>Error while starting unpacking program</source>
         <translation>Ett fel inträffade när programuppackning skulle startas</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="63"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="57"/>
         <source>Error during unpacking Valhalla&apos;s package</source>
         <translation>Ett fel inträffade när Valhalla packades upp</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="70"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="65"/>
         <source>Unpacked Valhalla&apos;s package: %1</source>
         <translation>Packade upp Valhalla-paket: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="76"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="72"/>
         <source>Failed to remove unnecessary file: %1</source>
         <translation>Kunde inte ta bort onödig fil: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="237"/>
-        <source>Missing libosmscout maps</source>
-        <translation>libosmscout-kartor saknas</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="248"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="205"/>
         <source>Geocoder-NLP</source>
         <translation>Geocoder-NLP</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="256"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="209"/>
         <source>Missing geocoder-nlp dataset</source>
         <translation>Datamängd för geocoder-nlp saknas</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="274"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="226"/>
         <source>Address parsing language support</source>
         <translation>Språkstöd för adresstolkning</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="294"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="242"/>
         <source>Address parsing country-specific support</source>
         <translation>Landsspecifikt stöd för adresstolkning</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="327"/>
-        <source>Mapnik World coastlines</source>
-        <translation>Mapnik World kustlinjer</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="335"/>
-        <source>Missing Mapnik World coastlines</source>
-        <translation>Saknade Mapnik World kustlinjer</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="347"/>
-        <source>Mapnik country-specific support</source>
-        <translation>Mapnik landsspecifikt stöd</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="355"/>
-        <source>Missing country-specific Mapnik dataset</source>
-        <translation>Landsspecifik datamängd för Mapnik saknas</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="374"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="257"/>
         <source>Mapbox GL World overlay</source>
         <translation>Mapbox GL World överlagring</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="382"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="261"/>
         <source>Missing Mapbox GL World overlay</source>
         <translation>Saknade Mapbox GL World överlager</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="399"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="274"/>
         <source>Mapbox GL fonts</source>
         <translation>Mapbox GL teckensnitt</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="407"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="278"/>
         <source>Missing Mapbox GL fonts</source>
         <translation>Saknade Mapbox GL teckensnitt</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="420"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="289"/>
         <source>Mapbox GL country-specific support</source>
         <translation>Mapbox GL landsspecifikt stöd</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="428"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="293"/>
         <source>Missing country-specific Mapbox GL dataset</source>
         <translation>Saknad landsspecifik datauppsättning för Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="473"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="337"/>
         <source>Valhalla</source>
         <translation>Valhalla</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="481"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="340"/>
         <source>Missing Valhalla tiles</source>
         <translation>Valhalla-kartor saknas</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="282"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="230"/>
         <source>Missing address language parsing dataset</source>
         <translation>Datamängd för språktolkning saknas</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="224"/>
-        <source>OSM Scout library</source>
-        <translation>OSM Scout bibliotek</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="302"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="247"/>
         <source>Missing country-specific address parsing dataset</source>
         <translation>Landsspecifik datamängd för adresstolkning saknas</translation>
     </message>
@@ -1095,34 +942,24 @@
         <translation>Lagringsinställningar anges efter profil. Om du vill ändra lagringsinställningar, måste du ange motsvarande profil eller ange profilen som &lt;i&gt;Anpassad&lt;/i&gt;.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="250"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="233"/>
         <source>Store datasets for Mapbox GL</source>
         <translation>Lagra datauppsättning för Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="260"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="243"/>
         <source>Store datasets for geocoder-nlp with libpostal</source>
         <translation>Lagra dataupsättningar för geocoder-nlp med libpostal</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="271"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="254"/>
         <source>Store datasets for Valhalla routing engine</source>
         <translation>Lagra datamängder för Valhallas ruttmotor</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="272"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="255"/>
         <source>When selected, Valhalla datasets will be stored on device after downloading them. These datasets are required for using Valhalla as a routing engine.</source>
         <translation>Vid aktivering kommer datamängder för Valhalla att lagras på enheten efter nerladdning. Dessa datamängder krävs för att använda Valhalla som ruttmotor.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="281"/>
-        <source>Store datasets for libosmscout</source>
-        <translation>Lagra datamängder för libosmscout</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="282"/>
-        <source>When selected, libosmscout datasets will be stored on device after downloading them. These datasets are required for rendering, search, or routing by libosmscout backend.</source>
-        <translation>Vid aktivering kommer datamängder för libosmscout att lagras på enheten efter nerladdning. Dessa datamängder krävs för rendering, sökning eller ruttberäkning med libosmscout-gränssnittet.</translation>
     </message>
     <message>
         <location filename="../gui/qml/MapManagerPage.qml" line="45"/>
@@ -1185,24 +1022,14 @@
         <translation>Prenumerera</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="251"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="234"/>
         <source>When selected, datasets with vector tiles in Mapbox GL format will be stored on device after downloading them. These datasets consist of World coastlines (about 12 MB), fonts (about 80 MB) and country-specific datasets.</source>
         <translation>Vid aktivering lagras datauppsättningar med vektorrutor på enheten, efter nerladdning. Dessa datauppsättningar innehåller världskustlinjer (ca: 12 MB), teckensnitt (ca: 80 MB) och landsspecifika datauppsättningar.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="261"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="244"/>
         <source>When selected, libpostal-based geocoder datasets will be stored on device after downloading them. These datasets consist of language parsing dataset (about 700 MB) and country-specific datasets used for address parsing and lookup.</source>
         <translation>Vid aktivering, kommer &lt;i&gt;libpostal&lt;/i&gt;-baserade datamängder att lagras på enheten efter nerladdning. Dessa datamängder består av språktolkningsdata (omkring 700 MB) och landsspecifik data för adresstolkning och uppslagning.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="233"/>
-        <source>Store datasets for Mapnik</source>
-        <translation>Lagra datamängder för Mapnik</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="234"/>
-        <source>When selected, datasets allowing rendering of maps with Mapnik will be stored on device after downloading them. These datasets consist of World coastlines (about 700 MB) and country-specific datasets used for rendering.</source>
-        <translation>Vid aktivering, kommer datamängder för rendering av kartor med Mapnik att lagras på enheten efter nerladdning. Dessa datamängder består av världskustlinjer (omkring 700 MB) och landsspecifik data för rendering.</translation>
     </message>
     <message>
         <location filename="../gui/qml/MapManagerPage.qml" line="157"/>
@@ -1213,135 +1040,59 @@
 <context>
     <name>MapboxGLMaster</name>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="120"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="116"/>
         <source>Failed to open Mapbox GL database: %1</source>
         <translation>Kunde inte öppna Mapbox GL-databas: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="169"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="159"/>
         <source>Failed to run query in Mapbox GL database: %1</source>
         <translation>Det gick inte att köra frågan i Mapbox GL-databas: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="220"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="204"/>
         <source>Failed to run query in Mapbox GL fonts database: %1</source>
         <translation>Det gick inte att köra frågan i Mapbox GL teckensnittsdatabas: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="239"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="221"/>
         <source>Malformed Mapbox GL file request: %1/%2 [%3] [%4]</source>
         <translation>Felaktig Mapbox GL filbegäran: %1/%2 [%3] [%4]</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="245"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="231"/>
         <source>Requested Mapbox GL file does not exist: %1 [%2]</source>
         <translation>Mapbox GL-filen finns inte: %1 [%2]</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="264"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="247"/>
         <source>Error opening Mapbox GL style template %1</source>
         <translation>Kunde inte öppna Mapbox GL stilmall %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="272"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="254"/>
         <source>Error reading Mapbox GL style template %1</source>
         <translation>Kunde inte läsa Mapbox GL stilmall %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="291"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="271"/>
         <source>Error opening Mapbox GL sprite JSON</source>
         <translation>Kunde inte öppna Mapbox GL sprite JSON</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="299"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="278"/>
         <source>Error reading Mapbox GL sprite JSON</source>
         <translation>Kunde inte läsa Mapbox GL sprite JSON</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="317"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="294"/>
         <source>Error opening Mapbox GL sprite image</source>
         <translation>Kunde inte öppna Mapbox GL sprite-bild</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="324"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="300"/>
         <source>Error reading Mapbox GL sprite image</source>
         <translation>Kunde inte läsa Mapbox GL sprite-bild</translation>
-    </message>
-</context>
-<context>
-    <name>MapnikMaster</name>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="151"/>
-        <source>Problems with removing configuration directory used by Mapnik</source>
-        <translation>Problem att ta bort konfigurationsmappen som används av Mapnik</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="157"/>
-        <source>Cannot create configuration directory for Mapnik</source>
-        <translation>Kan inte skapa mapp för Mapnik-konfiguration</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="176"/>
-        <source>Failed to create symbolic link to Mapnik configuration (%1)</source>
-        <translation>Kunde inte skapa symbolisk länk till Mapnik-konfiguration (%1)</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="223"/>
-        <source>Failed to load Mapnik configuration: %1</source>
-        <translation>Kunde inte läsa in Mapnik-konfiguration: %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="281"/>
-        <source>Cannot write Mapnik configuration file: %1</source>
-        <translation>Kunde inte skriva Mapnik-konfigurationsfil: %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="292"/>
-        <source>Mapnik: adding %1</source>
-        <translation>Mapnik: Lägger till %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="370"/>
-        <source>Mapnik: failed to transform coordinates</source>
-        <translation>Mapnik: Kunde inte omvandla koordinater</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="386"/>
-        <source>Mapnik not available</source>
-        <translation>Mapnik är inte tillgänglig</translation>
-    </message>
-</context>
-<context>
-    <name>MapnikPage</name>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="26"/>
-        <source>Mapnik</source>
-        <translation>Mapnik</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="33"/>
-        <source>Mapnik can be used as a rendering backend to provide map tiles to the client programs</source>
-        <translation>Mapnik kan användas som renderingsimplementation för att tillhandahålla kartrutor i klientprogram</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="42"/>
-        <source>Scale factor</source>
-        <translation>Skalningsfaktor</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="43"/>
-        <source>Scale factor used to draw features on a map. On high resolution displays, such as phones, it is advantageous to use scale factors larger than 1. As a first estimate, it is suggested to use scale factor of 3-5 on mobile devices.</source>
-        <translation>Skalningsfaktor för att rita upp funktioner på en karta. På högupplösta skärmar, som telefoner, är det en fördel att använda en skalningsfaktor större än 1. För en första utvärdering, föreslås en skalfaktor på 3-5 på mobila enheter.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="53"/>
-        <source>Buffer size in pixels</source>
-        <translation>Buffertstorlek i pixel</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="54"/>
-        <source>By increasing the size of the area which is used to load the data while rendering a tile, the renderer can improve label rendering by taking into account data from neighboring tiles. If you see too many cut labels, try to increase the buffer size. Note that large buffer sizes would slow down the rendering. The buffer size is scaled by the scaling factor to adjust for the increase in labels size.</source>
-        <translation>Genom att öka storleken på området som används för att läsa in data vid rendering av en kartruta, kan renderingsstillägget förbättra återgivningen genom att ta hänsyn till uppgifter från närliggande kartrutor. Om du ser alltför många avskurna etiketter, kan du försöka öka buffertstorleken. Notera att stor buffertstorlek bromsar renderingen. Buffertstorleken är skalad med skalningsfaktorn för att kompensera för ökningen av etikettstorlek.</translation>
     </message>
 </context>
 <context>
@@ -1403,265 +1154,10 @@
     </message>
 </context>
 <context>
-    <name>OSMScoutPage</name>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="26"/>
-        <source>OSM Scout &lt;i&gt;libosmscout&lt;/i&gt;</source>
-        <translation>OSM Scout &lt;i&gt;libosmscout&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="33"/>
-        <source>OSM Scout library (&lt;i&gt;libosmscout&lt;/i&gt;) can be used for drawing map, search, and routing</source>
-        <translation>OSM Scout bibliotek (&lt;i&gt;libosmscout&lt;/i&gt;) kan användas för att rita upp kartor, söka och beräkna rutter</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="37"/>
-        <source>Rendering</source>
-        <translation>Rendering</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="43"/>
-        <source>Font size</source>
-        <translation>Teckenstorlek</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="51"/>
-        <source>Style Sheet</source>
-        <translation>Stilmall</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="52"/>
-        <source>Style sheet used to render the map tiles</source>
-        <translation>Stilmall för att återge kartor.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="58"/>
-        <source>Icons</source>
-        <translation>Ikoner</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="59"/>
-        <source>Icons used to mark features on the map</source>
-        <translation>Ikoner för att märka funktioner på kartan.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="67"/>
-        <source>Render sea</source>
-        <translation>Återge sjö</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="73"/>
-        <source>Draw background</source>
-        <translation>Rita bakgrund</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="77"/>
-        <source>Routing</source>
-        <translation>Ruttberäkning</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="82"/>
-        <source>Routing is calculated among the possible routes that comply with the cost limitation</source>
-        <translation>Ruttberäkning sker mellan de möjliga rutter som stämmer med kostnadsbegränsningen.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="91"/>
-        <source>Cost factor</source>
-        <translation>Kostnadsfaktor</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="92"/>
-        <source>Cost factor is a component of a cost limit that is proportional to the geodesic distance between the route origin and the target</source>
-        <translation>Kostnadsfaktorn är en komponent i kostnadsgränsen som är proportionell mot det geodetiska avståndet mellan ruttens startpunkt och målet</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="101"/>
-        <source>Cost distance</source>
-        <translation>Kostnadsavstånd</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="102"/>
-        <source>Cost distance is an offset of a cost limit</source>
-        <translation>Kostnadsavståndet är en förskjutning av kostnadsgränsen</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="121"/>
-        <source>Routing speeds</source>
-        <translation>Färdhastigheter</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="127"/>
-        <source>Speeds for different transportation modes (car, bicycle, walk) and at different road surfaces used when finding an optimal route</source>
-        <translation>Hastigheter för olika transportmedel (bil, cykel, gång) och olika vägtyper, vid beräkning av en optimal rutt</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="133"/>
-        <source>Advanced rendering settings</source>
-        <translation>Avancerade renderingsinställningar</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="142"/>
-        <source>Loaded area factor</source>
-        <translation>Inläst områdesfaktor</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="143"/>
-        <source>By increasing the size of the area which is used to load the data while rendering a tile, the renderer can improve label rendering by taking into account data from neighboring tiles. Factor value of 1.0 corresponds to loading data that originates from the rendered tile only. The large value of the factor would decrease the rendering speed and increase RAM footprint of the server. Due to its impact on RAM, depending on your tile size, factors as small as 2 it may lead to filling up RAM of the device.</source>
-        <translation>Genom att öka storleken på området som används för att läsa in data vid kartåtergivning, kan renderingstillägget förbättra återgivningen genom att ta hänsyn till uppgifter från närliggande kartrutor. Faktorvärdet 1,0 motsvarar inläsning av data som hämtas endast från återgiven ruta. Ett högre faktorvärde minskar renderingshastigheten och ökar RAM-användningen för servern. På grund av denna inverkan på RAM, beroende på rutstorlek kan en faktor så liten som 2, leda till att fylla upp enhetens RAM.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="156"/>
-        <source>Cutoff zoom level</source>
-        <translation>Zoomnivåstopp</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="157"/>
-        <source>At the specified zoom level, the map rendering algorithm will stop checking for labels in the neighboring tiles. Frequently, 14 is used as a cutoff zoom level. By setting it to a larger value, you could get more accurate label rendering at larger zoom levels. Note that the label rendering could significantly slow down the map rendering.</source>
-        <translation>Vid specificerad zoomnivå, kommer kartrenderingsalgoritmen att sluta söka efter etiketter i angränsande kartrutor. 14 används ofta som stoppzoomnivå. Genom att ange ett högre värde, kan du få en mer korrekt återgivning på högre zoomnivåer. Observera att etikettrendering kan fördröja kartåtergivningen avsevärt.</translation>
-    </message>
-</context>
-<context>
-    <name>OSMSpeedPage</name>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="26"/>
-        <source>Routing speeds</source>
-        <translation>Färdhastigheter</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="33"/>
-        <source>Transportation speeds used by OSM Scout library (&lt;i&gt;libosmscout&lt;/i&gt;) when calculating routes</source>
-        <translation>Transporthastigheter som används av OSM Scout library (&lt;i&gt;libosmscout&lt;/i&gt;) vid ruttberäkning</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="40"/>
-        <source>Modes of transportation</source>
-        <translation>Transportlägen</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="46"/>
-        <source>Maximal car speed</source>
-        <translation>Maximal bilhastighet</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="47"/>
-        <source>This is a speed that is assumed to be never exceeded during calculations of the route</source>
-        <translation>Denna hastighet förväntas aldrig överskridas under ruttberäkning.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="55"/>
-        <source>Expected speed of a bicycle</source>
-        <translation>Förväntad cykelhastighet</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="63"/>
-        <source>Expected speed while walking</source>
-        <translation>Förväntad gånghastighet</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="69"/>
-        <source>Car speed on different roads</source>
-        <translation>Bilhastighet på olika vägar</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="75"/>
-        <source>living street</source>
-        <translation>bostadsområde</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="83"/>
-        <source>motorway</source>
-        <translation>motorväg</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="91"/>
-        <source>motorway junction</source>
-        <translation>motorvägsavfart</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="99"/>
-        <source>motorway link</source>
-        <translation>motorvägspåfart</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="107"/>
-        <source>motorway primary</source>
-        <translation>primär motorväg</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="115"/>
-        <source>motorway trunk</source>
-        <translation>motortrafikled</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="123"/>
-        <source>primary</source>
-        <translation>primär</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="131"/>
-        <source>primary link</source>
-        <translation>primär på-/avfart</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="139"/>
-        <source>residential</source>
-        <translation>tillfartsgata</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="147"/>
-        <source>road</source>
-        <translation>gata</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="155"/>
-        <source>roundabout</source>
-        <translation>rondell</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="163"/>
-        <source>secondary</source>
-        <translation>sekundär</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="171"/>
-        <source>secondary link</source>
-        <translation>sekundär på-/avfart</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="179"/>
-        <source>service</source>
-        <translation>serviceväg</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="187"/>
-        <source>tertiary</source>
-        <translation>tertiär</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="195"/>
-        <source>tertiary link</source>
-        <translation>tertiär på-/avfart</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="203"/>
-        <source>trunk</source>
-        <translation>riksväg</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="211"/>
-        <source>trunk link</source>
-        <translation>motortrafikled på-/avfart</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="219"/>
-        <source>unclassified</source>
-        <translation>oklassificerad</translation>
-    </message>
-</context>
-<context>
     <name>PageListPL</name>
     <message>
         <location filename="../gui/qml/platform.kirigami/PageListPL.qml" line="58"/>
+        <location filename="../gui/qml/platform.kirigami6/PageListPL.qml" line="62"/>
         <source>Accept</source>
         <translation>Acceptera</translation>
     </message>
@@ -1670,6 +1166,8 @@
     <name>PagePL</name>
     <message>
         <location filename="../gui/qml/platform.kirigami/PagePL.qml" line="49"/>
+        <location filename="../gui/qml/platform.kirigami6/PagePL.qml" line="53"/>
+        <location filename="../gui/qml/platform.qtcontrols6/PagePL.qml" line="32"/>
         <source>Accept</source>
         <translation>Acceptera</translation>
     </message>
@@ -1678,315 +1176,108 @@
     <name>ProfilesPage</name>
     <message>
         <location filename="../gui/qml/ProfilesPage.qml" line="28"/>
-        <location filename="../gui/qml/ProfilesPage.qml" line="47"/>
+        <location filename="../gui/qml/ProfilesPage.qml" line="46"/>
         <source>Profile</source>
         <translation>Profil</translation>
     </message>
     <message>
         <location filename="../gui/qml/ProfilesPage.qml" line="38"/>
-        <source>OSM Scout Server uses profiles to simplify the selection of backends and the sets of downloaded databases.&lt;br&gt;&lt;br&gt;Please select active profile.</source>
-        <translation>OSM Scout Server använder profiler, för att förenkla valet av gränssnitt och nerladdade databasuppsättningar.&lt;br&gt;&lt;br&gt;Välj aktiv profil.</translation>
+        <source>Profiles simplify the selection of services and downloaded datasets.&lt;br&gt;&lt;br&gt;Please select a profile.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../gui/qml/ProfilesPage.qml" line="92"/>
-        <source>Please note that some profiles maybe missing due to the packaging of OSM Scout Server.</source>
-        <translation>Notera att vissa profiler kan saknas, på grund av paketeringen av OSM Scout Server.</translation>
+        <location filename="../gui/qml/ProfilesPage.qml" line="55"/>
+        <source>The &lt;i&gt;Default&lt;/i&gt; profile provides &lt;i&gt;Mapbox GL&lt;/i&gt; vector tiles, uses &lt;i&gt;Geocoder-NLP&lt;/i&gt; to search for locations, and uses &lt;i&gt;Valhalla&lt;/i&gt; to calculate routes. This profile is recommended for map clients.&lt;br&gt;&lt;br&gt;With the &lt;i&gt;Custom&lt;/i&gt; profile, select the datasets for vector tiles, search, and routing in Map Manager storage settings. Disabling a dataset also disables the corresponding service.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../gui/qml/ProfilesPage.qml" line="56"/>
-        <source>&lt;i&gt;Default&lt;/i&gt; profile supports map applications using &lt;i&gt;Mapbox GL&lt;/i&gt; plugin, uses &lt;i&gt;Geocoder-NLP&lt;/i&gt; to search for locations, and &lt;i&gt;Valhalla&lt;/i&gt; to calculate the routes. This profile is a recommended one for new vector tile map clients.&lt;br&gt;&lt;br&gt;For users with map applications using traditional raster tiles, the recommended profile for raster tiles maps includes &lt;i&gt;Mapnik&lt;/i&gt; datasets and uses the same search and routing plugins as the &lt;i&gt;Default&lt;/i&gt; profile.&lt;br&gt;&lt;br&gt;For users wishing to use raster and vector tile map clients, the recommended profile combining vector and raster tiles includes &lt;i&gt;Mapbox GL&lt;/i&gt; datasets, supports map rendering into raster tiles by &lt;i&gt;Mapnik&lt;/i&gt;, and uses the same search and routing plugins as the &lt;i&gt;Default&lt;/i&gt; profile. Since this profile includes  data for multiple rendering backends, it has the largest storage requirements.&lt;br&gt;&lt;br&gt;The profile where &lt;i&gt;libosmscout&lt;/i&gt; is combined with &lt;i&gt;Geocoder-NLP&lt;/i&gt; has smaller storage requirements when compared to the default one. However, rendering of the maps and routing would be limited only to one territory. In addition, rendering quality is inferior and routing speed is slower when compared to the default profile.&lt;br&gt;&lt;br&gt;&lt;i&gt;libosmscout&lt;/i&gt; profile has the smallest storage requirements among all profiles. However, rendering of the maps, search, and routing would be limited only to one territory. In addition, rendering quality and search is inferior as well as routing speed is slower  when compared to the default profile.&lt;br&gt;&lt;br&gt;When using &lt;i&gt;Custom&lt;/i&gt; profile, Settings and Map Manager Storage are not set by profiles and should be specified by user. This profile allows to select rendering, search, and routing components individually. Note that the user is responsible for adjusting the settings to make them consistent between requirements of the used backends and storage.</source>
-        <translation>&lt;i&gt;Standardprofilen&lt;/i&gt; stödjer kartprogram som använder insticksprogrammen &lt;i&gt;Mapbox GL&lt;/i&gt;, &lt;i&gt;Geocoder-NLP&lt;/i&gt; för att söka efter platser och &lt;i&gt;Valhalla&lt;/i&gt; för att beräkna rutter. Detta är den profil som rekommenderas för nya vektorbaserade kartklienter.&lt;br&gt;&lt;br&gt;För användare med traditionella rasterbaserade kartprogram, rekommenderas profilen för rasterbaserade kartrutor som inkluderar &lt;i&gt;Mapniks&lt;/i&gt; datauppsättningar och samma sök- och ruttberäkningsinstick som &lt;i&gt;standardprofilen&lt;/i&gt;.&lt;br&gt;&lt;br&gt;För användare som vill använda både raster- och vektorbaserade kartprogram, rekommenderas profilen som kombinerar vektor- och rasterkartrutor, vilken inkluderar &lt;i&gt;Mapbox GL&lt;/i&gt; datauppsättningar, stöder kartrendering i rasterbaserade kartrutor från &lt;i&gt;Mapnik&lt;/i&gt; och använder samma sök- och ruttberäkningsinstick som &lt;i&gt;standardprofilen&lt;/i&gt;. Eftersom denna profil innehåller data för flera renderingsprogram har den det största lagringskravet.&lt;br&gt;&lt;br&gt;Profilen där &lt;i&gt;libosmscout&lt;/i&gt; kombineras med &lt;i&gt;Geocoder-NLP&lt;/i&gt; har mindre lagringskrav jämfört med standardprofilen, men rendering av kartor och ruttberäkning begränsas till endast ett territorium. Dessutom är renderingskvaliteten sämre och ruttberäkningshastigheten långsammare, jämfört med standardprofilen.&lt;br&gt;&lt;br&gt;&lt;i&gt;libosmscout-profilen&lt;/i&gt; har de minsta lagringskraven bland alla profiler, men rendering av kartor och ruttberäkning begränsas också här till endast ett territorium. Dessutom är renderingskvalitet och sökning sämre, och ruttberäkningshastigheten långsammare jämfört med standardprofilen.&lt;br&gt;&lt;br&gt;Vid användning av &lt;i&gt;Anpassad&lt;/i&gt; profil, bestäms inte inställningar och lagringsutrymme av profilen utan måste anges av användaren. Denna profil låter dig välja rendering-, sök- och ruttberäkningskomponenter individuellt. Observera att användaren är ansvarig för att justera inställningarna för att göra dem konsekventa mellan kraven i använda implementationer och lagring.</translation>
+        <location filename="../gui/qml/ProfilesPage.qml" line="67"/>
+        <source>Some profiles may be unavailable depending on how OSM Scout Server was packaged.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
     <name>RequestMapper</name>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="74"/>
+        <location filename="../server/src/requestmapper.cpp" line="72"/>
         <source>Number of parallel worker threads: %1</source>
         <translation>Antal parallellt arbetande trådar: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="79"/>
+        <location filename="../server/src/requestmapper.cpp" line="77"/>
         <source>Enable corresponding backend(s) using Profiles.</source>
         <translation>Aktivera motsvarande servergränssnitt med hjälp av profiler.</translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="372"/>
+        <location filename="../server/src/requestmapper.cpp" line="308"/>
         <source>Loading posted data for request %1</source>
         <translation>Hämtar postad data för förfrågan %1</translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="392"/>
-        <source>Raster tiles are not available since Mapnik and libosmscout are disabled by selected profile or settings. %1</source>
-        <translation>Raster-kartor är inte tillgängliga, eftersom Mapnik och libosmscout är inaktiverade av den valda profilen eller inställningar. %1</translation>
+        <location filename="../server/src/requestmapper.cpp" line="487"/>
+        <source>Search is not available since GeocoderNLP is disabled by selected profile or settings. %1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="465"/>
+        <location filename="../server/src/requestmapper.cpp" line="537"/>
+        <source>Nearby POI lookup is not available since GeocoderNLP is disabled by selected profile or settings. %1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../server/src/requestmapper.cpp" line="331"/>
         <source>Mapbox GL backend is disabled by selected profile or settings. %1</source>
         <translation>Mapbox GL är inaktiverad av den valda profilen eller inställningar. %1</translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="633"/>
-        <source>Search is not available since GeocoderNLP and libosmscout are disabled by selected profile or settings. %1</source>
-        <translation>Sök är inte tillgänglig eftersom GeocoderNLP och libosmscout är inaktiverade av den valda profilen eller inställningar. %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/requestmapper.cpp" line="689"/>
-        <source>Nearby POI lookup is not available since GeocoderNLP and libosmscout are disabled by selected profile or settings. %1</source>
-        <translation>Närliggande POI-uppslagning är inte tillgänglig eftersom GeocoderNLP och libosmscout är inaktiverade av den valda profilen eller inställningar. %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/requestmapper.cpp" line="838"/>
-        <location filename="../server/src/requestmapper.cpp" line="995"/>
-        <source>Routing is not available since Valhalla and libosmscout are disabled by selected profile or settings. %1</source>
-        <translation>Ruttberäkning är inte tillgänglig eftersom Valhalla och libosmscout är inaktiverade av den valda profilen eller inställningar. %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/requestmapper.cpp" line="939"/>
+        <location filename="../server/src/requestmapper.cpp" line="673"/>
         <source>Routing and other Valhalla&apos;s services are not available since Valhalla is disabled by selected profile or settings. %1</source>
         <translation>Ruttberäkning och andra Valhalla-tjänster är inte tillgängligt eftersom Valhalla är inaktiverad av den valda profilen eller inställningar. %1</translation>
     </message>
 </context>
 <context>
-    <name>RoutingForHuman</name>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="92"/>
-        <source>Turn sharp left</source>
-        <translation>Sväng skarpt vänster</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="94"/>
-        <source>Turn left</source>
-        <translation>Sväng vänster</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="96"/>
-        <source>Turn slightly left</source>
-        <translation>Sväng svagt vänster</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="98"/>
-        <source>Straight on</source>
-        <translation>Rakt fram</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="100"/>
-        <source>Turn slightly right</source>
-        <translation>Sväng svagt höger</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="102"/>
-        <source>Turn right</source>
-        <translation>Sväng höger</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="104"/>
-        <source>Turn sharp right</source>
-        <translation>Sväng skarpt höger</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="119"/>
-        <source>Drive along %along%</source>
-        <translation>Kör vidare %along%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="120"/>
-        <source>Start at %start%. Drive along %along%</source>
-        <translation>Starta vid %start%. Kör vidare %along%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="127"/>
-        <source>Start at %start%</source>
-        <translation>Starta vid %start%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="175"/>
-        <source>At crossing (%crossingway%), %turncommand%</source>
-        <translation>Vid korsningen (%crossingway%), %turncommand%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="244"/>
-        <source>Enter motorway %motorway%</source>
-        <translation>Kör ut på motorväg %motorway%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="248"/>
-        <source>At crossing %crossing%, enter motorway %motorway%</source>
-        <translation>Vid korsningen %crossing%, kör ut på motorväg %motorway%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="287"/>
-        <source>Change motorway to %to%</source>
-        <translation>Byt motorväg till %to%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="290"/>
-        <source>Change motorway from %from%</source>
-        <translation>Byt motorväg från %from%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="293"/>
-        <source>Change motorway from %from% to %to%</source>
-        <translation>Byt motorväg från %from% to %to%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="298"/>
-        <location filename="../server/src/routingforhuman.cpp" line="384"/>
-        <source>At %motoName% (exit %motoRef%), %command%</source>
-        <translation>På %motoName% (lämna %motoRef%), %command%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="304"/>
-        <location filename="../server/src/routingforhuman.cpp" line="390"/>
-        <source>At %motoName%, %command%</source>
-        <translation>På %motoName%, %command%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="356"/>
-        <source>Leave motorway into %into%</source>
-        <translation>Kör av motorvägen till %into%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="359"/>
-        <source>Leave motorway. %move%</source>
-        <translation>Kör av motorvägen. %move%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="362"/>
-        <location filename="../server/src/routingforhuman.cpp" line="369"/>
-        <source>Leave motorway %from%</source>
-        <translation>Kör av motorvägen %from%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="365"/>
-        <source>Leave motorway. %move% into %into%</source>
-        <translation>Kör av motorvägen. %move% till %into%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="373"/>
-        <source>Leave motorway %from%. %move%</source>
-        <translation>Kör av motorvägen %from%. %move%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="377"/>
-        <source>Leave motorway %from%. %move% into %into%</source>
-        <translation>Kör av motorvägen %from%. %move% till %into%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="405"/>
-        <source>Way changes name from %from% to %to%</source>
-        <translation>Vägen byter namn från %from% till %to%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="409"/>
-        <source>Way changes name to %to%</source>
-        <translation>Vägen byter namn till %to%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="167"/>
-        <source>Turn</source>
-        <translation>Sväng</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="213"/>
-        <source>Leave roundabout (%num% exit) into street %street%</source>
-        <translation>Kör ut från rondellen (utgång %num%) in på %street%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="217"/>
-        <source>Leave roundabout (%num% exit)</source>
-        <translation>Kör ut från rondellen (utgång %num%)</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="188"/>
-        <source>Enter roundabout</source>
-        <translation>Kör in i rondellen</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="139"/>
-        <source>Target reached: %target%</source>
-        <translation>Du är framme: %target%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="170"/>
-        <source>%turncommand% into %where%</source>
-        <translation>%turncommand% till %where%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="192"/>
-        <source>At crossing %crossway%, enter roundabout</source>
-        <translation>Kör in i rondellen vid korsningen %crossway%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="209"/>
-        <source>Leave roundabout</source>
-        <translation>Lämna rondellen</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="209"/>
-        <source>exit</source>
-        <translation>lämna</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="242"/>
-        <source>Enter motorway</source>
-        <translation>Kör ut på motorvägen</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="285"/>
-        <source>Change motorway</source>
-        <translation>Byt motorväg</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="354"/>
-        <source>Leave motorway</source>
-        <translation>Lämna motorvägen</translation>
-    </message>
-</context>
-<context>
     <name>ServerController</name>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="54"/>
+        <location filename="../gui/src/servercontroller.cpp" line="42"/>
         <source>Activating server via network</source>
         <translation>Aktiverar server via nätverk</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="74"/>
+        <location filename="../gui/src/servercontroller.cpp" line="59"/>
         <source>Server reached via network</source>
         <translation>Server kontaktad via nätverk</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="80"/>
+        <location filename="../gui/src/servercontroller.cpp" line="65"/>
         <source>Failed to reach server via network</source>
         <translation>Kunde inte nå server via nätverk</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="89"/>
+        <location filename="../gui/src/servercontroller.cpp" line="72"/>
         <source>Activating server via DBus</source>
         <translation>Aktiverar server via DBus</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="103"/>
+        <location filename="../gui/src/servercontroller.cpp" line="84"/>
         <source>Server reached via DBus</source>
         <translation>Server kontaktad via DBus</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="108"/>
+        <location filename="../gui/src/servercontroller.cpp" line="89"/>
         <source>Failed to reach server via DBus</source>
         <translation>Kunde inte nå server via DBus</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="114"/>
+        <location filename="../gui/src/servercontroller.cpp" line="94"/>
         <source>Starting server</source>
         <translation>Startar server</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="128"/>
+        <location filename="../gui/src/servercontroller.cpp" line="107"/>
         <source>Server stopped</source>
         <translation>Server stoppad</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="133"/>
+        <location filename="../gui/src/servercontroller.cpp" line="111"/>
         <source>Error starting server&lt;br&gt;Used path: %1</source>
         <translation>Kunde inte starta server.&lt;br&gt;Använde sökväg: %1</translation>
     </message>
@@ -2119,56 +1410,29 @@
         <translation>Aktiv implementering fastställs av profilen. Om du vill ändra gränssnittsvalet, måste du ange motsvarande profil, eller &lt;i&gt;Anpassad&lt;/i&gt; profil.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="173"/>
-        <source>Rendering</source>
-        <translation>Rendering</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="201"/>
-        <location filename="../gui/qml/SettingsPage.qml" line="215"/>
-        <source>Geocoder</source>
-        <translation>Geocoder</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="237"/>
-        <location filename="../gui/qml/SettingsPage.qml" line="250"/>
-        <source>Routing Engine</source>
-        <translation>Ruttmotor</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="266"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="168"/>
         <source>Backend settings</source>
         <translation>Serverinställningar</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="324"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="208"/>
         <source>Valhalla</source>
         <translation>Valhalla</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="330"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="214"/>
         <source>Routing engine settings for &lt;i&gt;Valhalla&lt;/i&gt; backend</source>
         <translation>Ruttmotorinställningar för &lt;i&gt;Valhalla&lt;/i&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="348"/>
-        <source>OSM Scout library</source>
-        <translation>OSM Scout bibliotek</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="300"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="184"/>
         <source>Geocoder-NLP</source>
         <translation>Geocoder-NLP</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="306"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="190"/>
         <source>Selection of languages used for address parsing and other settings of &lt;i&gt;geocoder-nlp&lt;/i&gt; backend</source>
         <translation>Val av språk för adresstolkning och andra inställningar i serverdelen för &lt;i&gt;geocoder-nlp&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="277"/>
-        <source>Mapnik</source>
-        <translation>Mapnik</translation>
     </message>
     <message>
         <location filename="../gui/qml/SettingsPage.qml" line="148"/>
@@ -2181,94 +1445,37 @@
         <translation>Profiler</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="179"/>
-        <source>Rendering backend is responsible for drawing the maps on raster tiles.</source>
-        <translation>Renderingsgränssnittet ansvarar för kartritning på rasterbaserade kartrutor.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="186"/>
-        <source>Renderer</source>
-        <translation>Renderer</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="188"/>
-        <source>Mapnik (default)</source>
-        <translation>Mapnik (standard)</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="189"/>
-        <location filename="../gui/qml/SettingsPage.qml" line="218"/>
-        <location filename="../gui/qml/SettingsPage.qml" line="253"/>
-        <source>libosmscout</source>
-        <translation>libosmscout</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="207"/>
-        <source>Geocoder is responsible for resolving search requests. For that, it parses the search string and finds the corresponding objects on a map.</source>
-        <translation>Geocoder ansvarar för att lösa sökförfrågningar. För det, tolkar den söksträngen och identifierar motsvarande objekt på en karta.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="217"/>
-        <source>Geocoder-NLP (default)</source>
-        <translation>Geocoder-NLP (standard)</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="231"/>
-        <source>NB! If you select &lt;i&gt;Geocoder-NLP&lt;/i&gt;, please specify languages that should be used for address parsing in the backend settings below. Otherwise, the server could use large amounts of RAM.</source>
-        <translation>OBS! Om du väljer &lt;i&gt;Geocoder-NLP&lt;/i&gt;, bör du specificera de språk som skall användas vid adresstolkning, i serverinställningarna nedan. Annars kan servern ta stora mängder RAM i anspråk.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="243"/>
-        <source>Routing engine is responsible for calculating routes between origin and destination.</source>
-        <translation>Ruttberäkningsmotorn ansvarar för att beräkna färdvägar mellan startpunkt och destination.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="252"/>
-        <source>Valhalla (default)</source>
-        <translation>Valhalla (standard)</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="283"/>
-        <source>Map rendering settings for &lt;i&gt;mapnik&lt;/i&gt; backend</source>
-        <translation>Kartrenderingsinställningar för Mapnik-implementationen</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="354"/>
-        <source>OSM Scout library (&lt;i&gt;libosmscout&lt;/i&gt;) settings. The library can be used for drawing maps, search, and routing.</source>
-        <translation>OSM Scout biblioteksinställningar. Biblioteket kan användas för att rita upp kartor, söka och beräkna rutter.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="360"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="219"/>
         <source>Miscellaneous</source>
         <translation>Diverse</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="366"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="225"/>
         <source>Log info messages</source>
         <translation>Logga infomeddelanden</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="367"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="226"/>
         <source>When disabled, INFO messages will not be logged in Events log. Exception is loading of the database which is shown always.</source>
         <translation>Vid inaktivering, kommer inga INFO-meddelanden att loggas i händelseloggen. Undantaget är inläsning av databasen, vilket alltid visas.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="375"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="234"/>
         <source>Events log size</source>
         <translation>Händelseloggens storlek</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="376"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="235"/>
         <source>Number of events shown in the main page</source>
         <translation>Antal händelser som visas på huvudsidan</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="383"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="242"/>
         <source>Log messages into session log file</source>
         <translation>Logga meddelanden i sessionsloggfilen</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="384"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="243"/>
         <source>When enabled, the messages are logged into a session log file. The log file is at .cache/harbour-osmscout-server directory. Use this setting only for debugging purposes. With this setting enabled, info messages will be logged and shown on events irrespective to the settings above. This allows you to temporary enable full logging and disable it when the required session log file was produced.</source>
         <translation>Vid aktivering, loggas meddelanden i en sessionsloggfil. Loggfilen finns i .cache/harbour-osmscout-server. Använd den här inställningen endast för felsökning. Med denna inställning aktiverad, kommer infomeddelanden att loggas och visas i händelser oavsett ovanstående inställningar. Detta låter dig aktivera fullständig loggning tillfälligt, och inaktivera det när den eftersökta sessionsloggfilen producerats.</translation>
     </message>
@@ -2281,117 +1488,117 @@
         <translation>OSM Scout Server</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="53"/>
+        <location filename="../gui/qml/StartPage.qml" line="54"/>
         <source>Missing modules</source>
         <translation>Saknade moduler</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="71"/>
+        <location filename="../gui/qml/StartPage.qml" line="72"/>
         <source>&lt;i&gt;OSM Scout Server&lt;/i&gt; uses several modules that have to be installed separately for full functionality.&lt;br&gt;&lt;br&gt;Your device is missing the following module(s) that are required by the current profile:&lt;ul&gt;</source>
         <translation>&lt;i&gt;OSM Scout Server&lt;/i&gt; använder flera moduler som måste installeras separat för full funktionalitet.&lt;br&gt;&lt;br&gt;Din enhet saknar följande modul(er), som krävs av aktuell profil:&lt;ul&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="76"/>
+        <location filename="../gui/qml/StartPage.qml" line="77"/>
         <source>&lt;li&gt;OSM Scout Server Module: Fonts&lt;/li&gt;</source>
         <translation>&lt;li&gt;OSM Scout Server-modul: Fonts&lt;/li&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="78"/>
+        <location filename="../gui/qml/StartPage.qml" line="79"/>
         <source>&lt;li&gt;OSM Scout Server Module: Route&lt;/li&gt;</source>
         <translation>&lt;li&gt;OSM Scout Server-modul: Route&lt;/li&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="97"/>
-        <location filename="../gui/qml/StartPage.qml" line="151"/>
-        <location filename="../gui/qml/StartPage.qml" line="186"/>
-        <location filename="../gui/qml/StartPage.qml" line="350"/>
+        <location filename="../gui/qml/StartPage.qml" line="98"/>
+        <location filename="../gui/qml/StartPage.qml" line="152"/>
+        <location filename="../gui/qml/StartPage.qml" line="187"/>
+        <location filename="../gui/qml/StartPage.qml" line="351"/>
         <source>Welcome</source>
         <translation>Välkommen</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="105"/>
+        <location filename="../gui/qml/StartPage.qml" line="106"/>
         <source>Create default directory</source>
         <translation>Skapa standardmapp</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="129"/>
+        <location filename="../gui/qml/StartPage.qml" line="130"/>
         <source>Creates directory&lt;br&gt;%1&lt;br&gt;and configures it for storing maps</source>
         <translation>Skapar mappen&lt;br&gt;%1&lt;br&gt;och konfigurerar den för kartlagring</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="131"/>
+        <location filename="../gui/qml/StartPage.qml" line="132"/>
         <source>&lt;i&gt;OSM Scout Server&lt;/i&gt; is expected to be used with the downloaded maps. To manage the maps, the Server requires a separate folder. The files within that folder should be managed by the Server only. This includes deleting all files within that folder when requested by you during cleanup or map updates.&lt;br&gt;&lt;br&gt;Please &lt;b&gt;allocate separate, empty folder&lt;/b&gt; for OSM Scout Server. For that, create a new folder in a file manager or using command line and then select this folder in &lt;i&gt;Settings&lt;/i&gt; (pulley menu).&lt;br&gt;&lt;br&gt;Alternatively, the directory can be created and setup automatically at &lt;br&gt;%1&lt;br&gt;by pressing a button below</source>
         <translation>&lt;i&gt;OSM Scout Server&lt;/i&gt; förväntas användas tillsammans med nerladdade kartor. För att hantera kartorna, kräver servern en separat mapp. Filerna i denna mapp skall endast hanteras av servern. Detta inkluderar borttagning av alla filer i mappen på din begäran om rensning, eller kartuppdatering.&lt;br&gt;&lt;br&gt;&lt;b&gt;Tilldela en separat, tom mapp&lt;/b&gt; för OSM Scout Server. För det kan du skapa en ny mapp i filhanterare eller terminal och sedan välja mappen i &lt;i&gt;Inställningar&lt;/i&gt; (toppmenyn).&lt;br&gt;&lt;br&gt;Alternativt kan mappen skapas och konfigureras automatiskt i&lt;br&gt;%1&lt;br&gt;genom att trycka på knappen nedan</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="190"/>
+        <location filename="../gui/qml/StartPage.qml" line="191"/>
         <source>There are no maps available yet. After subscribing them, you have to start downloads. Downloads can be started using &lt;i&gt;Map Manager&lt;/i&gt;  (pulley menu).</source>
         <translation>Det finns ännu inga kartor tillgängliga. Efter prenumeration på kartor, måste du starta nerladdning. Nerladdningen kan startas i &lt;i&gt;Karthanteraren&lt;/i&gt; (toppmenyn).</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="237"/>
+        <location filename="../gui/qml/StartPage.qml" line="238"/>
         <source>Warning</source>
         <translation>Varning!</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="241"/>
+        <location filename="../gui/qml/StartPage.qml" line="242"/>
         <source>You have not specified languages used for parsing addresses by Geocoder-NLP. As a result, all known languages are used and you could experience very large RAM consumption. Such large RAM usage could lead to the OSM Scout Server being killed by the kernel. &lt;br&gt;&lt;br&gt;To specify languages used for address parsing, either select languages below or go to &lt;i&gt;Settings&lt;/i&gt; (pulley menu) and select languages as a part of &lt;i&gt;Geocoder-NLP&lt;/i&gt; settings.</source>
         <translation>Du har inte specificerat något språk att använda för adresstolkning med Geocoder-NLP. Därför används alla kända språk, vilket kan resultera i mycket stor RAM-belastning. Sådan stor RAM-användning kan leda till att OSM Scout Server dödas av kärnan. &lt;br&gt;&lt;br&gt;För att specificera språk för adresstolkning, kan du antingen välja språk nedan, eller gå till &lt;i&gt;Inställningar&lt;/i&gt; (toppmenyn) och välj språk som en del av inställningarna för &lt;i&gt;Geocoder-NLP&lt;/i&gt;.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="262"/>
+        <location filename="../gui/qml/StartPage.qml" line="263"/>
         <source>Map</source>
         <translation>Karta</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="302"/>
+        <location filename="../gui/qml/StartPage.qml" line="303"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="311"/>
+        <location filename="../gui/qml/StartPage.qml" line="312"/>
         <source>OSM Scout Server not running</source>
         <translation>OSM Scout Server körs inte</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="314"/>
+        <location filename="../gui/qml/StartPage.qml" line="315"/>
         <source>Jobs in a queue</source>
         <translation>Jobb i kö</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="315"/>
+        <location filename="../gui/qml/StartPage.qml" line="316"/>
         <source>Idle</source>
         <translation>Väntar</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="326"/>
+        <location filename="../gui/qml/StartPage.qml" line="327"/>
         <source>Events</source>
         <translation>Händelser</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="410"/>
+        <location filename="../gui/qml/StartPage.qml" line="411"/>
         <source>Error</source>
         <translation>Fel</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="352"/>
-        <location filename="../gui/qml/StartPage.qml" line="378"/>
-        <location filename="../gui/qml/StartPage.qml" line="387"/>
+        <location filename="../gui/qml/StartPage.qml" line="353"/>
+        <location filename="../gui/qml/StartPage.qml" line="379"/>
+        <location filename="../gui/qml/StartPage.qml" line="388"/>
         <source>Next</source>
         <translation>Nästa</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="359"/>
+        <location filename="../gui/qml/StartPage.qml" line="360"/>
         <source>OSM Scout Server is a part of the solution allowing you to have offline maps on device. With this server, you could download the maps to your device and use the downloaded data to locally render maps, search for addresses and POIs, and calculate the routes. Such operations requires server and an additional client accessing the server to run simultaneously on the device.&lt;br&gt;&lt;br&gt;This wizard will help you to select the backends used by the server and the specify languages for parsing your search requests.&lt;br&gt;&lt;br&gt;Please choose &apos;Next&apos; to start configuration.</source>
         <translation>OSM Scout Server är en del av lösningen för att få offline-kartor till din enhet. Med denna server kan du ladda ner kartor till enheten och använda nerladdad data till att rendera kartor lokalt, söka efter adresser, intressepunkter (POI) och beräkna rutter. Sådan verksamhet kräver servern och en klient som ansluter till servern för att köras samtidigt på enheten.&lt;br&gt;&lt;br&gt;Den här guiden hjälper dig att välja de implementationer som används av servern och att ange språk för att analysera dina sökningar.&lt;br&gt;&lt;br&gt;Tryck &quot;Nästa&quot; för att starta konfigurationen.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="80"/>
+        <location filename="../gui/qml/StartPage.qml" line="81"/>
         <source>&lt;/ul&gt;&lt;br&gt;Please install missing modules. After installation of the module(s), please restart OSM Scout Server.</source>
         <translation>&lt;/ul&gt;&lt;br&gt;Installera saknade moduler. Starta om OSM Scout Server efter installation av moduler.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="155"/>
+        <location filename="../gui/qml/StartPage.qml" line="156"/>
         <source>With the storage folder selected and available, the next step is to get some maps. For that, you can select and download maps using &lt;i&gt;Map Manager&lt;/i&gt;  (see menu).</source>
         <translation>Med lagringsmappen vald och tillgänglig, är nästa steg att hämta några kartor. För att göra det, kan du välja och ladda ner kartor med hjälp av &lt;i&gt;Karthanteraren&lt;/i&gt; (se menyn).</translation>
     </message>
@@ -2399,12 +1606,12 @@
 <context>
     <name>SystemDService</name>
     <message>
-        <location filename="../server/src/systemdservice.cpp" line="117"/>
+        <location filename="../server/src/systemdservice.cpp" line="126"/>
         <source>Cannot create or change to directory: %1</source>
         <translation>Kan inte skapa eller ändra mappen: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/systemdservice.cpp" line="127"/>
+        <location filename="../server/src/systemdservice.cpp" line="135"/>
         <source>Cannot find OSM Scout Server in the PATH</source>
         <translation>Kan inte hitta OSM Scout Server på sökvägen</translation>
     </message>
@@ -2449,15 +1656,6 @@
     </message>
 </context>
 <context>
-    <name>This</name>
-    <message>
-        <location filename="../gui/qml/AboutPage.qml" line="28"/>
-        <source/>
-        <comment>is a special message that shouldn't be translated</comment>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>UpdatesFound</name>
     <message>
         <location filename="../gui/qml/UpdatesFound.qml" line="27"/>
@@ -2483,12 +1681,12 @@
 <context>
     <name>ValhallaMapMatcher</name>
     <message>
-        <location filename="../server/src/valhallamapmatcher.cpp" line="66"/>
+        <location filename="../server/src/valhallamapmatcher.cpp" line="61"/>
         <source>Map matching requested: mode=%1</source>
         <translation>Begärd kartmatchning: Läge=%1</translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamapmatcher.cpp" line="262"/>
+        <location filename="../server/src/valhallamapmatcher.cpp" line="263"/>
         <source>Map matching mode %1 is not supported</source>
         <translation>Kartmatchningsläge %1 stöds inte</translation>
     </message>
@@ -2496,7 +1694,7 @@
 <context>
     <name>ValhallaMapMatcherDBus</name>
     <message>
-        <location filename="../server/src/valhallamapmatcherdbus.cpp" line="88"/>
+        <location filename="../server/src/valhallamapmatcherdbus.cpp" line="77"/>
         <source>Closing map matching service for DBus client %1</source>
         <translation>Stänger kartmatchningstjänsten för DBus-klient %1</translation>
     </message>
@@ -2504,27 +1702,28 @@
 <context>
     <name>ValhallaMaster</name>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="193"/>
-        <source>Error opening Valhalla&apos;s configuration template %1</source>
-        <translation>Fel vid öppning av Valhallas konfigurationsmall %1</translation>
+        <location filename="../server/src/valhallamaster.cpp" line="172"/>
+        <location filename="../server/src/valhallamaster.cpp" line="179"/>
+        <source>Error reading Valhalla&apos;s configuration template %1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="201"/>
-        <source>Error reading Valhalla&apos;s configuration template</source>
-        <translation>Fel vid läsning av Valhallas konfigurationsmall</translation>
+        <location filename="../server/src/valhallamaster.cpp" line="183"/>
+        <source>Loaded Valhalla configuration template %1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="233"/>
+        <location filename="../server/src/valhallamaster.cpp" line="215"/>
         <source>Failed to load Valhalla configuration: %1</source>
         <translation>Kunde inte läsa in Valhallas konfiguration: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="271"/>
+        <location filename="../server/src/valhallamaster.cpp" line="258"/>
         <source>Exception in Valhalla: %1</source>
         <translation>Undantag i Valhalla: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="238"/>
+        <location filename="../server/src/valhallamaster.cpp" line="220"/>
         <source>Valhalla routing engine started</source>
         <translation>Valhallas ruttmotor startad</translation>
     </message>
@@ -2585,50 +1784,50 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../server/src/main.cpp" line="142"/>
+        <location filename="../server/src/main.cpp" line="129"/>
         <source>OSM Scout Server</source>
         <translation>OSM Scout Server</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="147"/>
+        <location filename="../server/src/main.cpp" line="135"/>
         <source>Versions of the used libraries</source>
         <translation>Versioner av de använda biblioteken</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="151"/>
+        <location filename="../server/src/main.cpp" line="140"/>
         <source>Do not output logs when running in console mode</source>
         <translation>Visa inte utdata från loggar, vid körning i konsolläge</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="156"/>
+        <location filename="../server/src/main.cpp" line="146"/>
         <source>Run the server in SystemD socket-activated mode</source>
         <translation>Kör servern i systemd, socket-aktiverat läge</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="161"/>
+        <location filename="../server/src/main.cpp" line="152"/>
         <source>Run the server in DBus activated mode</source>
         <translation>Kör servern i DBus-aktiverat läge</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="165"/>
+        <location filename="../server/src/main.cpp" line="157"/>
         <source>Listen for connection on configured port and start full server on activity</source>
         <translation>Lyssna efter anslutning på konfigurerad port och starta servern vid aktivitet</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="464"/>
-        <location filename="../server/src/main.cpp" line="472"/>
-        <location filename="../server/src/main.cpp" line="478"/>
-        <location filename="../server/src/main.cpp" line="484"/>
+        <location filename="../server/src/main.cpp" line="441"/>
+        <location filename="../server/src/main.cpp" line="448"/>
+        <location filename="../server/src/main.cpp" line="453"/>
+        <location filename="../server/src/main.cpp" line="459"/>
         <source>Failed to register DBus object: %1</source>
         <translation>Kunde inte registrera DBus-objekt: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="513"/>
+        <location filename="../server/src/main.cpp" line="490"/>
         <source>Failed to register DBus service: %1</source>
         <translation>Kunde inte registrera DBus-tjänst: %1</translation>
     </message>
     <message>
-        <location filename="../gui/src/main.cpp" line="108"/>
+        <location filename="../gui/src/main.cpp" line="106"/>
         <source>OSM Scout Server GUI</source>
         <translation>OSM Scout Server GUI</translation>
     </message>

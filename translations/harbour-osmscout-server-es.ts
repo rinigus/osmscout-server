@@ -19,8 +19,8 @@
     </message>
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="38"/>
-        <source>The server has to be used with the client program that is able to display maps, query for searches and display selected routes. The server is a thin layer exposing functionality of &lt;i&gt;libosmscout&lt;/i&gt;, &lt;i&gt;Mapnik&lt;/i&gt;, &lt;i&gt;Valhalla&lt;/i&gt;, &lt;i&gt;libpostal&lt;/i&gt;, &lt;i&gt;Geocoder-NLP&lt;/i&gt; and providing data for &lt;i&gt;Mapbox GL&lt;/i&gt; through web service. This server can be used as a drop-in replacement for online services providing maps.</source>
-        <translation>El servidor debe usarse junto al programa cliente que muestra los mapas, hace las búsquedas y muestra las rutas seleccionadas. El servidor es una capa fina que presenta la funcionalidad &lt;i&gt;libosmscout&lt;/i&gt;, &lt;i&gt;Mapnik&lt;/i&gt;, &lt;i&gt;Valhalla&lt;/i&gt;, &lt;i&gt;libpostal&lt;/i&gt;, &lt;i&gt;Geocoder-NLP&lt;/i&gt; y que proporciona datos para &lt;i&gt;Mapbox GL&lt;/i&gt; a través del servicio Web. Este servidor se puede usar en lugar de los servicios de mapas con conexión de datos.</translation>
+        <source>The server has to be used with the client program that is able to display maps, query for searches and display selected routes. The server is a thin layer exposing functionality of &lt;i&gt;Valhalla&lt;/i&gt;, &lt;i&gt;libpostal&lt;/i&gt;, &lt;i&gt;Geocoder-NLP&lt;/i&gt; and providing data for &lt;i&gt;Mapbox GL&lt;/i&gt; through web service. This server can be used as a drop-in replacement for online services providing maps.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="44"/>
@@ -88,17 +88,22 @@
         <translation>Agradecimientos</translation>
     </message>
     <message>
-        <location filename="../gui/qml/AboutPage.qml" line="135"/>
+        <location filename="../gui/qml/AboutPage.qml" line="89"/>
+        <source>This project originally started as a server for libosmscout.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../gui/qml/AboutPage.qml" line="136"/>
         <source>Version</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../gui/qml/AboutPage.qml" line="141"/>
+        <location filename="../gui/qml/AboutPage.qml" line="142"/>
         <source>is a server that provides offline map services</source>
         <translation>es un servidor que proporciona un servicio de mapas sin conexión</translation>
     </message>
     <message>
-        <location filename="../gui/qml/AboutPage.qml" line="145"/>
+        <location filename="../gui/qml/AboutPage.qml" line="146"/>
         <source>User&apos;s guide is available &lt;a href=&apos;https://rinigus.github.io/osmscout-server&apos;&gt;online&lt;/a&gt;</source>
         <translation>La guía de usuario está disponible &lt;a href=&apos;https://rinigus.github.io/osmscout-server/es&apos;&gt;online&lt;/a&gt;</translation>
     </message>
@@ -106,52 +111,32 @@
 <context>
     <name>AppSettings</name>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="348"/>
+        <location filename="../server/src/appsettings.cpp" line="235"/>
         <source>mph</source>
         <translation>mph</translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="348"/>
+        <location filename="../server/src/appsettings.cpp" line="235"/>
         <source>mi.</source>
         <translation>mi.</translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="350"/>
+        <location filename="../server/src/appsettings.cpp" line="237"/>
         <source>km/h</source>
         <translation>km/h</translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="350"/>
+        <location filename="../server/src/appsettings.cpp" line="237"/>
         <source>km</source>
         <translation>km</translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="385"/>
+        <location filename="../server/src/appsettings.cpp" line="267"/>
         <source>Default</source>
         <translation>Por defecto</translation>
     </message>
     <message>
-        <location filename="../server/src/appsettings.cpp" line="386"/>
-        <source>Recommended for raster tiles maps</source>
-        <translation>Recomendado para mapas de bits</translation>
-    </message>
-    <message>
-        <location filename="../server/src/appsettings.cpp" line="387"/>
-        <source>Recommended for vector and raster tiles maps</source>
-        <translation>Recomendado para mapas vectoriales y de bits</translation>
-    </message>
-    <message>
-        <location filename="../server/src/appsettings.cpp" line="388"/>
-        <source>&lt;i&gt;libosmscout&lt;/i&gt; with &lt;i&gt;Geocoder-NLP&lt;/i&gt;</source>
-        <translation>&lt;i&gt;libosmscout&lt;/i&gt; con &lt;i&gt;Geocoder-NLP&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <location filename="../server/src/appsettings.cpp" line="389"/>
-        <source>&lt;i&gt;libosmscout&lt;/i&gt;</source>
-        <translation>&lt;i&gt;libosmscout&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <location filename="../server/src/appsettings.cpp" line="390"/>
+        <location filename="../server/src/appsettings.cpp" line="269"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
@@ -254,112 +239,10 @@
     </message>
 </context>
 <context>
-    <name>DBMaster</name>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="39"/>
-        <source>Cannot create database object</source>
-        <translation>No es posible crear objeto en la base de datos</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="111"/>
-        <source>Opened OSM Scout database: %1</source>
-        <translation>Base de datos OSM Scout abierta: %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="113"/>
-        <source>Cannot open OSM Scout database: %1</source>
-        <translation>No es posible abrir la base de datos OSM Scout: %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="138"/>
-        <source>Cannot allocate Style config</source>
-        <translation>No es posible asignar la configuración del estilo</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="146"/>
-        <source>Cannot open style</source>
-        <translation>No es posible abrir estilo</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster.cpp" line="152"/>
-        <source>Loaded style</source>
-        <translation>Estilo cargado</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_map.cpp" line="95"/>
-        <source>Database is not open, cannot render a tile</source>
-        <translation>La base de datos no está abierta, no es posible renderizar una tesela</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="101"/>
-        <source>Database is not open, cannot route</source>
-        <translation>La base de datos no está abierta, no es posible crear la ruta</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="121"/>
-        <source>Cannot open routing database</source>
-        <translation>No es posible abrir la base de datos de rutas</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="158"/>
-        <source>There was an error while calculating the route!</source>
-        <translation>¡Se produjo un error al calcular la ruta!</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="168"/>
-        <source>Error during route conversion to points</source>
-        <translation>Error durante la conversión de la ruta a puntos</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="217"/>
-        <source>Start</source>
-        <translation>Inicio</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_route.cpp" line="218"/>
-        <source>Target</source>
-        <translation>Destino</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="276"/>
-        <source>Database is not open, cannot search</source>
-        <translation>La base de datos no está abierta, no es posible hacer la búsqueda</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="294"/>
-        <source>Error while parsing search string</source>
-        <translation>Error al analizar la cadena de búsqueda</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="301"/>
-        <source>Error while searching for location</source>
-        <translation>Error al buscar la localización</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="508"/>
-        <source>Search for reference point failed: cannot find</source>
-        <translation>Error en la busqueda del punto de referencia: no se pudo encontrar</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="533"/>
-        <source>Database is not open, cannot search for POI</source>
-        <translation>La base de datos no está abierta; no se pudo buscar POI</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="594"/>
-        <source>Cannot load data from database</source>
-        <translation>No es posible cargar los datos de la base de datos</translation>
-    </message>
-    <message>
-        <location filename="../server/src/dbmaster_search.cpp" line="694"/>
-        <source>Database is not open, cannot list POI types</source>
-        <translation>La base de datos no está abierta, no se pudo listar tipos de POI</translation>
-    </message>
-</context>
-<context>
     <name>DialogPL</name>
     <message>
         <location filename="../gui/qml/platform.kirigami/DialogPL.qml" line="26"/>
+        <location filename="../gui/qml/platform.kirigami6/DialogPL.qml" line="26"/>
         <location filename="../gui/qml/platform.lomiri/DialogPL.qml" line="33"/>
         <location filename="../gui/qml/platform.qtcontrols/DialogPL.qml" line="33"/>
         <source>Accept</source>
@@ -384,22 +267,21 @@
     <message>
         <location filename="../gui/qml/ElementCountryListItem.qml" line="115"/>
         <location filename="../gui/qml/ElementCountryListItem.qml" line="119"/>
-        <location filename="../gui/qml/ElementCountryListItem.qml" line="123"/>
         <source>Available</source>
         <translation>Disponible</translation>
     </message>
     <message>
-        <location filename="../gui/qml/ElementCountryListItem.qml" line="128"/>
+        <location filename="../gui/qml/ElementCountryListItem.qml" line="124"/>
         <source>Incompatible version</source>
         <translation>Versión incompatible</translation>
     </message>
     <message>
-        <location filename="../gui/qml/ElementCountryListItem.qml" line="132"/>
+        <location filename="../gui/qml/ElementCountryListItem.qml" line="128"/>
         <source>Subscribed</source>
         <translation>Suscrito</translation>
     </message>
     <message>
-        <location filename="../gui/qml/ElementCountryListItem.qml" line="137"/>
+        <location filename="../gui/qml/ElementCountryListItem.qml" line="133"/>
         <source>Size: %1 MB</source>
         <translation>Tamaño: %1 MB</translation>
     </message>
@@ -448,7 +330,7 @@
 <context>
     <name>ElementSelector</name>
     <message>
-        <location filename="../gui/qml/ElementSelector.qml" line="122"/>
+        <location filename="../gui/qml/ElementSelector.qml" line="121"/>
         <source>&lt;Not selected&gt;</source>
         <translation>&lt;No seleccionado&gt;</translation>
     </message>
@@ -456,34 +338,34 @@
 <context>
     <name>FileDownloader</name>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="364"/>
-        <location filename="../server/src/filedownloader.cpp" line="390"/>
+        <location filename="../server/src/filedownloader.cpp" line="329"/>
+        <location filename="../server/src/filedownloader.cpp" line="353"/>
         <source>Failed to download</source>
         <translation>Error al descargar</translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="365"/>
+        <location filename="../server/src/filedownloader.cpp" line="330"/>
         <source>Error code: %1</source>
         <translation>Código de error: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="372"/>
+        <location filename="../server/src/filedownloader.cpp" line="335"/>
         <source>Note that if download fails due to the file missing on the server, please consider checking for updates in Map Manager. When new maps are uploaded, the URL for each database is changed that can lead to such error until the local list of available maps is updated by Map Manager.</source>
         <translation>Cuando la descarga falla porque el archivo no está en el servidor, debes comprobar si hay actualizaciones en el gestor de mapas. Cuando se cargan nuevos mapas, la URL de cada base de datos cambia produciéndose este error, hasta que en el gestor de descargas se actualiza la lista local de mapas disponibles.</translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="391"/>
+        <location filename="../server/src/filedownloader.cpp" line="353"/>
         <source>Timeout</source>
         <translation>Tiempo de espera</translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="425"/>
-        <location filename="../server/src/filedownloader.cpp" line="445"/>
+        <location filename="../server/src/filedownloader.cpp" line="383"/>
+        <location filename="../server/src/filedownloader.cpp" line="402"/>
         <source>Error in processing downloaded data</source>
         <translation>Error al procesar los datos descargados</translation>
     </message>
     <message>
-        <location filename="../server/src/filedownloader.cpp" line="455"/>
+        <location filename="../server/src/filedownloader.cpp" line="409"/>
         <source>Error in processing downloaded data: could not start the program</source>
         <translation>Error al procesar los datos descargados: podría no iniciarse el programa</translation>
     </message>
@@ -509,64 +391,64 @@
 <context>
     <name>GeoMaster</name>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="113"/>
+        <location filename="../server/src/geomaster.cpp" line="107"/>
         <source>Cannot open geocoder database</source>
         <translation>No es posible abrir la base de datos del geocodificador</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="117"/>
+        <location filename="../server/src/geomaster.cpp" line="111"/>
         <source>Opened geocoder database</source>
         <translation>Base de datos del geocodificador abierta</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="86"/>
+        <location filename="../server/src/geomaster.cpp" line="82"/>
         <source>Selected country not available for geocoder: %1</source>
         <translation>El país seleccionado no está disponible para geocoder: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="99"/>
+        <location filename="../server/src/geomaster.cpp" line="94"/>
         <source>Countries used in search: </source>
         <translation>Países usados en la búsqueda: </translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="136"/>
+        <location filename="../server/src/geomaster.cpp" line="133"/>
         <source>libpostal using languages: %1</source>
         <translation>Idiomas que usa libpostal: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="141"/>
+        <location filename="../server/src/geomaster.cpp" line="136"/>
         <source>libpostal will use all covered languages</source>
         <translation>libpostal usará todos los idiomas cubiertos</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="263"/>
+        <location filename="../server/src/geomaster.cpp" line="254"/>
         <source>Any</source>
         <translation>Cualquiera</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="311"/>
-        <location filename="../server/src/geomaster.cpp" line="574"/>
+        <location filename="../server/src/geomaster.cpp" line="298"/>
+        <location filename="../server/src/geomaster.cpp" line="536"/>
         <source>Cannot open geocoding database: %1</source>
         <translation>No es posible abrir la base de datos de geocodificación: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="337"/>
+        <location filename="../server/src/geomaster.cpp" line="320"/>
         <source>Error parsing by libpostal, maybe libpostal databases are not available</source>
         <translation>Error de análisis de libpostal, quizás la base de datos de libpostal no está disponible</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="373"/>
+        <location filename="../server/src/geomaster.cpp" line="355"/>
         <source>Parsed query [%1]: %2</source>
         <translation>Consulta analizada [%1]: %2</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="384"/>
-        <location filename="../server/src/geomaster.cpp" line="621"/>
+        <location filename="../server/src/geomaster.cpp" line="365"/>
+        <location filename="../server/src/geomaster.cpp" line="577"/>
         <source>Error while searching with geocoder-nlp</source>
         <translation>Error al buscar con geocoder-nlp</translation>
     </message>
     <message>
-        <location filename="../server/src/geomaster.cpp" line="468"/>
+        <location filename="../server/src/geomaster.cpp" line="442"/>
         <source>Search for reference point failed: cannot find</source>
         <translation>Error en la búsqueda del punto de referencia: no se pudo encontrar</translation>
     </message>
@@ -637,17 +519,17 @@
 <context>
     <name>InfoHub</name>
     <message>
-        <location filename="../server/src/infohub.cpp" line="144"/>
+        <location filename="../server/src/infohub.cpp" line="112"/>
         <source>ERROR: </source>
         <translation>ERROR: </translation>
     </message>
     <message>
-        <location filename="../server/src/infohub.cpp" line="150"/>
+        <location filename="../server/src/infohub.cpp" line="117"/>
         <source>WARNING: </source>
         <translation>AVISO: </translation>
     </message>
     <message>
-        <location filename="../server/src/infohub.cpp" line="159"/>
+        <location filename="../server/src/infohub.cpp" line="125"/>
         <source>INFO: </source>
         <translation>INFO: </translation>
     </message>
@@ -701,27 +583,27 @@
 <context>
     <name>MapManager::DeleterThread</name>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="30"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="29"/>
         <source>Cleanup: %1 files to delete</source>
         <translation>Limpieza: %1 ficheros para borrar</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="36"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="33"/>
         <source>Error while deleting file:</source>
         <translation>Error al borrar el fichero:</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="37"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="34"/>
         <source>Cancelling the removal of remaining files.</source>
         <translation>Cancelando la eliminación de los ficheros restantes.</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="46"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="42"/>
         <source>Files left to remove: %1</source>
         <translation>Ficheros por eliminar: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager_deleterthread.cpp" line="51"/>
+        <location filename="../server/src/mapmanager_deleterthread.cpp" line="47"/>
         <source>Cleanup finished</source>
         <translation>Limpieza finalizada</translation>
     </message>
@@ -729,217 +611,212 @@
 <context>
     <name>MapManager::Manager</name>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="78"/>
+        <location filename="../server/src/mapmanager.cpp" line="72"/>
         <source>Could not allocate Map Manager features</source>
         <translation>No se han podido asignar las funciones al Gestor de mapas</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="129"/>
+        <location filename="../server/src/mapmanager.cpp" line="115"/>
         <source>Storage folder changed to %1</source>
         <translation>La carpeta de almacenamiento cambió a %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="136"/>
+        <location filename="../server/src/mapmanager.cpp" line="123"/>
         <source>Maps storage folder does not exist: %1</source>
         <translation>La carpeta de almacenamiento de mapas no existe: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="139"/>
+        <location filename="../server/src/mapmanager.cpp" line="125"/>
         <source>Maps storage folder path does not point to a directory: %1</source>
         <translation>La ruta de la carpeta de almacenamiento de mapas no apunta a un directorio: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="145"/>
+        <location filename="../server/src/mapmanager.cpp" line="130"/>
         <source>Maps storage folder is not writable, please adjust permissions for %1</source>
         <translation>La carpeta de almacenamiento de mapas no tiene permisos de escritura, por favor, modifica los permisos de %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="198"/>
-        <location filename="../server/src/mapmanager.cpp" line="200"/>
+        <location filename="../server/src/mapmanager.cpp" line="173"/>
+        <location filename="../server/src/mapmanager.cpp" line="175"/>
         <source>Failed to open the database for tracking downloaded files</source>
         <translation>Error al abrir la base de datos para el seguimiento de los ficheros descargados</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="201"/>
+        <location filename="../server/src/mapmanager.cpp" line="176"/>
         <source>Map Manager functionality would be disturbed</source>
         <translation>La funcionalidad del Gestor de mapas se ha alterado</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="263"/>
+        <location filename="../server/src/mapmanager.cpp" line="230"/>
         <source>Cannot create directory without any name</source>
         <translation>No es posible crear un directorio sin indicar un nombre</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="270"/>
+        <location filename="../server/src/mapmanager.cpp" line="237"/>
         <source>Error creating directory %1</source>
         <translation>Error al crear directorio %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="317"/>
+        <location filename="../server/src/mapmanager.cpp" line="271"/>
         <source>Address parsing language support</source>
         <translation>Soporte del idioma en el análisis de direcciones</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="350"/>
-        <location filename="../server/src/mapmanager.cpp" line="821"/>
-        <location filename="../server/src/mapmanager.cpp" line="950"/>
+        <location filename="../server/src/mapmanager.cpp" line="293"/>
+        <location filename="../server/src/mapmanager.cpp" line="721"/>
+        <location filename="../server/src/mapmanager.cpp" line="841"/>
         <source>Maps storage folder does not exist: </source>
         <translation>No existe la carpeta de almacenamieto de los mapas: </translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="359"/>
-        <location filename="../server/src/mapmanager.cpp" line="828"/>
+        <location filename="../server/src/mapmanager.cpp" line="301"/>
+        <location filename="../server/src/mapmanager.cpp" line="727"/>
         <source>No maps were requested</source>
         <translation>No se han solicitado mapas</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="380"/>
+        <location filename="../server/src/mapmanager.cpp" line="321"/>
         <source>No maps loaded: %1</source>
         <translation>No hay mapas cargados: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="855"/>
+        <location filename="../server/src/mapmanager.cpp" line="755"/>
         <source>%1: version of dataset for %2 is not supported</source>
         <translation>%1: la versión del conjunto de datos para %2 no es compatible</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="406"/>
+        <location filename="../server/src/mapmanager.cpp" line="346"/>
         <source>Missing dataset for %1: %2</source>
         <translation>Falta conjunto de datos para %1: %2</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="319"/>
-        <source>Mapnik World coastlines</source>
-        <translation>Costas del mundo de Mapnik</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanager.cpp" line="321"/>
+        <location filename="../server/src/mapmanager.cpp" line="273"/>
         <source>Mapbox GL World overlay</source>
         <translation>Capa del mundo de Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="323"/>
+        <location filename="../server/src/mapmanager.cpp" line="275"/>
         <source>Mapbox GL fonts</source>
         <translation>Fuentes de Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="453"/>
+        <location filename="../server/src/mapmanager.cpp" line="389"/>
         <source>Available country or territory: </source>
         <translation>País o territorio disponible: </translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="654"/>
+        <location filename="../server/src/mapmanager.cpp" line="570"/>
         <source>World</source>
         <translation>Mundo</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="718"/>
+        <location filename="../server/src/mapmanager.cpp" line="629"/>
         <source>Removing country from requested list: </source>
         <translation>Eliminando país de la lista solicitada: </translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="876"/>
+        <location filename="../server/src/mapmanager.cpp" line="773"/>
         <source>Missing data: </source>
         <translation>Faltan datos: </translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="956"/>
+        <location filename="../server/src/mapmanager.cpp" line="846"/>
         <source>No servers found to download the data from</source>
         <translation>No hay servidores de donde descargar los datos</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="979"/>
+        <location filename="../server/src/mapmanager.cpp" line="870"/>
         <source>Error starting the download of</source>
         <translation>Error al iniciar la descarga de</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="996"/>
+        <location filename="../server/src/mapmanager.cpp" line="889"/>
         <source>File downloaded:</source>
         <translation>Fichero descargado:</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1024"/>
+        <location filename="../server/src/mapmanager.cpp" line="913"/>
         <source>Could not register downloaded file in the tracking database</source>
         <translation>No se ha podido registrar el fichero descargado en la base de datos de seguimiento</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1025"/>
+        <location filename="../server/src/mapmanager.cpp" line="914"/>
         <source>File registration error</source>
         <translation>Error en fichero de registro</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1048"/>
-        <location filename="../server/src/mapmanager.cpp" line="1049"/>
+        <location filename="../server/src/mapmanager.cpp" line="934"/>
+        <location filename="../server/src/mapmanager.cpp" line="935"/>
         <source>Could not retrieve server URL</source>
         <translation>No se pudo recuperar URL del servidor</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1080"/>
+        <location filename="../server/src/mapmanager.cpp" line="961"/>
         <source>Download failed from %1</source>
         <translation>Error al descargar desde %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1116"/>
+        <location filename="../server/src/mapmanager.cpp" line="992"/>
         <source>List of countries: %L1 (D) / %L2 (W) MB</source>
         <translation>Lista de países: %L1 (D) / %L2 (W) MB</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1057"/>
+        <location filename="../server/src/mapmanager.cpp" line="943"/>
         <source>Downloading the list of countries</source>
         <translation>Descargando la lista de países</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1385"/>
+        <location filename="../server/src/mapmanager.cpp" line="1240"/>
         <source>Cannot check for updates due to missing list of provided countries. Download the list before checking for updates.</source>
         <translation>No es posible comprobar actualizaciones debido a que falta la lista de países provistos. Descarga la lista antes de comprobar actualizaciones.</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1127"/>
+        <location filename="../server/src/mapmanager.cpp" line="1001"/>
         <source>%1: %L2 (D) / %L3 (W) MB</source>
         <translation>%1: %L2 (D) / %L3 (W) MB</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="691"/>
+        <location filename="../server/src/mapmanager.cpp" line="603"/>
         <source>Add country or feature to requested list</source>
         <translation>Añadir país o funcionalidad a la lista solicitada</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1091"/>
+        <location filename="../server/src/mapmanager.cpp" line="970"/>
         <source>Download failed, dropping all downloads</source>
         <translation>Error en la descarga, cancelando todas las descargas</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1120"/>
+        <location filename="../server/src/mapmanager.cpp" line="996"/>
         <source>List of countries: %L1 (D) / %L2 (W)</source>
         <translation>Lista de países: %L1 (D) / %L2 (W)</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1140"/>
+        <location filename="../server/src/mapmanager.cpp" line="1019"/>
         <source>Unpacking files</source>
         <translation>Descomprimiendo archivos</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1142"/>
+        <location filename="../server/src/mapmanager.cpp" line="1021"/>
         <source>%1; Unpacking files</source>
         <translation>%1, Descomprimiendo archivos</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1168"/>
+        <location filename="../server/src/mapmanager.cpp" line="1044"/>
         <source>Stopping downloads</source>
         <translation>Deteniendo descargas</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1328"/>
+        <location filename="../server/src/mapmanager.cpp" line="1187"/>
         <source>Updating the distribution server URL</source>
         <translation>Actualizando URL del servidor de distribución</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1381"/>
+        <location filename="../server/src/mapmanager.cpp" line="1235"/>
         <source>Cannot check for updates due to missing maps storage folder</source>
         <translation>No se ha podido comprobar las actualizaciones debido a que falta la carpeta de almacenamiento de mapas</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanager.cpp" line="1383"/>
+        <location filename="../server/src/mapmanager.cpp" line="1237"/>
         <source>Cannot check for updates due to missing list of requested countries. Select countries before checking for updates.</source>
         <translation>No se han podido comprobar actualizaciones debido a que falta la lista de países solicitados. Selecciona los países antes de comprobar actualizaciones.</translation>
     </message>
@@ -947,127 +824,97 @@
 <context>
     <name>MapManagerFeature</name>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="36"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="33"/>
         <source>Error deleting Valhalla&apos;s tile directory %1</source>
         <translation>Error al borrar directorio de teselas de Valhalla %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="52"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="50"/>
         <source>Error while starting unpacking program</source>
         <translation>Error al iniciar programa de descompresión</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="63"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="57"/>
         <source>Error during unpacking Valhalla&apos;s package</source>
         <translation>Error al descomprimir el paquete de Valhalla</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="70"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="65"/>
         <source>Unpacked Valhalla&apos;s package: %1</source>
         <translation>Paquete de Valhalla descomprimido: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="76"/>
+        <location filename="../server/src/mapmanagerfeature_packtaskworker.cpp" line="72"/>
         <source>Failed to remove unnecessary file: %1</source>
         <translation>Error al eliminar fichero innecesario: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="237"/>
-        <source>Missing libosmscout maps</source>
-        <translation>Faltan mapas libosmscout</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="248"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="205"/>
         <source>Geocoder-NLP</source>
         <translation>Geocoder-NLP</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="256"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="209"/>
         <source>Missing geocoder-nlp dataset</source>
         <translation>Falta conjunto de datos geocoder-nlp</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="274"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="226"/>
         <source>Address parsing language support</source>
         <translation>Soporte del idioma en el análisis de direcciones</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="294"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="242"/>
         <source>Address parsing country-specific support</source>
         <translation>Soporte del país en el análisis de direcciones</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="327"/>
-        <source>Mapnik World coastlines</source>
-        <translation>Costas del mundo de Mapnik</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="335"/>
-        <source>Missing Mapnik World coastlines</source>
-        <translation>Faltan costas del mundo de Mapnik</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="347"/>
-        <source>Mapnik country-specific support</source>
-        <translation>Soporte de Mapnik al país indicado</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="355"/>
-        <source>Missing country-specific Mapnik dataset</source>
-        <translation>Falta conjunto de datos de Mapnik del país indicado</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="374"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="257"/>
         <source>Mapbox GL World overlay</source>
         <translation>Capa del mundo de Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="382"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="261"/>
         <source>Missing Mapbox GL World overlay</source>
         <translation>Falta capa del mundo de Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="399"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="274"/>
         <source>Mapbox GL fonts</source>
         <translation>Fuentes de Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="407"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="278"/>
         <source>Missing Mapbox GL fonts</source>
         <translation>Faltan fuentes de Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="420"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="289"/>
         <source>Mapbox GL country-specific support</source>
         <translation>Soporte de Mapbox GL al país indicado</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="428"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="293"/>
         <source>Missing country-specific Mapbox GL dataset</source>
         <translation>Falta conjunto de datos de Mapbox GL del país indicado</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="473"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="337"/>
         <source>Valhalla</source>
         <translation>Valhalla</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="481"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="340"/>
         <source>Missing Valhalla tiles</source>
         <translation>Faltan teselas de Valhalla</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="282"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="230"/>
         <source>Missing address language parsing dataset</source>
         <translation>Falta conjunto de datos del idioma en el análisis de direcciones</translation>
     </message>
     <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="224"/>
-        <source>OSM Scout library</source>
-        <translation>Librería OSM Scout</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapmanagerfeature.cpp" line="302"/>
+        <location filename="../server/src/mapmanagerfeature.cpp" line="247"/>
         <source>Missing country-specific address parsing dataset</source>
         <translation>Falta conjunto de datos del país en el análisis de direcciones</translation>
     </message>
@@ -1095,34 +942,24 @@
         <translation>Los ajustes de almacenamiento se configuran por perfil. Si quieres cambiar los ajustes de almacenamiento, configura el correspondiente perfil o elige el perfil &lt;i&gt;Personalizado&lt;/i&gt;.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="250"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="233"/>
         <source>Store datasets for Mapbox GL</source>
         <translation>Almacenar conjuntos de datos de Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="260"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="243"/>
         <source>Store datasets for geocoder-nlp with libpostal</source>
         <translation>Almacenar conjunto de datos para geocoder-nlp con libpostal</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="271"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="254"/>
         <source>Store datasets for Valhalla routing engine</source>
         <translation>Almacenar conjuntos de datos para el motor de cálculo de rutas Valhalla</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="272"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="255"/>
         <source>When selected, Valhalla datasets will be stored on device after downloading them. These datasets are required for using Valhalla as a routing engine.</source>
         <translation>Cuando se activa, los conjuntos de datos de Valhalla se almacenarán en el dispositivo tras su descarga. Estos conjuntos de datos son necesarios para usar Valhalla como motor de cálculo de rutas.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="281"/>
-        <source>Store datasets for libosmscout</source>
-        <translation>Almacenar conjuntos de datos de libosmscout</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="282"/>
-        <source>When selected, libosmscout datasets will be stored on device after downloading them. These datasets are required for rendering, search, or routing by libosmscout backend.</source>
-        <translation>Cuando se activa, los conjuntos de datos de libosmscout se almacenarán en el dispositivo tras su descarga. Estos conjuntos de datos son necesarios para el renderizado, búsqueda, o cálculo de rutas con el backend libosmscout.</translation>
     </message>
     <message>
         <location filename="../gui/qml/MapManagerPage.qml" line="45"/>
@@ -1185,24 +1022,14 @@
         <translation>Suscribir</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="251"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="234"/>
         <source>When selected, datasets with vector tiles in Mapbox GL format will be stored on device after downloading them. These datasets consist of World coastlines (about 12 MB), fonts (about 80 MB) and country-specific datasets.</source>
         <translation>Cuando se activa, los conjuntos de datos de teselas vectoriales en formato Mapbox GL se almacenarán en el dispositivo tras su descarga. Estos conjuntos de datos comprenden las costas del mundo (aprox. 12 MB), fuentes (aprox. 80 MB) y el conjunto de datos del país indicado.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="261"/>
+        <location filename="../gui/qml/MapManagerPage.qml" line="244"/>
         <source>When selected, libpostal-based geocoder datasets will be stored on device after downloading them. These datasets consist of language parsing dataset (about 700 MB) and country-specific datasets used for address parsing and lookup.</source>
         <translation>Cuando se activa, los conjuntos de datos del geocodificador basado en libpostal se almacenarán en el dispositivo tras su descarga. Estos conjuntos de datos comprenden el conjunto de datos del idioma de análisis (aprox. 700 MB) y el conjunto de datos del país indicado usado en el análisis de direcciones y búsqueda.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="233"/>
-        <source>Store datasets for Mapnik</source>
-        <translation>Almacenar conjuntos de datos de Mapnik</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapManagerPage.qml" line="234"/>
-        <source>When selected, datasets allowing rendering of maps with Mapnik will be stored on device after downloading them. These datasets consist of World coastlines (about 700 MB) and country-specific datasets used for rendering.</source>
-        <translation>Cuando se activa, los conjuntos de datos que permiten el renderizado de mapas con Mapnik se almacenarán en el dispositivo tras su descarga. Estos conjuntos de datos comprenden las costas del mundo (aprox. 700MB) y el conjunto de datos del país indicado usado para el renderizado.</translation>
     </message>
     <message>
         <location filename="../gui/qml/MapManagerPage.qml" line="157"/>
@@ -1213,135 +1040,59 @@
 <context>
     <name>MapboxGLMaster</name>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="120"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="116"/>
         <source>Failed to open Mapbox GL database: %1</source>
         <translation>Error al abrir base de datos de Mapbox GL: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="169"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="159"/>
         <source>Failed to run query in Mapbox GL database: %1</source>
         <translation>Error al ejecutar consulta en base de datos de Mapbox GL: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="220"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="204"/>
         <source>Failed to run query in Mapbox GL fonts database: %1</source>
         <translation>Error al ejecutar consulta en base de datos de fuentes de Mapbox GL: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="239"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="221"/>
         <source>Malformed Mapbox GL file request: %1/%2 [%3] [%4]</source>
         <translation>Solicitud de archivo Mapbox GL malformado: %1/%2 [%3][%4]</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="245"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="231"/>
         <source>Requested Mapbox GL file does not exist: %1 [%2]</source>
         <translation>El archivo Mapbox GL solicitado no existe: %1 [%2]</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="264"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="247"/>
         <source>Error opening Mapbox GL style template %1</source>
         <translation>Error al abrir plantilla de estilo de Mapbox GL %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="272"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="254"/>
         <source>Error reading Mapbox GL style template %1</source>
         <translation>Error al leer plantilla de estilo de Mapbox GL %1</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="291"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="271"/>
         <source>Error opening Mapbox GL sprite JSON</source>
         <translation>Error al abrir  JSON sprite de Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="299"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="278"/>
         <source>Error reading Mapbox GL sprite JSON</source>
         <translation>Error al leer JSON sprite de Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="317"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="294"/>
         <source>Error opening Mapbox GL sprite image</source>
         <translation>Error al abrir imagen sprite de Mapbox GL</translation>
     </message>
     <message>
-        <location filename="../server/src/mapboxglmaster.cpp" line="324"/>
+        <location filename="../server/src/mapboxglmaster.cpp" line="300"/>
         <source>Error reading Mapbox GL sprite image</source>
         <translation>Error al leer imagen sprite de Mapbox GL</translation>
-    </message>
-</context>
-<context>
-    <name>MapnikMaster</name>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="151"/>
-        <source>Problems with removing configuration directory used by Mapnik</source>
-        <translation>Problemas al eliminar el directorio de configuración usado por Mapnik</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="157"/>
-        <source>Cannot create configuration directory for Mapnik</source>
-        <translation>No es posible crear el directorio de configuración de Mapnik</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="176"/>
-        <source>Failed to create symbolic link to Mapnik configuration (%1)</source>
-        <translation>Error al crear enlace simbólico a la configuración de Mapnik (%1)</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="223"/>
-        <source>Failed to load Mapnik configuration: %1</source>
-        <translation>Error al cargar la configuración de Mapnik: %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="281"/>
-        <source>Cannot write Mapnik configuration file: %1</source>
-        <translation>No es posible escribir en el fichero de configuración de Mapnik: %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="292"/>
-        <source>Mapnik: adding %1</source>
-        <translation>Mapnik: añadiendo %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="370"/>
-        <source>Mapnik: failed to transform coordinates</source>
-        <translation>Mapnik: error al transformar coordenadas</translation>
-    </message>
-    <message>
-        <location filename="../server/src/mapnikmaster.cpp" line="386"/>
-        <source>Mapnik not available</source>
-        <translation>Mapnik no está disponible</translation>
-    </message>
-</context>
-<context>
-    <name>MapnikPage</name>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="26"/>
-        <source>Mapnik</source>
-        <translation>Mapnik</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="33"/>
-        <source>Mapnik can be used as a rendering backend to provide map tiles to the client programs</source>
-        <translation>Mapnik se puede utilizar como un backend de renderizado para proporcionar teselas de mapa a los programas cliente</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="42"/>
-        <source>Scale factor</source>
-        <translation>Factor de escala</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="43"/>
-        <source>Scale factor used to draw features on a map. On high resolution displays, such as phones, it is advantageous to use scale factors larger than 1. As a first estimate, it is suggested to use scale factor of 3-5 on mobile devices.</source>
-        <translation>Factor de escala usado para dibujar funcionalidades en un mapa. En pantallas de alta resolución, como los teléfonos, es conveniente usar factores de escala superiores a 1. Como primera estimación, se recomienda usar un factor de escala de 3-5 en dispositivos móviles.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="53"/>
-        <source>Buffer size in pixels</source>
-        <translation>Tamaño del búfer en pixeles</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/MapnikPage.qml" line="54"/>
-        <source>By increasing the size of the area which is used to load the data while rendering a tile, the renderer can improve label rendering by taking into account data from neighboring tiles. If you see too many cut labels, try to increase the buffer size. Note that large buffer sizes would slow down the rendering. The buffer size is scaled by the scaling factor to adjust for the increase in labels size.</source>
-        <translation>Al aumentar el tamaño del área usado para cargar los datos durante el renderizado de una tesela, el visualizador puede mejorar el renderizado de etiquetas al tener en cuenta los datos de las teselas colindantes. Si visualizas demasiadas etiquetas cortadas, prueba a aumentar el tamaño del búfer. Ten en cuenta que tamaños de búfer grandes hacen que el renderizado sea más lento. El tamaño del búfer se escala conforme al factor de escala para ajustar el aumento en el tamaño de las etiquetas.</translation>
     </message>
 </context>
 <context>
@@ -1403,265 +1154,10 @@
     </message>
 </context>
 <context>
-    <name>OSMScoutPage</name>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="26"/>
-        <source>OSM Scout &lt;i&gt;libosmscout&lt;/i&gt;</source>
-        <translation>OSM Scout &lt;i&gt;libosmscout&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="33"/>
-        <source>OSM Scout library (&lt;i&gt;libosmscout&lt;/i&gt;) can be used for drawing map, search, and routing</source>
-        <translation>La librería OSM Scout (&lt;i&gt;libosmscout&lt;/i&gt;) puede usarse para dibujar el mapa, las búsquedas, y el cálculo de rutas</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="37"/>
-        <source>Rendering</source>
-        <translation>Renderización</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="43"/>
-        <source>Font size</source>
-        <translation>Tamaño de la fuente</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="51"/>
-        <source>Style Sheet</source>
-        <translation>Hoja de estilos</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="52"/>
-        <source>Style sheet used to render the map tiles</source>
-        <translation>Hoja de estilos usado para el renderizado de mapas</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="58"/>
-        <source>Icons</source>
-        <translation>Iconos</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="59"/>
-        <source>Icons used to mark features on the map</source>
-        <translation>Iconos usados para marcar elementos en el mapa</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="67"/>
-        <source>Render sea</source>
-        <translation>Renderizado del mar</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="73"/>
-        <source>Draw background</source>
-        <translation>Dibujar fondo</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="77"/>
-        <source>Routing</source>
-        <translation>Ruta</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="82"/>
-        <source>Routing is calculated among the possible routes that comply with the cost limitation</source>
-        <translation>La asignación de la ruta se calcula entre las posibles rutas que cumplen con la limitación del coste</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="91"/>
-        <source>Cost factor</source>
-        <translation>Factor de coste</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="92"/>
-        <source>Cost factor is a component of a cost limit that is proportional to the geodesic distance between the route origin and the target</source>
-        <translation>El factor de coste es un componente del límite de coste proporcional a la distancia geodésica entre el origen de la ruta y el destino</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="101"/>
-        <source>Cost distance</source>
-        <translation>Distancia de coste</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="102"/>
-        <source>Cost distance is an offset of a cost limit</source>
-        <translation>La distancia de coste es una compensación del límite de coste</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="121"/>
-        <source>Routing speeds</source>
-        <translation>Velocidades de ruta</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="127"/>
-        <source>Speeds for different transportation modes (car, bicycle, walk) and at different road surfaces used when finding an optimal route</source>
-        <translation>Velocidades para los diferentes modos de transporte (coche, bicicleta, a pie) y las diferentes carreteras utilizadas al buscar la ruta óptima</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="133"/>
-        <source>Advanced rendering settings</source>
-        <translation>Ajustes avanzados del renderizado</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="142"/>
-        <source>Loaded area factor</source>
-        <translation>Factor del área cargada</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="143"/>
-        <source>By increasing the size of the area which is used to load the data while rendering a tile, the renderer can improve label rendering by taking into account data from neighboring tiles. Factor value of 1.0 corresponds to loading data that originates from the rendered tile only. The large value of the factor would decrease the rendering speed and increase RAM footprint of the server. Due to its impact on RAM, depending on your tile size, factors as small as 2 it may lead to filling up RAM of the device.</source>
-        <translation>Al aumentar el tamaño del área usado para cargar los datos durante el renderizado de una tesela, el visualizador puede mejorar el renderizado de etiquetas al tener en cuenta los datos de las teselas colindantes. El valor de factor 1.0 corresponde a los datos de carga originados únicamente para la tesela renderizada. Un valor alto del factor disminuiría la velocidad de renderizado y aumentaría la RAM del servidor. Debido al impacto sobre la memoria RAM, dependiendo del tamaño de la tesela, factores tan pequeños como 2 pueden conducir a llenar la memoria RAM del dispositivo.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="156"/>
-        <source>Cutoff zoom level</source>
-        <translation>Nivel mínimo de zoom</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMScoutPage.qml" line="157"/>
-        <source>At the specified zoom level, the map rendering algorithm will stop checking for labels in the neighboring tiles. Frequently, 14 is used as a cutoff zoom level. By setting it to a larger value, you could get more accurate label rendering at larger zoom levels. Note that the label rendering could significantly slow down the map rendering.</source>
-        <translation>En el nivel de zoom especificado, el algoritmo de renderizado del mapa detendrá la comprobación de etiquetas en las teselas colindantes. Normalmente se utiliza 14 como nivel mínimo de zoom. Con un valor más alto se podría conseguir un renderizado de etiquetas más preciso en niveles de zoom mayores. Ten en cuenta que el renderizado de etiquetas podría ralentizar considerablemente el renderizado de mapas.</translation>
-    </message>
-</context>
-<context>
-    <name>OSMSpeedPage</name>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="26"/>
-        <source>Routing speeds</source>
-        <translation>Velocidades de ruta</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="33"/>
-        <source>Transportation speeds used by OSM Scout library (&lt;i&gt;libosmscout&lt;/i&gt;) when calculating routes</source>
-        <translation>Velocidades de transporte usadas por la librería OSM Scout (&lt;i&gt;libosmscout&lt;/i&gt;) al calcular las rutas</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="40"/>
-        <source>Modes of transportation</source>
-        <translation>Modos de transporte</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="46"/>
-        <source>Maximal car speed</source>
-        <translation>Velocidad máxima del coche</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="47"/>
-        <source>This is a speed that is assumed to be never exceeded during calculations of the route</source>
-        <translation>Esta es la velocidad que se supone que nunca se excederá en los cálculos de la ruta</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="55"/>
-        <source>Expected speed of a bicycle</source>
-        <translation>Velocidad prevista de una bicicleta</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="63"/>
-        <source>Expected speed while walking</source>
-        <translation>Velocidad prevista cuando caminas</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="69"/>
-        <source>Car speed on different roads</source>
-        <translation>Velocidad del coche en diferentes carreteras</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="75"/>
-        <source>living street</source>
-        <translation>calle residencial</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="83"/>
-        <source>motorway</source>
-        <translation>autovía</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="91"/>
-        <source>motorway junction</source>
-        <translation>salida de autovía</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="99"/>
-        <source>motorway link</source>
-        <translation>enlace a autovía</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="107"/>
-        <source>motorway primary</source>
-        <translation>autovía principal</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="115"/>
-        <source>motorway trunk</source>
-        <translation>autovía troncal</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="123"/>
-        <source>primary</source>
-        <translation>carretera autonómica, km/n</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="131"/>
-        <source>primary link</source>
-        <translation>enlace a carretera autonómica</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="139"/>
-        <source>residential</source>
-        <translation>travesía</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="147"/>
-        <source>road</source>
-        <translation>carretera</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="155"/>
-        <source>roundabout</source>
-        <translation>rotonda</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="163"/>
-        <source>secondary</source>
-        <translation>carretera comarcal</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="171"/>
-        <source>secondary link</source>
-        <translation>enlace a carretera comarcal</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="179"/>
-        <source>service</source>
-        <translation>camino</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="187"/>
-        <source>tertiary</source>
-        <translation>carretera local</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="195"/>
-        <source>tertiary link</source>
-        <translation>enlace a carretera local</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="203"/>
-        <source>trunk</source>
-        <translation>carretera nacional</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="211"/>
-        <source>trunk link</source>
-        <translation>enlace a carretera nacional</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/OSMSpeedPage.qml" line="219"/>
-        <source>unclassified</source>
-        <translation>sin clasificar</translation>
-    </message>
-</context>
-<context>
     <name>PageListPL</name>
     <message>
         <location filename="../gui/qml/platform.kirigami/PageListPL.qml" line="58"/>
+        <location filename="../gui/qml/platform.kirigami6/PageListPL.qml" line="62"/>
         <source>Accept</source>
         <translation>Aceptar</translation>
     </message>
@@ -1670,6 +1166,8 @@
     <name>PagePL</name>
     <message>
         <location filename="../gui/qml/platform.kirigami/PagePL.qml" line="49"/>
+        <location filename="../gui/qml/platform.kirigami6/PagePL.qml" line="53"/>
+        <location filename="../gui/qml/platform.qtcontrols6/PagePL.qml" line="32"/>
         <source>Accept</source>
         <translation>Aceptar</translation>
     </message>
@@ -1678,315 +1176,108 @@
     <name>ProfilesPage</name>
     <message>
         <location filename="../gui/qml/ProfilesPage.qml" line="28"/>
-        <location filename="../gui/qml/ProfilesPage.qml" line="47"/>
+        <location filename="../gui/qml/ProfilesPage.qml" line="46"/>
         <source>Profile</source>
         <translation>Perfil</translation>
     </message>
     <message>
         <location filename="../gui/qml/ProfilesPage.qml" line="38"/>
-        <source>OSM Scout Server uses profiles to simplify the selection of backends and the sets of downloaded databases.&lt;br&gt;&lt;br&gt;Please select active profile.</source>
-        <translation>OSM Scout Server usa perfiles para simplificar la selección de backends y los conjuntos de bases de datos descargados.&lt;br&gt;&lt;br&gt;Selecciona el perfil activo.</translation>
+        <source>Profiles simplify the selection of services and downloaded datasets.&lt;br&gt;&lt;br&gt;Please select a profile.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../gui/qml/ProfilesPage.qml" line="92"/>
-        <source>Please note that some profiles maybe missing due to the packaging of OSM Scout Server.</source>
-        <translation>Ten en cuenta que podrían faltar algunos perfiles al generar el paquete de OSM Scout Server.</translation>
+        <location filename="../gui/qml/ProfilesPage.qml" line="55"/>
+        <source>The &lt;i&gt;Default&lt;/i&gt; profile provides &lt;i&gt;Mapbox GL&lt;/i&gt; vector tiles, uses &lt;i&gt;Geocoder-NLP&lt;/i&gt; to search for locations, and uses &lt;i&gt;Valhalla&lt;/i&gt; to calculate routes. This profile is recommended for map clients.&lt;br&gt;&lt;br&gt;With the &lt;i&gt;Custom&lt;/i&gt; profile, select the datasets for vector tiles, search, and routing in Map Manager storage settings. Disabling a dataset also disables the corresponding service.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../gui/qml/ProfilesPage.qml" line="56"/>
-        <source>&lt;i&gt;Default&lt;/i&gt; profile supports map applications using &lt;i&gt;Mapbox GL&lt;/i&gt; plugin, uses &lt;i&gt;Geocoder-NLP&lt;/i&gt; to search for locations, and &lt;i&gt;Valhalla&lt;/i&gt; to calculate the routes. This profile is a recommended one for new vector tile map clients.&lt;br&gt;&lt;br&gt;For users with map applications using traditional raster tiles, the recommended profile for raster tiles maps includes &lt;i&gt;Mapnik&lt;/i&gt; datasets and uses the same search and routing plugins as the &lt;i&gt;Default&lt;/i&gt; profile.&lt;br&gt;&lt;br&gt;For users wishing to use raster and vector tile map clients, the recommended profile combining vector and raster tiles includes &lt;i&gt;Mapbox GL&lt;/i&gt; datasets, supports map rendering into raster tiles by &lt;i&gt;Mapnik&lt;/i&gt;, and uses the same search and routing plugins as the &lt;i&gt;Default&lt;/i&gt; profile. Since this profile includes  data for multiple rendering backends, it has the largest storage requirements.&lt;br&gt;&lt;br&gt;The profile where &lt;i&gt;libosmscout&lt;/i&gt; is combined with &lt;i&gt;Geocoder-NLP&lt;/i&gt; has smaller storage requirements when compared to the default one. However, rendering of the maps and routing would be limited only to one territory. In addition, rendering quality is inferior and routing speed is slower when compared to the default profile.&lt;br&gt;&lt;br&gt;&lt;i&gt;libosmscout&lt;/i&gt; profile has the smallest storage requirements among all profiles. However, rendering of the maps, search, and routing would be limited only to one territory. In addition, rendering quality and search is inferior as well as routing speed is slower  when compared to the default profile.&lt;br&gt;&lt;br&gt;When using &lt;i&gt;Custom&lt;/i&gt; profile, Settings and Map Manager Storage are not set by profiles and should be specified by user. This profile allows to select rendering, search, and routing components individually. Note that the user is responsible for adjusting the settings to make them consistent between requirements of the used backends and storage.</source>
-        <translation>El perfil &lt;i&gt;Por defecto&lt;/i&gt; admite aplicaciones de mapas que usan el complemento &lt;i&gt;Mapbox GL&lt;/i&gt;, usa &lt;i&gt;Geocoder-NLP&lt;/i&gt; para buscar localizaciones, y &lt;i&gt;Valhalla&lt;/i&gt; para calcular rutas. Este es el perfil recomendado para los nuevos clientes de mapas vectoriales.&lt;br&gt;&lt;br&gt;Para usuarios de aplicaciones de mapas que usan las tradicionales teselas de mapas de bits, el perfil recomendado para mapas de bits incluye conjuntos de datos de &lt;i&gt;Mapnik&lt;/i&gt; y usa los mismos complementos de búsqueda y cálculo de rutas que el perfil &lt;i&gt;Por defecto&lt;/i&gt;.&lt;br&gt;&lt;br&gt;Para usuarios que quieren usar clientes de mapas con teselas vectoriales y de mapas de bits, el perfil recomendado que combina mapas vectoriales y mapas de bits incluye conjuntos de datos de &lt;i&gt;Mapbox GL&lt;/i&gt;, admite el renderizado de mapas con teselas de mapas de bits de &lt;i&gt;Mapnik&lt;/i&gt;, y usa los mismos complementos de búsqueda y cálculo de rutas que el perfil &lt;i&gt;Por defecto&lt;/i&gt;. Como este perfil incluye datos para varios backends de renderizado, requiere un mayor almacenamiento.&lt;br&gt;&lt;br&gt;El perfil que combina &lt;i&gt;libosmscout&lt;/i&gt; con &lt;i&gt;Geocoder-NLP&lt;/i&gt; requiere un menor almacenamiento que el perfil por defecto. Sin embargo, el renderizado de mapas y el cálculo de rutas está limitado a un sólo territorio. Además, la calidad del renderizado es inferior y el tiempo que tarda en calcular las rutas es superior al del perfil por defecto.&lt;br&gt;&lt;br&gt;El perfil &lt;i&gt;libosmscout&lt;/i&gt; es el perfil que requiere un menor almacenamiento entre todos los perfiles. Sin embargo, el renderizado de mapas, las búsquedas y el cálculo de rutas está limitado a un sólo territorio. Además, la calidad del renderizado y de las búsquedas es inferior a la vez que el tiempo que tarda en calcular las rutas es superior al del perfil por defecto.&lt;br&gt;&lt;br&gt;Si usas el perfil &lt;i&gt;Personalizado&lt;/i&gt;, los ajustes y el gestor de mapas no estarán configurados y debes ajustarlos. Este perfil permite seleccionar el renderizado, búsquedas y cálculo de rutas de forma individual. Ten en cuenta que el usuario es el responsable de los ajustes y de que éstos sean coherentes con los requerimientos del uso de backends y del almacenamiento.</translation>
+        <location filename="../gui/qml/ProfilesPage.qml" line="67"/>
+        <source>Some profiles may be unavailable depending on how OSM Scout Server was packaged.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
     <name>RequestMapper</name>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="74"/>
+        <location filename="../server/src/requestmapper.cpp" line="72"/>
         <source>Number of parallel worker threads: %1</source>
         <translation>Número de subprocesos de trabajo paralelo: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="79"/>
+        <location filename="../server/src/requestmapper.cpp" line="77"/>
         <source>Enable corresponding backend(s) using Profiles.</source>
         <translation>Activar los correspondientes backends usando Perfiles.</translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="372"/>
+        <location filename="../server/src/requestmapper.cpp" line="308"/>
         <source>Loading posted data for request %1</source>
         <translation>Cargando datos publicados de la solicitud %1</translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="392"/>
-        <source>Raster tiles are not available since Mapnik and libosmscout are disabled by selected profile or settings. %1</source>
-        <translation>Las teselas de mapas de bits no están disponibles porque Mapnik y libosmscout están desactivados por el perfil o los ajustes. %1</translation>
+        <location filename="../server/src/requestmapper.cpp" line="487"/>
+        <source>Search is not available since GeocoderNLP is disabled by selected profile or settings. %1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="465"/>
+        <location filename="../server/src/requestmapper.cpp" line="537"/>
+        <source>Nearby POI lookup is not available since GeocoderNLP is disabled by selected profile or settings. %1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../server/src/requestmapper.cpp" line="331"/>
         <source>Mapbox GL backend is disabled by selected profile or settings. %1</source>
         <translation>El backend de Mapbox GL está desactivado por el perfil o los ajustes. %1</translation>
     </message>
     <message>
-        <location filename="../server/src/requestmapper.cpp" line="633"/>
-        <source>Search is not available since GeocoderNLP and libosmscout are disabled by selected profile or settings. %1</source>
-        <translation>La búsqueda no está disponible porque GeocoderNLP y libosmscout están desactivados por el perfil o los ajustes. %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/requestmapper.cpp" line="689"/>
-        <source>Nearby POI lookup is not available since GeocoderNLP and libosmscout are disabled by selected profile or settings. %1</source>
-        <translation>La búsqueda de POI cercanos no está disponible porque GeocoderNLP y libosmscout están desactivados por el perfil o los ajustes. %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/requestmapper.cpp" line="838"/>
-        <location filename="../server/src/requestmapper.cpp" line="995"/>
-        <source>Routing is not available since Valhalla and libosmscout are disabled by selected profile or settings. %1</source>
-        <translation>El cálculo de rutas no está disponible porque Valhalla y libosmscout están desactivados por el perfil o los ajustes. %1</translation>
-    </message>
-    <message>
-        <location filename="../server/src/requestmapper.cpp" line="939"/>
+        <location filename="../server/src/requestmapper.cpp" line="673"/>
         <source>Routing and other Valhalla&apos;s services are not available since Valhalla is disabled by selected profile or settings. %1</source>
         <translation>El cálculo de rutas y otros servicios de Valhalla no están disponibles al estar Valhalla desactivado por el perfil seleccionado o los ajustes. %1</translation>
     </message>
 </context>
 <context>
-    <name>RoutingForHuman</name>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="92"/>
-        <source>Turn sharp left</source>
-        <translation>Gira fuertemente a la izquierda</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="94"/>
-        <source>Turn left</source>
-        <translation>Gira a la izquierda</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="96"/>
-        <source>Turn slightly left</source>
-        <translation>Gira ligeramente a la izquierda</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="98"/>
-        <source>Straight on</source>
-        <translation>Sigue recto</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="100"/>
-        <source>Turn slightly right</source>
-        <translation>Gira ligeramente a la derecha</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="102"/>
-        <source>Turn right</source>
-        <translation>Gira a la derecha</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="104"/>
-        <source>Turn sharp right</source>
-        <translation>Gira fuertemente a la derecha</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="119"/>
-        <source>Drive along %along%</source>
-        <translation>Continua por la %along%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="120"/>
-        <source>Start at %start%. Drive along %along%</source>
-        <translation>Comienza en %start%. Continua por la %along%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="127"/>
-        <source>Start at %start%</source>
-        <translation>Comienza en %start%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="175"/>
-        <source>At crossing (%crossingway%), %turncommand%</source>
-        <translation>Al cruzar (%crossingway%), %turncommand%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="244"/>
-        <source>Enter motorway %motorway%</source>
-        <translation>Incorpórate a la autovía %motorway%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="248"/>
-        <source>At crossing %crossing%, enter motorway %motorway%</source>
-        <translation>Al cruzar la %crossing%, incorpórate a la autovía %motorway%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="287"/>
-        <source>Change motorway to %to%</source>
-        <translation>Cambia la autovía a %to%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="290"/>
-        <source>Change motorway from %from%</source>
-        <translation>Cambia la autovía desde %from%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="293"/>
-        <source>Change motorway from %from% to %to%</source>
-        <translation>Cambia la autovía desde %from% a %to%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="298"/>
-        <location filename="../server/src/routingforhuman.cpp" line="384"/>
-        <source>At %motoName% (exit %motoRef%), %command%</source>
-        <translation>En %motoName% (salida %motoRef%), %command%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="304"/>
-        <location filename="../server/src/routingforhuman.cpp" line="390"/>
-        <source>At %motoName%, %command%</source>
-        <translation>En %motoName%, %command%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="356"/>
-        <source>Leave motorway into %into%</source>
-        <translation>Deja la autovía hacia %into%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="359"/>
-        <source>Leave motorway. %move%</source>
-        <translation>Deja la autovía. %move%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="362"/>
-        <location filename="../server/src/routingforhuman.cpp" line="369"/>
-        <source>Leave motorway %from%</source>
-        <translation>Deja la autovía %from%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="365"/>
-        <source>Leave motorway. %move% into %into%</source>
-        <translation>Deja la autovía. %move% hacia %into%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="373"/>
-        <source>Leave motorway %from%. %move%</source>
-        <translation>Deja la autovía %from%. %move%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="377"/>
-        <source>Leave motorway %from%. %move% into %into%</source>
-        <translation>Deja la autovía %from%. %move% hacia %into%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="405"/>
-        <source>Way changes name from %from% to %to%</source>
-        <translation>El nombre de la vía cambia de %from% a %to%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="409"/>
-        <source>Way changes name to %to%</source>
-        <translation>El nombre de la vía cambia a %to%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="167"/>
-        <source>Turn</source>
-        <translation>Gira</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="213"/>
-        <source>Leave roundabout (%num% exit) into street %street%</source>
-        <translation>Deja la rotonda (salida %num%) hacia la calle %street%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="217"/>
-        <source>Leave roundabout (%num% exit)</source>
-        <translation>Deja la rotonda (salida %num%)</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="188"/>
-        <source>Enter roundabout</source>
-        <translation>Entra en la rotonda</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="139"/>
-        <source>Target reached: %target%</source>
-        <translation>Has llegado a tu destino: %target%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="170"/>
-        <source>%turncommand% into %where%</source>
-        <translation>%turncommand% hacia %where%</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="192"/>
-        <source>At crossing %crossway%, enter roundabout</source>
-        <translation>Al cruzar la %crossing%, entra en la rotonda</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="209"/>
-        <source>Leave roundabout</source>
-        <translation>Deja la rotonda</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="209"/>
-        <source>exit</source>
-        <translation>salida</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="242"/>
-        <source>Enter motorway</source>
-        <translation>Entra en la autovía</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="285"/>
-        <source>Change motorway</source>
-        <translation>Cambia la autovía</translation>
-    </message>
-    <message>
-        <location filename="../server/src/routingforhuman.cpp" line="354"/>
-        <source>Leave motorway</source>
-        <translation>Deja la autovía</translation>
-    </message>
-</context>
-<context>
     <name>ServerController</name>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="54"/>
+        <location filename="../gui/src/servercontroller.cpp" line="42"/>
         <source>Activating server via network</source>
         <translation>Activando servidor a través de la red</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="74"/>
+        <location filename="../gui/src/servercontroller.cpp" line="59"/>
         <source>Server reached via network</source>
         <translation>Servidor detectado a través de la red</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="80"/>
+        <location filename="../gui/src/servercontroller.cpp" line="65"/>
         <source>Failed to reach server via network</source>
         <translation>No se pudo acceder al servidor a través de la red</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="89"/>
+        <location filename="../gui/src/servercontroller.cpp" line="72"/>
         <source>Activating server via DBus</source>
         <translation>Activando servidor vía DBus</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="103"/>
+        <location filename="../gui/src/servercontroller.cpp" line="84"/>
         <source>Server reached via DBus</source>
         <translation>Servidor detectado vía DBus</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="108"/>
+        <location filename="../gui/src/servercontroller.cpp" line="89"/>
         <source>Failed to reach server via DBus</source>
         <translation>No se pudo acceder al servidor vía DBus</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="114"/>
+        <location filename="../gui/src/servercontroller.cpp" line="94"/>
         <source>Starting server</source>
         <translation>Iniciando servidor</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="128"/>
+        <location filename="../gui/src/servercontroller.cpp" line="107"/>
         <source>Server stopped</source>
         <translation>Servidor detenido</translation>
     </message>
     <message>
-        <location filename="../gui/src/servercontroller.cpp" line="133"/>
+        <location filename="../gui/src/servercontroller.cpp" line="111"/>
         <source>Error starting server&lt;br&gt;Used path: %1</source>
         <translation>Error al iniciar servidor&lt;br&gt;Ruta usada: %1</translation>
     </message>
@@ -2119,56 +1410,29 @@
         <translation>Los backends activos se configuran por perfil. Si quieres cambiar el backend seleccionado, configura el perfil correspondiente o elige el perfil &lt;i&gt;Personalizado&lt;/i&gt;.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="173"/>
-        <source>Rendering</source>
-        <translation>Renderización</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="201"/>
-        <location filename="../gui/qml/SettingsPage.qml" line="215"/>
-        <source>Geocoder</source>
-        <translation>Geocodificador</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="237"/>
-        <location filename="../gui/qml/SettingsPage.qml" line="250"/>
-        <source>Routing Engine</source>
-        <translation>Motor de cálculo de rutas</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="266"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="168"/>
         <source>Backend settings</source>
         <translation>Ajustes del backend</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="324"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="208"/>
         <source>Valhalla</source>
         <translation>Valhalla</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="330"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="214"/>
         <source>Routing engine settings for &lt;i&gt;Valhalla&lt;/i&gt; backend</source>
         <translation>Ajustes del motor de cálculo de rutas para el backend &lt;i&gt;Valhalla&lt;/i&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="348"/>
-        <source>OSM Scout library</source>
-        <translation>Librería OSM Scout</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="300"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="184"/>
         <source>Geocoder-NLP</source>
         <translation>Geocoder-NLP</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="306"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="190"/>
         <source>Selection of languages used for address parsing and other settings of &lt;i&gt;geocoder-nlp&lt;/i&gt; backend</source>
         <translation>Selección de idiomas usados al analizar direcciones y otros ajustes del backend de &lt;i&gt;geocoder-nlp&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="277"/>
-        <source>Mapnik</source>
-        <translation>Mapnik</translation>
     </message>
     <message>
         <location filename="../gui/qml/SettingsPage.qml" line="148"/>
@@ -2181,94 +1445,37 @@
         <translation>Perfiles</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="179"/>
-        <source>Rendering backend is responsible for drawing the maps on raster tiles.</source>
-        <translation>El backend de renderizado es responsable de dibujar las teselas de mapas de bit.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="186"/>
-        <source>Renderer</source>
-        <translation>Visualizador</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="188"/>
-        <source>Mapnik (default)</source>
-        <translation>Mapnik (por defecto)</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="189"/>
-        <location filename="../gui/qml/SettingsPage.qml" line="218"/>
-        <location filename="../gui/qml/SettingsPage.qml" line="253"/>
-        <source>libosmscout</source>
-        <translation>libosmscout</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="207"/>
-        <source>Geocoder is responsible for resolving search requests. For that, it parses the search string and finds the corresponding objects on a map.</source>
-        <translation>El geocodificador es responsable de resolver las búsquedas solicitadas. Para ello, analiza las cadenas de búsqueda y busca los objetos correspondientes en un mapa.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="217"/>
-        <source>Geocoder-NLP (default)</source>
-        <translation>Geocoder-NLP (por defecto)</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="231"/>
-        <source>NB! If you select &lt;i&gt;Geocoder-NLP&lt;/i&gt;, please specify languages that should be used for address parsing in the backend settings below. Otherwise, the server could use large amounts of RAM.</source>
-        <translation>¡NB! Si seleccionas &lt;i&gt;Geocoder-NLP&lt;/i&gt;, especifica a continuación en los ajustes del backend los idiomas que deben usarse para analizar las direcciones. De no hacerlo, el servidor podría usar mucha RAM.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="243"/>
-        <source>Routing engine is responsible for calculating routes between origin and destination.</source>
-        <translation>El motor de cálculo de rutas es responsable de calcular rutas entre el origen y el destino.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="252"/>
-        <source>Valhalla (default)</source>
-        <translation>Valhalla (por defecto)</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="283"/>
-        <source>Map rendering settings for &lt;i&gt;mapnik&lt;/i&gt; backend</source>
-        <translation>Ajustes del renderizado de mapas para el backend de &lt;i&gt;mapnik&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="354"/>
-        <source>OSM Scout library (&lt;i&gt;libosmscout&lt;/i&gt;) settings. The library can be used for drawing maps, search, and routing.</source>
-        <translation>Ajustes de la librería OSM Scout (&lt;i&gt;libosmscout&lt;/i&gt;). La librería puede usarse para dibujar mapas, búsquedas y cálculo de rutas.</translation>
-    </message>
-    <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="360"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="219"/>
         <source>Miscellaneous</source>
         <translation>Otros</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="366"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="225"/>
         <source>Log info messages</source>
         <translation>Registro de mensajes info</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="367"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="226"/>
         <source>When disabled, INFO messages will not be logged in Events log. Exception is loading of the database which is shown always.</source>
         <translation>Cuando se desactiva, los mensajes INFO no se mostrarán en el registro de Eventos a excepción de la carga de la base de datos, que se muestra siempre.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="375"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="234"/>
         <source>Events log size</source>
         <translation>Tamaño del registro de Eventos</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="376"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="235"/>
         <source>Number of events shown in the main page</source>
         <translation>Número de eventos mostrados en la página principal</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="383"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="242"/>
         <source>Log messages into session log file</source>
         <translation>Mensajes en archivo de registro de sesión</translation>
     </message>
     <message>
-        <location filename="../gui/qml/SettingsPage.qml" line="384"/>
+        <location filename="../gui/qml/SettingsPage.qml" line="243"/>
         <source>When enabled, the messages are logged into a session log file. The log file is at .cache/harbour-osmscout-server directory. Use this setting only for debugging purposes. With this setting enabled, info messages will be logged and shown on events irrespective to the settings above. This allows you to temporary enable full logging and disable it when the required session log file was produced.</source>
         <translation>Cuando está activado, los mensajes se registran en un archivo de registro de sesión. El archivo de registro está en el directorio .cache/harbour-osmscout-server. Utiliza esta configuración sólo para fines de depuración. Con esta opción activada, los mensajes de información se registrarán y se mostrarán en eventos con independencia de los ajustes anteriores. Esto te permite activar temporalmente el registro completo y desactivarlo cuando el archivo de registro de sesión requerido se haya generado.</translation>
     </message>
@@ -2281,117 +1488,117 @@
         <translation>OSM Scout Server</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="53"/>
+        <location filename="../gui/qml/StartPage.qml" line="54"/>
         <source>Missing modules</source>
         <translation>Faltan módulos</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="71"/>
+        <location filename="../gui/qml/StartPage.qml" line="72"/>
         <source>&lt;i&gt;OSM Scout Server&lt;/i&gt; uses several modules that have to be installed separately for full functionality.&lt;br&gt;&lt;br&gt;Your device is missing the following module(s) that are required by the current profile:&lt;ul&gt;</source>
         <translation>&lt;i&gt;OSM Scout Server&lt;/i&gt; usa varios módulos que tienen que instalarse por separado para un funcionamiento completo.&lt;br&gt;&lt;br&gt;En tu dispositivo faltan los siguientes módulos necesarios para el perfil actual:&lt;ul&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="76"/>
+        <location filename="../gui/qml/StartPage.qml" line="77"/>
         <source>&lt;li&gt;OSM Scout Server Module: Fonts&lt;/li&gt;</source>
         <translation>&lt;li&gt;Módulo de OSM Scout Server: Fuentes&lt;/li&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="78"/>
+        <location filename="../gui/qml/StartPage.qml" line="79"/>
         <source>&lt;li&gt;OSM Scout Server Module: Route&lt;/li&gt;</source>
         <translation>&lt;li&gt;Módulo de OSM Scout Server: Ruta&lt;/li&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="97"/>
-        <location filename="../gui/qml/StartPage.qml" line="151"/>
-        <location filename="../gui/qml/StartPage.qml" line="186"/>
-        <location filename="../gui/qml/StartPage.qml" line="350"/>
+        <location filename="../gui/qml/StartPage.qml" line="98"/>
+        <location filename="../gui/qml/StartPage.qml" line="152"/>
+        <location filename="../gui/qml/StartPage.qml" line="187"/>
+        <location filename="../gui/qml/StartPage.qml" line="351"/>
         <source>Welcome</source>
         <translation>Bienvenido</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="105"/>
+        <location filename="../gui/qml/StartPage.qml" line="106"/>
         <source>Create default directory</source>
         <translation>Crear directorio por defecto</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="129"/>
+        <location filename="../gui/qml/StartPage.qml" line="130"/>
         <source>Creates directory&lt;br&gt;%1&lt;br&gt;and configures it for storing maps</source>
         <translation>Crea el directorio&lt;br&gt;%1&lt;br&gt;y lo configura para almacenar mapas</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="131"/>
+        <location filename="../gui/qml/StartPage.qml" line="132"/>
         <source>&lt;i&gt;OSM Scout Server&lt;/i&gt; is expected to be used with the downloaded maps. To manage the maps, the Server requires a separate folder. The files within that folder should be managed by the Server only. This includes deleting all files within that folder when requested by you during cleanup or map updates.&lt;br&gt;&lt;br&gt;Please &lt;b&gt;allocate separate, empty folder&lt;/b&gt; for OSM Scout Server. For that, create a new folder in a file manager or using command line and then select this folder in &lt;i&gt;Settings&lt;/i&gt; (pulley menu).&lt;br&gt;&lt;br&gt;Alternatively, the directory can be created and setup automatically at &lt;br&gt;%1&lt;br&gt;by pressing a button below</source>
         <translation>Se espera que &lt;i&gt;OSM Scout Server&lt;/i&gt; sea utilizado con los mapas descargados. Para administrar los mapas, el servidor necesita una carpeta propia. Los archivos de esa carpeta solo serán administrados por el servidor. Esto incluye la eliminación de todos los archivos al solicitar la limpieza o actualización de los mapas. &lt;br&gt;&lt;br&gt;Por favor, &lt;b&gt;asigna una carpeta vacía e independiente&lt;/b&gt; para OSM Scout Server. Para ello, crea una nueva carpeta usando un gestor de archivos o la línea de comandos y selecciona esa carpeta en &lt;i&gt;Ajustes&lt;/i&gt; (menú deslizante). Alternativamente, el directorio puede crearse y configurarse automáticamente en &lt;br&gt;%1&lt;br&gt; pulsando el botón de abajo</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="190"/>
+        <location filename="../gui/qml/StartPage.qml" line="191"/>
         <source>There are no maps available yet. After subscribing them, you have to start downloads. Downloads can be started using &lt;i&gt;Map Manager&lt;/i&gt;  (pulley menu).</source>
         <translation>No hay mapas disponibles aún. Después de añadir suscripciones tienes que iniciar las descargas. Las descargas pueden iniciarse usando el &lt;i&gt;Gestor de mapas&lt;/i&gt; (menú deslizante).</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="237"/>
+        <location filename="../gui/qml/StartPage.qml" line="238"/>
         <source>Warning</source>
         <translation>Aviso</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="241"/>
+        <location filename="../gui/qml/StartPage.qml" line="242"/>
         <source>You have not specified languages used for parsing addresses by Geocoder-NLP. As a result, all known languages are used and you could experience very large RAM consumption. Such large RAM usage could lead to the OSM Scout Server being killed by the kernel. &lt;br&gt;&lt;br&gt;To specify languages used for address parsing, either select languages below or go to &lt;i&gt;Settings&lt;/i&gt; (pulley menu) and select languages as a part of &lt;i&gt;Geocoder-NLP&lt;/i&gt; settings.</source>
         <translation>No has especificado los idiomas que se usarán en el análisis de direcciones con Geocoder-NLP. Como resultado, se usarán todos los idiomas conocidos y podrías experimentar un consumo muy alto de RAM. Un consumo tan alto de RAM podría hacer que el kernel finalizara la aplicación OSM Scout Server. &lt;br&gt;&lt;br&gt;Para especificar los idiomas usados en el análisis de direcciones, selecciona los idiomas abajo o ve a &lt;i&gt;Ajustes&lt;/i&gt; (menú deslizante) y selecciona los idiomas como parte de los ajustes de &lt;i&gt;Geocoder-NLP&lt;/i&gt;.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="262"/>
+        <location filename="../gui/qml/StartPage.qml" line="263"/>
         <source>Map</source>
         <translation>Mapa</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="302"/>
+        <location filename="../gui/qml/StartPage.qml" line="303"/>
         <source>Status</source>
         <translation>Estado</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="311"/>
+        <location filename="../gui/qml/StartPage.qml" line="312"/>
         <source>OSM Scout Server not running</source>
         <translation>OSM Scout Server no está ejecutándose</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="314"/>
+        <location filename="../gui/qml/StartPage.qml" line="315"/>
         <source>Jobs in a queue</source>
         <translation>Trabajos en cola</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="315"/>
+        <location filename="../gui/qml/StartPage.qml" line="316"/>
         <source>Idle</source>
         <translation>Inactivo</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="326"/>
+        <location filename="../gui/qml/StartPage.qml" line="327"/>
         <source>Events</source>
         <translation>Eventos</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="410"/>
+        <location filename="../gui/qml/StartPage.qml" line="411"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="352"/>
-        <location filename="../gui/qml/StartPage.qml" line="378"/>
-        <location filename="../gui/qml/StartPage.qml" line="387"/>
+        <location filename="../gui/qml/StartPage.qml" line="353"/>
+        <location filename="../gui/qml/StartPage.qml" line="379"/>
+        <location filename="../gui/qml/StartPage.qml" line="388"/>
         <source>Next</source>
         <translation>Siguiente</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="359"/>
+        <location filename="../gui/qml/StartPage.qml" line="360"/>
         <source>OSM Scout Server is a part of the solution allowing you to have offline maps on device. With this server, you could download the maps to your device and use the downloaded data to locally render maps, search for addresses and POIs, and calculate the routes. Such operations requires server and an additional client accessing the server to run simultaneously on the device.&lt;br&gt;&lt;br&gt;This wizard will help you to select the backends used by the server and the specify languages for parsing your search requests.&lt;br&gt;&lt;br&gt;Please choose &apos;Next&apos; to start configuration.</source>
         <translation>OSM Scout Server es una parte de la solución que te permite tener mapas sin conexión en el dispositivo. Con este servidor, puedes descargar los mapas en tu dispositivo y utilizar los datos descargados para procesar mapas localmente, buscar direcciones y POIs, y calcular rutas. Tales operaciones requieren que el servidor y un cliente adicional que accede al servidor se ejecuten simultáneamente en el dispositivo. &lt;br&gt;&lt;br&gt;Este asistente te ayudará a seleccionar los backends que usará el servidor y a especificar los idiomas que se usarán en el análisis de tus solicitudes de búsqueda.&lt;br&gt;&lt;br&gt;Selecciona &apos;Siguiente&apos; para iniciar la configuración.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="80"/>
+        <location filename="../gui/qml/StartPage.qml" line="81"/>
         <source>&lt;/ul&gt;&lt;br&gt;Please install missing modules. After installation of the module(s), please restart OSM Scout Server.</source>
         <translation>&lt;/ul&gt;&lt;br&gt;Instala los módulos que faltan. Después de instalar los módulos, reinicia OSM Scout Server.</translation>
     </message>
     <message>
-        <location filename="../gui/qml/StartPage.qml" line="155"/>
+        <location filename="../gui/qml/StartPage.qml" line="156"/>
         <source>With the storage folder selected and available, the next step is to get some maps. For that, you can select and download maps using &lt;i&gt;Map Manager&lt;/i&gt;  (see menu).</source>
         <translation>Una vez que has seleccionado y está disponible la carpeta de almacenamiento, el siguiente paso es obtener algunos mapas. Para ello, selecciona y descarga los mapas usando &lt;i&gt;Gestor de mapas&lt;/i&gt;  (ver menú).</translation>
     </message>
@@ -2399,12 +1606,12 @@
 <context>
     <name>SystemDService</name>
     <message>
-        <location filename="../server/src/systemdservice.cpp" line="117"/>
+        <location filename="../server/src/systemdservice.cpp" line="126"/>
         <source>Cannot create or change to directory: %1</source>
         <translation>No es posible crear o cambiar al directorio: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/systemdservice.cpp" line="127"/>
+        <location filename="../server/src/systemdservice.cpp" line="135"/>
         <source>Cannot find OSM Scout Server in the PATH</source>
         <translation>No es posible encontrar OSM Scout Server en la ruta</translation>
     </message>
@@ -2449,15 +1656,6 @@
     </message>
 </context>
 <context>
-    <name>This</name>
-    <message>
-        <location filename="../gui/qml/AboutPage.qml" line="28"/>
-        <source/>
-        <comment>is a special message that shouldn't be translated</comment>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>UpdatesFound</name>
     <message>
         <location filename="../gui/qml/UpdatesFound.qml" line="27"/>
@@ -2483,12 +1681,12 @@
 <context>
     <name>ValhallaMapMatcher</name>
     <message>
-        <location filename="../server/src/valhallamapmatcher.cpp" line="66"/>
+        <location filename="../server/src/valhallamapmatcher.cpp" line="61"/>
         <source>Map matching requested: mode=%1</source>
         <translation>Coincidencia de mapa solicitada: modo=%1</translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamapmatcher.cpp" line="262"/>
+        <location filename="../server/src/valhallamapmatcher.cpp" line="263"/>
         <source>Map matching mode %1 is not supported</source>
         <translation>Modo coincidencia de mapa %1 no soportado</translation>
     </message>
@@ -2496,7 +1694,7 @@
 <context>
     <name>ValhallaMapMatcherDBus</name>
     <message>
-        <location filename="../server/src/valhallamapmatcherdbus.cpp" line="88"/>
+        <location filename="../server/src/valhallamapmatcherdbus.cpp" line="77"/>
         <source>Closing map matching service for DBus client %1</source>
         <translation>Cerrando servicio de coincidencia de mapa para cliente DBus %1</translation>
     </message>
@@ -2504,27 +1702,28 @@
 <context>
     <name>ValhallaMaster</name>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="193"/>
-        <source>Error opening Valhalla&apos;s configuration template %1</source>
-        <translation>Error al abrir la plantilla de configuración de Valhalla %1</translation>
+        <location filename="../server/src/valhallamaster.cpp" line="172"/>
+        <location filename="../server/src/valhallamaster.cpp" line="179"/>
+        <source>Error reading Valhalla&apos;s configuration template %1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="201"/>
-        <source>Error reading Valhalla&apos;s configuration template</source>
-        <translation>Error al leer la plantilla de configuración de Valhalla</translation>
+        <location filename="../server/src/valhallamaster.cpp" line="183"/>
+        <source>Loaded Valhalla configuration template %1</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="233"/>
+        <location filename="../server/src/valhallamaster.cpp" line="215"/>
         <source>Failed to load Valhalla configuration: %1</source>
         <translation>Error al cargar configuración de Valhalla: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="271"/>
+        <location filename="../server/src/valhallamaster.cpp" line="258"/>
         <source>Exception in Valhalla: %1</source>
         <translation>Excepción en Valhalla: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/valhallamaster.cpp" line="238"/>
+        <location filename="../server/src/valhallamaster.cpp" line="220"/>
         <source>Valhalla routing engine started</source>
         <translation>El motor de cálculo de rutas Valhalla se ha iniciado</translation>
     </message>
@@ -2585,50 +1784,50 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../server/src/main.cpp" line="142"/>
+        <location filename="../server/src/main.cpp" line="129"/>
         <source>OSM Scout Server</source>
         <translation>OSM Scout Server</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="147"/>
+        <location filename="../server/src/main.cpp" line="135"/>
         <source>Versions of the used libraries</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="151"/>
+        <location filename="../server/src/main.cpp" line="140"/>
         <source>Do not output logs when running in console mode</source>
         <translation>No generar registros cuando se está ejecutándo en modo consola</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="156"/>
+        <location filename="../server/src/main.cpp" line="146"/>
         <source>Run the server in SystemD socket-activated mode</source>
         <translation>Ejecutar el servidor en modo SystemD socket-activado</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="161"/>
+        <location filename="../server/src/main.cpp" line="152"/>
         <source>Run the server in DBus activated mode</source>
         <translation>Ejecutar el servidor en modo DBus activado</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="165"/>
+        <location filename="../server/src/main.cpp" line="157"/>
         <source>Listen for connection on configured port and start full server on activity</source>
         <translation>Escucha la conexión en el puerto configurado e inicia el servidor durante la actividad</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="464"/>
-        <location filename="../server/src/main.cpp" line="472"/>
-        <location filename="../server/src/main.cpp" line="478"/>
-        <location filename="../server/src/main.cpp" line="484"/>
+        <location filename="../server/src/main.cpp" line="441"/>
+        <location filename="../server/src/main.cpp" line="448"/>
+        <location filename="../server/src/main.cpp" line="453"/>
+        <location filename="../server/src/main.cpp" line="459"/>
         <source>Failed to register DBus object: %1</source>
         <translation>No se pudo registrar objeto DBus: %1</translation>
     </message>
     <message>
-        <location filename="../server/src/main.cpp" line="513"/>
+        <location filename="../server/src/main.cpp" line="490"/>
         <source>Failed to register DBus service: %1</source>
         <translation>No se pudo registrar servicio DBus: %1</translation>
     </message>
     <message>
-        <location filename="../gui/src/main.cpp" line="108"/>
+        <location filename="../gui/src/main.cpp" line="106"/>
         <source>OSM Scout Server GUI</source>
         <translation>GUI de OSM Scout Server</translation>
     </message>
