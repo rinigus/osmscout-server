@@ -7,8 +7,6 @@ git clone --branch "${version}" --depth 1 https://github.com/openvenues/libposta
 cd /tmp/libpostal
 ./bootstrap.sh
 ./configure --datadir=/usr/local/share/libpostal --disable-data-download
-make -C src -j"$(nproc)" libpostal.la
-make -C src install-libLTLIBRARIES install-pkgincludeHEADERS
-make install-pkgconfigDATA
-rm -f /usr/local/lib/libpostal.a /usr/local/lib/libpostal.la
+make -j"$(nproc)"
+make install
 rm -rf /tmp/libpostal
