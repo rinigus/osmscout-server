@@ -46,11 +46,12 @@ set(CMAKE_AUTORCC ON)
 include(GNUInstallDirs)
 
 if(FLAVOR STREQUAL "uuitk" OR FLAVOR STREQUAL "lomiri")
-  # Click apps run from their package root, where binaries and data are local.
-  set(SCOUT_RUNTIME_BINDIR ".")
+  # Click apps run from their package root, where data is local and binaries
+  # are installed to CLICK_PATH (on PATH at runtime).
+  set(SCOUT_RUNTIME_SERVER_EXE "${APP_NAME}")
   set(SCOUT_RUNTIME_DATADIR "./${CMAKE_INSTALL_DATAROOTDIR}/${APP_NAME}")
 else()
-  set(SCOUT_RUNTIME_BINDIR "${CMAKE_INSTALL_FULL_BINDIR}")
+  set(SCOUT_RUNTIME_SERVER_EXE "${CMAKE_INSTALL_FULL_BINDIR}/${APP_NAME}")
   set(SCOUT_RUNTIME_DATADIR "${CMAKE_INSTALL_FULL_DATAROOTDIR}/${APP_NAME}")
 endif()
 

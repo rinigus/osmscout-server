@@ -9,7 +9,6 @@ ignore_review_errors: true
 builder: cmake
 build_args:
 - -DFLAVOR=lomiri
-- -DCMAKE_PREFIX_PATH=${LIBPOSTAL_LIB_INSTALL_DIR}/usr/local;${VALHALLA_LIB_INSTALL_DIR}/usr
 env_vars:
   PKG_CONFIG_PATH: ${LIBPOSTAL_LIB_INSTALL_DIR}/usr/local/lib/pkgconfig:${VALHALLA_LIB_INSTALL_DIR}/usr/lib/${ARCH_TRIPLET}/pkgconfig
 postbuild:
@@ -56,6 +55,8 @@ libraries:
   libpostal:
     builder: custom
     build: ${ROOT}/packaging/click/build-libpostal.sh
+    postbuild:
+    - sed -i 's|^prefix=.*|prefix=${INSTALL_DIR}/usr/local|' ${INSTALL_DIR}/usr/local/lib/pkgconfig/libpostal.pc
 
     dependencies_host:
     - libtool
@@ -76,6 +77,8 @@ libraries:
 
     postbuild:
     - sed -i 's/boost_filesystem[^ ]*/boost_filesystem/g' \
+        ${INSTALL_DIR}/usr/lib/${ARCH_TRIPLET}/pkgconfig/libvalhalla.pc
+    - sed -i -e 's|^prefix=.*|prefix=${INSTALL_DIR}/usr|' -e 's|^exec_prefix=.*|exec_prefix=${INSTALL_DIR}/usr|' \
         ${INSTALL_DIR}/usr/lib/${ARCH_TRIPLET}/pkgconfig/libvalhalla.pc
     - cp -r ${SRC_DIR}/third_party/date/include/date ${INSTALL_DIR}/usr/include/
 
