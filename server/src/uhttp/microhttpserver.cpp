@@ -161,6 +161,8 @@ MicroHTTP::Server::Server(ServiceBase *service, struct sockaddr_in &server_addre
 #endif
     m_service(service) {
   int port = 12345; // ignored in practice
+  // POST bodies are parsed as JSON on the libmicrohttpd thread.
+  const size_t thread_stack_size = 8 * 1024 * 1024;
 
   // Listen on specified address only
   if (socket_fd < 0) { // regular application
@@ -170,6 +172,8 @@ MicroHTTP::Server::Server(ServiceBase *service, struct sockaddr_in &server_addre
                                 NULL,
                                 answer_to_connection,
                                 this,
+                                MHD_OPTION_THREAD_STACK_SIZE,
+                                thread_stack_size,
                                 MHD_OPTION_SOCK_ADDR,
                                 &server_address,
                                 MHD_OPTION_CONNECTION_LIMIT,
@@ -188,6 +192,8 @@ MicroHTTP::Server::Server(ServiceBase *service, struct sockaddr_in &server_addre
                                 NULL,
                                 answer_to_connection,
                                 this,
+                                MHD_OPTION_THREAD_STACK_SIZE,
+                                thread_stack_size,
                                 MHD_OPTION_LISTEN_SOCKET,
                                 socket_fd,
                                 MHD_OPTION_CONNECTION_LIMIT,
