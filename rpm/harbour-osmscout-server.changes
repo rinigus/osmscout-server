@@ -5,6 +5,17 @@
 # * date Author's Name <author's email> version-release
 # - Summary of changes
 
+* Tue Dec 29 2026 rinigus <rinigus.git@gmail.com> 4.0.0-1
+- Add Qt 6 support with Kirigami 6 and Qt Quick Controls 6 interfaces
+- Support Valhalla 3.4.0–3.9.3; add tools for testing future releases
+- Fix stack exhaustion when parsing deeply nested JSON
+- [ubuntu touch] Fix build dependencies and Lomiri binary path [jonnius]
+- Remove Mapnik and libosmscout backends
+- [sfos] Drop Jolla Harbour support
+- Switch the build system to CMake
+- Revise map import scripts to use Podman, support separate Nominatim imports, and parallelize map packaging
+- Update translations and development tooling
+
 * Sat May 30 2026 rinigus <rinigus.git@gmail.com> 3.1.7-1
 - [sfos] Workaround for SFOS 5.1
 

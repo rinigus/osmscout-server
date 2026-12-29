@@ -39,7 +39,22 @@
   </screenshot>
  </screenshots>
  <metadata_license>CC-BY-SA-3.0</metadata_license>
- <releases>
+  <releases>
+    <release version="4.0.0" date="2026-12-29">
+      <description>
+        <ul>
+         <li>Add Qt 6 support with Kirigami 6 and Qt Quick Controls 6 interfaces</li>
+         <li>Support Valhalla 3.4.0–3.9.3; add tools for testing future releases</li>
+         <li>Fix stack exhaustion when parsing deeply nested JSON</li>
+         <li>[ubuntu touch] Fix build dependencies and Lomiri binary path [jonnius]</li>
+         <li>Remove Mapnik and libosmscout backends</li>
+         <li>[sfos] Drop Jolla Harbour support</li>
+         <li>Switch the build system to CMake</li>
+         <li>Revise map import scripts to use Podman, support separate Nominatim imports, and parallelize map packaging</li>
+         <li>Update translations and development tooling</li>
+        </ul>
+      </description>
+    </release>
    <release version="3.1.6" date="2025-10-15">
      <description>
        <ul>
