@@ -35,6 +35,7 @@ RUN dnf install -y \
         qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtpositioning-devel \
         qt6-qttools-devel qt6-qtwayland sqlite-devel sudo systemd-devel \
         which zlib-devel \
+    && dnf install -y --setopt=install_weak_deps=False plasma-integration \
     && printf '%s\n' /usr/local/lib /usr/local/lib64 > /etc/ld.so.conf.d/osmscout-local.conf \
     && ldconfig \
     && dnf clean all
