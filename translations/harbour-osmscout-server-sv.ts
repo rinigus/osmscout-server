@@ -20,7 +20,7 @@
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="38"/>
         <source>The server has to be used with the client program that is able to display maps, query for searches and display selected routes. The server is a thin layer exposing functionality of &lt;i&gt;Valhalla&lt;/i&gt;, &lt;i&gt;libpostal&lt;/i&gt;, &lt;i&gt;Geocoder-NLP&lt;/i&gt; and providing data for &lt;i&gt;Mapbox GL&lt;/i&gt; through web service. This server can be used as a drop-in replacement for online services providing maps.</source>
-        <translation type="unfinished"/>
+        <translation>Servern måste användas med ett klientprogram som kan visa kartor, utföra sökningar och visa beräknade rutter. Servern är ett tunt lager som exponerar funktionaliteten i &lt;i&gt;Valhalla&lt;/i&gt;, &lt;i&gt;libpostal&lt;/i&gt;, &lt;i&gt;Geocoder-NLP&lt;/i&gt; och tillhandahåller data för &lt;i&gt;Mapbox GL&lt;/i&gt; genom webbtjänst. Denna server kan användas som ersättning för de online-tjänster som tillhandahåller kartor.</translation>
     </message>
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="44"/>
@@ -90,7 +90,7 @@
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="89"/>
         <source>This project originally started as a server for libosmscout.</source>
-        <translation type="unfinished"/>
+        <translation>Detta projekt startade ursprungligen som en server för libosmscout.</translation>
     </message>
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="136"/>
@@ -1183,17 +1183,17 @@
     <message>
         <location filename="../gui/qml/ProfilesPage.qml" line="38"/>
         <source>Profiles simplify the selection of services and downloaded datasets.&lt;br&gt;&lt;br&gt;Please select a profile.</source>
-        <translation type="unfinished"/>
+        <translation>Profiler förenklar valet av tjänster och nerladdade datauppsättningar.&lt;br&gt;&lt;br&gt;Välj en profil.</translation>
     </message>
     <message>
         <location filename="../gui/qml/ProfilesPage.qml" line="55"/>
         <source>The &lt;i&gt;Default&lt;/i&gt; profile provides &lt;i&gt;Mapbox GL&lt;/i&gt; vector tiles, uses &lt;i&gt;Geocoder-NLP&lt;/i&gt; to search for locations, and uses &lt;i&gt;Valhalla&lt;/i&gt; to calculate routes. This profile is recommended for map clients.&lt;br&gt;&lt;br&gt;With the &lt;i&gt;Custom&lt;/i&gt; profile, select the datasets for vector tiles, search, and routing in Map Manager storage settings. Disabling a dataset also disables the corresponding service.</source>
-        <translation type="unfinished"/>
+        <translation>&lt;i&gt;Standardprofilen&lt;/i&gt; tillhandahåller &lt;i&gt;Mapbox GL-vektorkartor&lt;/i&gt;, använder &lt;i&gt;Geocoder-NLP&lt;/i&gt; för att söka efter platser och använder &lt;i&gt;Valhalla&lt;/i&gt; för att beräkna rutter. Denna profil rekommenderas för kartklienter.&lt;br&gt;&lt;br&gt;Med &lt;i&gt;anpassad&lt;/i&gt; profil kan du välja datauppsättning för vektorkartor, sökning och ruttberäkning i inställningarna för karthanterarens lagringsinställningar. Om du inaktiverar en datauppsättning inaktiveras även motsvarande tjänst.</translation>
     </message>
     <message>
         <location filename="../gui/qml/ProfilesPage.qml" line="67"/>
         <source>Some profiles may be unavailable depending on how OSM Scout Server was packaged.</source>
-        <translation type="unfinished"/>
+        <translation>Vissa profiler kan vara otillgängliga beroende på hur OSM Scout Server paketerades.</translation>
     </message>
 </context>
 <context>
@@ -1216,12 +1216,12 @@
     <message>
         <location filename="../server/src/requestmapper.cpp" line="487"/>
         <source>Search is not available since GeocoderNLP is disabled by selected profile or settings. %1</source>
-        <translation type="unfinished"/>
+        <translation>Sökning är inte tillgänglig eftersom GeocoderNLP är inaktiverad av vald profil eller inställningar. %1</translation>
     </message>
     <message>
         <location filename="../server/src/requestmapper.cpp" line="537"/>
         <source>Nearby POI lookup is not available since GeocoderNLP is disabled by selected profile or settings. %1</source>
-        <translation type="unfinished"/>
+        <translation>Sökning efter närliggande POI är inte tillgänglig eftersom GeocoderNLP är inaktiverad av den valda profilen eller inställningarna. %1</translation>
     </message>
     <message>
         <location filename="../server/src/requestmapper.cpp" line="331"/>
@@ -1705,12 +1705,12 @@
         <location filename="../server/src/valhallamaster.cpp" line="172"/>
         <location filename="../server/src/valhallamaster.cpp" line="179"/>
         <source>Error reading Valhalla&apos;s configuration template %1</source>
-        <translation type="unfinished"/>
+        <translation>Fel vid läsning av Valhallas konfigurationsmall %1</translation>
     </message>
     <message>
         <location filename="../server/src/valhallamaster.cpp" line="183"/>
         <source>Loaded Valhalla configuration template %1</source>
-        <translation type="unfinished"/>
+        <translation>Läste in Valhallas konfigurationsmall %1</translation>
     </message>
     <message>
         <location filename="../server/src/valhallamaster.cpp" line="215"/>

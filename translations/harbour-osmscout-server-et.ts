@@ -10,7 +10,7 @@
         <location filename="../gui/qml/AboutPage.qml" line="33"/>
         <source>insert here translator(s) of your language separated by &lt;br&gt;</source>
         <extracomment>This is a special message that shouldn't be translated literally. It is used in the about page to give credits to the translators. Thus, you should translate it to your name. You can also include other translators who have contributed to this translation; in that case, please write them on separate lines seperated by newlines (&lt;br&gt;).</extracomment>
-        <translation>Priit Jõerüüt</translation>
+        <translation>Priit Jõerüüt 2020-2026</translation>
     </message>
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="35"/>
@@ -20,7 +20,7 @@
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="38"/>
         <source>The server has to be used with the client program that is able to display maps, query for searches and display selected routes. The server is a thin layer exposing functionality of &lt;i&gt;Valhalla&lt;/i&gt;, &lt;i&gt;libpostal&lt;/i&gt;, &lt;i&gt;Geocoder-NLP&lt;/i&gt; and providing data for &lt;i&gt;Mapbox GL&lt;/i&gt; through web service. This server can be used as a drop-in replacement for online services providing maps.</source>
-        <translation type="unfinished"/>
+        <translation>See server on mõeldud kasutamiseks koos klientrakendusega, mis suudaks joonistada kaarte, teha andmepäringuid ja näidata valitud teekondi. Server toimib õhukese vahekihina teekidele nagu &lt;i&gt;Valhalla&lt;/i&gt;, &lt;i&gt;libpostal&lt;/i&gt;, &lt;i&gt;Geocoder-NLP&lt;/i&gt;ning jagab veebiteenuse vahendusel andmeid &lt;i&gt;Mapbox GL-i tarvis. OSM Scout Server sobib üks-ühele asenduseks veebipõhistele kaarditeenustele.</translation>
     </message>
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="44"/>
@@ -90,7 +90,7 @@
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="89"/>
         <source>This project originally started as a server for libosmscout.</source>
-        <translation type="unfinished"/>
+        <translation>See projekt sai alguse serverikomponendi loomisega libosmscout teegi jaoks.</translation>
     </message>
     <message>
         <location filename="../gui/qml/AboutPage.qml" line="136"/>
@@ -230,7 +230,7 @@
     <message>
         <location filename="../gui/qml/platform.silica/Cover.qml" line="50"/>
         <source>Jobs</source>
-        <translation type="unfinished"/>
+        <translation>Taustaülesanded</translation>
     </message>
     <message>
         <location filename="../gui/qml/platform.silica/Cover.qml" line="51"/>
@@ -423,7 +423,7 @@
     <message>
         <location filename="../server/src/geomaster.cpp" line="254"/>
         <source>Any</source>
-        <translation type="unfinished"/>
+        <translation>Ükspuha, missugune</translation>
     </message>
     <message>
         <location filename="../server/src/geomaster.cpp" line="298"/>
@@ -1183,17 +1183,17 @@
     <message>
         <location filename="../gui/qml/ProfilesPage.qml" line="38"/>
         <source>Profiles simplify the selection of services and downloaded datasets.&lt;br&gt;&lt;br&gt;Please select a profile.</source>
-        <translation type="unfinished"/>
+        <translation>Et teha lihtsamaks taustarakenduste ja allalaaditavate andmekogude valimise, kasutab OSM Scout Server profiile.&lt;br&gt;&lt;br&gt;Palun vali profiil, mida sa soovid kasutada.</translation>
     </message>
     <message>
         <location filename="../gui/qml/ProfilesPage.qml" line="55"/>
         <source>The &lt;i&gt;Default&lt;/i&gt; profile provides &lt;i&gt;Mapbox GL&lt;/i&gt; vector tiles, uses &lt;i&gt;Geocoder-NLP&lt;/i&gt; to search for locations, and uses &lt;i&gt;Valhalla&lt;/i&gt; to calculate routes. This profile is recommended for map clients.&lt;br&gt;&lt;br&gt;With the &lt;i&gt;Custom&lt;/i&gt; profile, select the datasets for vector tiles, search, and routing in Map Manager storage settings. Disabling a dataset also disables the corresponding service.</source>
-        <translation type="unfinished"/>
+        <translation>&lt;i&gt;Vaikimisi&lt;/i&gt; profiil tagab &lt;i&gt;Mapbox GL-i&lt;/i&gt; põhised vektorpaanid, kasutab asukohtade otsingu jaoks &lt;i&gt;Geocoder-NLP&lt;/i&gt; liidestust ning pruugib teekondade koostamiseks &lt;i&gt;Valhalla&lt;/i&gt; teekonnamootorit. See profiil on kaardiklientide jaoks soovitatud valik.&lt;br&gt;&lt;br&gt;&lt;i&gt;Kohendatud profiili&lt;/i&gt; puhul vali kaardihaldurist sind huvitav lahendus vektorpaanide, otsingu ja teekonna koostamise jaoks. Andmekogu väljalülitamisega eemaldad ka vastava teenuse kasutuselt.</translation>
     </message>
     <message>
         <location filename="../gui/qml/ProfilesPage.qml" line="67"/>
         <source>Some profiles may be unavailable depending on how OSM Scout Server was packaged.</source>
-        <translation type="unfinished"/>
+        <translation>Sõltuvalt sellest, kuidas OSM Scout Server on pakendatud, ei pruugi mõned profiilid olla saadaval.</translation>
     </message>
 </context>
 <context>
@@ -1216,12 +1216,12 @@
     <message>
         <location filename="../server/src/requestmapper.cpp" line="487"/>
         <source>Search is not available since GeocoderNLP is disabled by selected profile or settings. %1</source>
-        <translation type="unfinished"/>
+        <translation>Kuna GeocoderNLP on kas profiili alusel või seadistustest välja lülitatud, siis otsingu kasutamine ei ole võimalik. %1</translation>
     </message>
     <message>
         <location filename="../server/src/requestmapper.cpp" line="537"/>
         <source>Nearby POI lookup is not available since GeocoderNLP is disabled by selected profile or settings. %1</source>
-        <translation type="unfinished"/>
+        <translation>Kuna GeocoderNLP on kas profiili alusel või seadistustest välja lülitatud, siis ümbruses asuvate huvipunktide otsing ei ole võimalik. %1</translation>
     </message>
     <message>
         <location filename="../server/src/requestmapper.cpp" line="331"/>
@@ -1683,12 +1683,12 @@
     <message>
         <location filename="../server/src/valhallamapmatcher.cpp" line="61"/>
         <source>Map matching requested: mode=%1</source>
-        <translation type="unfinished"/>
+        <translation>Päring kaardivastenduse kohta on saadetud: mode=%1</translation>
     </message>
     <message>
         <location filename="../server/src/valhallamapmatcher.cpp" line="263"/>
         <source>Map matching mode %1 is not supported</source>
-        <translation type="unfinished"/>
+        <translation>Kaardivastenduse viis „%1“ pole toetatud</translation>
     </message>
 </context>
 <context>
@@ -1696,7 +1696,7 @@
     <message>
         <location filename="../server/src/valhallamapmatcherdbus.cpp" line="77"/>
         <source>Closing map matching service for DBus client %1</source>
-        <translation type="unfinished"/>
+        <translation>Kaardivastenduse teenus DBus-i „%1“ kliendi jaoks on sulgemisel</translation>
     </message>
 </context>
 <context>
@@ -1705,12 +1705,12 @@
         <location filename="../server/src/valhallamaster.cpp" line="172"/>
         <location filename="../server/src/valhallamaster.cpp" line="179"/>
         <source>Error reading Valhalla&apos;s configuration template %1</source>
-        <translation type="unfinished"/>
+        <translation>Viga Valhalla seadistuste %1 malli lugemisel</translation>
     </message>
     <message>
         <location filename="../server/src/valhallamaster.cpp" line="183"/>
         <source>Loaded Valhalla configuration template %1</source>
-        <translation type="unfinished"/>
+        <translation>Valhalla seadistuste %1 mall on laaditud</translation>
     </message>
     <message>
         <location filename="../server/src/valhallamaster.cpp" line="215"/>
