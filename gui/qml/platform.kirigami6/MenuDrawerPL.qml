@@ -24,7 +24,6 @@ import "."
 
 Kirigami.GlobalDrawer {
     id: menu
-    handleVisible: false
 
     property string         banner
     default property alias  content: menu.items
