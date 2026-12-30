@@ -9,7 +9,7 @@ Name:       osmscout-server
 %endif
 
 Summary:    Offline maps, routing, and search
-Version:    4.0.0
+Version:    4.0.1
 Release:    1
 Group:      Qt/Qt
 License:    GPLv3

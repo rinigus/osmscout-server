@@ -5,6 +5,11 @@
 # * date Author's Name <author's email> version-release
 # - Summary of changes
 
+* Wed Dec 30 2026 rinigus <rinigus.git@gmail.com> 4.0.1-1
+- [Kirigami 6] Allow the menu drawer handle to be shown
+- Improve KDE theme and icon support in the Fedora Qt 6 development container
+- Update Estonian and Swedish translations
+
 * Tue Dec 29 2026 rinigus <rinigus.git@gmail.com> 4.0.0-1
 - Add Qt 6 support with Kirigami 6 and Qt Quick Controls 6 interfaces
 - Support Valhalla 3.4.0–3.9.3; add tools for testing future releases

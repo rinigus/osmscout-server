@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10.0)
 
 project(osmscout-server
-  VERSION 4.0.0
+  VERSION 4.0.1
   DESCRIPTION "Offline map services")
 
 set(APP_VERSION "${PROJECT_VERSION}")

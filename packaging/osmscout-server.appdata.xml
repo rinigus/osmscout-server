@@ -39,8 +39,17 @@
   </screenshot>
  </screenshots>
  <metadata_license>CC-BY-SA-3.0</metadata_license>
-  <releases>
-    <release version="4.0.0" date="2026-12-29">
+   <releases>
+     <release version="4.0.1" date="2026-12-30">
+       <description>
+         <ul>
+          <li>[Kirigami 6] Allow the menu drawer handle to be shown</li>
+          <li>Improve KDE theme and icon support in the Fedora Qt 6 development container</li>
+          <li>Update Estonian and Swedish translations</li>
+         </ul>
+       </description>
+     </release>
+     <release version="4.0.0" date="2026-12-29">
       <description>
         <ul>
          <li>Add Qt 6 support with Kirigami 6 and Qt Quick Controls 6 interfaces</li>
